@@ -1,8 +1,9 @@
 # SHOTLIST — glucotrace-pitch
 # Typed work order per beat. DRAFT 2026-10-24 — durations are estimates until audio is generated.
+# UPDATED 2026-11-24 for the final project film: B00 reworded; B02a, B06a, B07a added.
 
 Skill: ai-explainer (Claude palette). Voice: Kokoro `af_bella`, first person as Yashika.
-Film title: "GlucoTrace — Final Project Pitch".
+Film title: "GlucoTrace — Final Project Film".
 Every beat is a Manim line drawing in `scenes.py`, drawn from the beat's `shot.visual_intent` only;
 on-screen words are only `shot.on_screen_text` plus labels the visual description names.
 Each `shot.show` event lands when its `at` phrase is spoken (phrase position × audio length).
@@ -13,15 +14,15 @@ Deliberate deviations from the skill (course assignment forbids persona/credit l
 - No outro beat: `ClaudeTitleOutro` hard-codes `@NikBearBrown` (no handle prop), so
   `bookend_check.py` will still report `OUTRO (BOUT): no ClaudeTitleOutro beat`.
 - No Liam, "in for Bear", @NikBearBrown, instructor name or credit line anywhere.
-- No logos on B02 (Oura, Dexcom) or B05 (Claude): visuals are drawn from the descriptions only.
+- No logos on B02 (Oura, Dexcom), B02a (Google) or B05 (Claude): visuals are drawn from the descriptions only.
 
 ## Body
 
-B00 · B00_Title · ~13s
+B00 · B00_Title · ~13s · UPDATED 2026-11-24 (narration + on-screen text)
   source: manim → manim/B00.mp4
   draws: title text; hand-drawn glucose curve; terracotta checkmark on a peak
-  text: "GlucoTrace (working title) — a pitch"
-  status: RENDERABLE (preview checked)
+  text: "GlucoTrace — final project film"
+  status: RE-RENDER (text changed)
 
 B01 · B01_Problem · ~14s
   source: manim → manim/B01.mp4
@@ -34,6 +35,13 @@ B02 · B02_Existing · ~19s
   draws: two closed boxes, device icon inside each, terracotta padlock on each
   text: "Oura + Stelo" · "Dexcom app" (on_screen_text split at "·", one under each box)
   status: RENDERABLE (preview checked)
+
+B02a · B02a_GoogleHealth · ~14s · NEW 2026-11-24
+  source: manim → manim/B02a.mp4
+  draws: one closed box like B02's, phone icon inside with a small glucose line,
+         terracotta padlock on the box
+  text: "Google Health · Nov 2026" (under the box)
+  status: NEW — preview before full build
 
 B03 · B03_Idea · ~11s · CONSTRUCTED
   source: manim → manim/B03.mp4
@@ -60,11 +68,25 @@ B06 · B06_Verification · ~12s
   text: "verified" · "failed" · "blocked"
   status: RENDERABLE (preview checked)
 
+B06a · B06a_Resources · ~20s · NEW 2026-11-24
+  source: manim → manim/B06a.mp4
+  draws: three icons in a row — database (stacked cylinder), coin, laptop;
+         a small terracotta check under each as it is named
+  text: "Data access" · "API credits" · "Laptop" (one under each icon)
+  status: NEW — preview before full build
+
 B07 · B07_WhoOpens · ~18s · CONSTRUCTED
   source: manim → manim/B07.mp4
   draws: meal card; chart with two terracotta highlighted points; small tab labelled Evaluation
   text: "Evaluation"; "CONSTRUCTED — mock-up, not built" (visible the whole beat)
   status: RENDERABLE (preview checked)
+
+B07a · B07a_Evaluation · ~32s · CONSTRUCTED · NEW 2026-11-24
+  source: manim → manim/B07a.mp4
+  draws: paper sheet with three rows, each with an EMPTY checkbox (no results claimed)
+  text: "Numbers match by hand" · "Planted errors caught" · "Passed-but-misleading counted";
+        "PLANNED" tag (visible the whole beat)
+  status: NEW — preview before full build
 
 B08 · B08_HaveLearning · ~16s
   source: manim → manim/B08.mp4

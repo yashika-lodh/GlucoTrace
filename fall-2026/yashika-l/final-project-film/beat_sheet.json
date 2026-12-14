@@ -1,7 +1,7 @@
 {
-  "_note": "Final beat sheet for the GlucoTrace pitch, 2026-10-24. Field names were matched to the toolkit's ai-explainer format before rendering. Narration is first person, as Yashika, with no instructor persona, voice line, or credit.",
+  "_note": "Final beat sheet for the GlucoTrace pitch, 2026-10-24. Updated 2026-11-24 for the final project film: B00 reworded from 'pitch' to 'final project film', and three beats added: B02a (Google Health update), B06a (resources), B07a (evaluation), to cover the final brief's Introduction, Methods and Evaluation. Field names were matched to the toolkit's ai-explainer format before rendering. Narration is first person, as Yashika, with no instructor persona, voice line, or credit. Beat IDs renumbered B00-B13 on 2026-11-24 (toolkit requires numeric IDs): B02a->B03, B03->B04, B04->B05, B05->B06, B06->B07, B06a->B08, B07->B09, B07a->B10, B08->B11, B09->B12, B10->B13.",
   "metadata": {
-    "title": "GlucoTrace — Final Project Pitch",
+    "title": "GlucoTrace — Final Project Film",
     "author": "Yashika Lodh",
     "course": "INFO7375 Fall 2026",
     "slug": "glucotrace-pitch",
@@ -40,7 +40,7 @@
     {
       "beat_id": "B00",
       "act": "Title",
-      "narration_text": "Hi, I'm Yashika. This is a pitch for my final project: a glucose app whose AI explanations you can check. Nothing is built yet, so everything you'll see is a plan.",
+      "narration_text": "Hi, I'm Yashika. This is my final project film: a glucose app whose AI explanations you can check. Nothing is built yet, so everything you'll see is a plan.",
       "shot": {
         "type": "GRAPHIC",
         "source": "manim",
@@ -48,7 +48,7 @@
           "scene_class": "B00_Title"
         },
         "visual_intent": "Title card. A hand-drawn glucose curve with a small checkmark on it.",
-        "on_screen_text": "GlucoTrace (working title) — a pitch",
+        "on_screen_text": "GlucoTrace — final project film",
         "show": [
           {
             "at": "Hi, I'm Yashika.",
@@ -66,15 +66,8 @@
       },
       "label": null,
       "estimated_duration_s": 13,
-      "actual_duration_s": 11.31,
-      "audio_file": "mp3/beat-B00.mp3",
-      "render_duration_s": 11.333333333333334,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B00.mp4",
-        "filled_by": "manim:B00_Title",
-        "at": "2026-10-24T16:15:23"
-      }
+      "actual_duration_s": 11.03,
+      "audio_file": "mp3/beat-B00.mp3"
     },
     {
       "beat_id": "B01",
@@ -106,14 +99,7 @@
       "label": null,
       "estimated_duration_s": 14,
       "actual_duration_s": 11.05,
-      "audio_file": "mp3/beat-B01.mp3",
-      "render_duration_s": 11.083333333333334,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B01.mp4",
-        "filled_by": "manim:B01_Problem",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B01.mp3"
     },
     {
       "beat_id": "B02",
@@ -141,17 +127,38 @@
       "label": null,
       "estimated_duration_s": 19,
       "actual_duration_s": 17.05,
-      "audio_file": "mp3/beat-B02.mp3",
-      "render_duration_s": 17.083333333333332,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B02.mp4",
-        "filled_by": "manim:B02_Existing",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B02.mp3"
     },
     {
       "beat_id": "B03",
+      "act": "What already exists (update)",
+      "narration_text": "Since then, Google Health has started showing glucose from a connected monitor next to logged events, and its premium coach can answer questions about glucose trends. It's the same pattern: useful, but inside one company's app.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "manim": {
+          "scene_class": "B02a_GoogleHealth"
+        },
+        "visual_intent": "A third closed box like B02's, with a padlock and a phone icon inside, a small glucose line on the phone.",
+        "on_screen_text": "Google Health · Nov 2026",
+        "show": [
+          {
+            "at": "Since then, Google Health",
+            "event": "A third closed box like B02's,"
+          },
+          {
+            "at": "inside one company's app",
+            "event": "with a padlock and a phone icon inside."
+          }
+        ]
+      },
+      "label": null,
+      "estimated_duration_s": 14,
+      "actual_duration_s": 14.19,
+      "audio_file": "mp3/beat-B03.mp3"
+    },
+    {
+      "beat_id": "B04",
       "act": "The idea",
       "narration_text": "My app will put glucose, meals, heart rate and activity on one timeline. And every sentence the AI writes will link to the exact readings behind it.",
       "shot": {
@@ -188,17 +195,10 @@
       "label": "constructed",
       "estimated_duration_s": 11,
       "actual_duration_s": 9.64,
-      "audio_file": "mp3/beat-B03.mp3",
-      "render_duration_s": 9.666666666666666,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B03.mp4",
-        "filled_by": "manim:B03_Idea",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B04.mp3"
     },
     {
-      "beat_id": "B04",
+      "beat_id": "B05",
       "act": "The data",
       "narration_text": "The demo will use CGMacros, a public research dataset of forty-five adults: healthy, prediabetic, and type two, over about ten days, with their meals logged. It's recorded data, not live, so anyone can check it.",
       "shot": {
@@ -223,17 +223,10 @@
       "label": null,
       "estimated_duration_s": 14,
       "actual_duration_s": 14.83,
-      "audio_file": "mp3/beat-B04.mp3",
-      "render_duration_s": 14.833333333333334,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B04.mp4",
-        "filled_by": "manim:B04_Data",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B05.mp3"
     },
     {
-      "beat_id": "B05",
+      "beat_id": "B06",
       "act": "Code computes, Claude explains",
       "narration_text": "Code will compute the numbers first: how far glucose rose after a meal, when it peaked, and how long it took to settle. Claude will only explain those numbers, and it has to cite each one.",
       "shot": {
@@ -262,17 +255,10 @@
       "label": null,
       "estimated_duration_s": 15,
       "actual_duration_s": 11.46,
-      "audio_file": "mp3/beat-B05.mp3",
-      "render_duration_s": 11.5,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B05.mp4",
-        "filled_by": "manim:B05_Pipeline",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B06.mp3"
     },
     {
-      "beat_id": "B06",
+      "beat_id": "B07",
       "act": "Verification",
       "narration_text": "Then code will check every claim. A wrong number fails. A missing citation fails. Medical or cause-and-effect language, like 'you should', gets blocked. Anything flagged is never shown as fact.",
       "shot": {
@@ -301,17 +287,42 @@
       "label": null,
       "estimated_duration_s": 12,
       "actual_duration_s": 12.37,
-      "audio_file": "mp3/beat-B06.mp3",
-      "render_duration_s": 12.375,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B06.mp4",
-        "filled_by": "manim:B06_Verification",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B07.mp3"
     },
     {
-      "beat_id": "B07",
+      "beat_id": "B08",
+      "act": "What I need",
+      "narration_text": "To build this, I need three things. CGMacros, which is open on PhysioNet, so anyone can download it. API credits for the explanations, which I'm requesting through Anthropic's student builder program, with free trials from other providers as a backup. And compute is just my laptop, because the numbers are simple math, not model training.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "manim": {
+          "scene_class": "B06a_Resources"
+        },
+        "visual_intent": "Three simple icons in a row: a database, a coin, a laptop. A small check appears under each.",
+        "on_screen_text": "Data access · API credits · Laptop",
+        "show": [
+          {
+            "at": "CGMacros, which is open on PhysioNet",
+            "event": "Three simple icons in a row: a database,"
+          },
+          {
+            "at": "API credits for the explanations",
+            "event": "a coin,"
+          },
+          {
+            "at": "compute is just my laptop",
+            "event": "a laptop. A small check appears under each."
+          }
+        ]
+      },
+      "label": null,
+      "estimated_duration_s": 20,
+      "actual_duration_s": 22.02,
+      "audio_file": "mp3/beat-B08.mp3"
+    },
+    {
+      "beat_id": "B09",
       "act": "Who opens it",
       "narration_text": "A hiring manager will open the link, pick a participant and a day, and click a meal explanation to see the readings light up. Then they'll open the evaluation page to see how often Claude was right, and real examples of when it wasn't.",
       "shot": {
@@ -340,17 +351,42 @@
       "label": "constructed",
       "estimated_duration_s": 18,
       "actual_duration_s": 14.46,
-      "audio_file": "mp3/beat-B07.mp3",
-      "render_duration_s": 14.5,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B07.mp4",
-        "filled_by": "manim:B07_WhoOpens",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B09.mp3"
     },
     {
-      "beat_id": "B08",
+      "beat_id": "B10",
+      "act": "Evaluation",
+      "narration_text": "Here's how I'll know it worked. First, I'll compute the rise, peak and settle time by hand for twenty meals, and the code has to match every one. Second, I'll feed the checker explanations with planted mistakes, like a wrong number, a missing citation, or 'you should', and it has to catch all of them. Third, I'll read a sample of sentences that passed and count how many still mislead. If that number is high, the checker isn't good enough, and the evaluation page will say so.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "manim": {
+          "scene_class": "B07a_Evaluation"
+        },
+        "visual_intent": "A three-row checklist drawn on paper. Each row gets an empty checkbox as it is named.",
+        "on_screen_text": "Numbers match by hand · Planted errors caught · Passed-but-misleading counted — PLANNED",
+        "show": [
+          {
+            "at": "compute the rise, peak and settle time by hand",
+            "event": "A three-row checklist drawn on paper. Row one, empty checkbox."
+          },
+          {
+            "at": "planted mistakes",
+            "event": "Row two, empty checkbox."
+          },
+          {
+            "at": "count how many still mislead",
+            "event": "Row three, empty checkbox."
+          }
+        ]
+      },
+      "label": "constructed",
+      "estimated_duration_s": 32,
+      "actual_duration_s": 27.07,
+      "audio_file": "mp3/beat-B10.mp3"
+    },
+    {
+      "beat_id": "B11",
       "act": "What it proves, and why this project",
       "narration_text": "It's meant to show I can build AI features that refuse to show unchecked claims, and measure how well they work. React, TypeScript and accessible UI are skills I already have. Verification, evaluation and health data are new for me.",
       "shot": {
@@ -375,17 +411,10 @@
       "label": null,
       "estimated_duration_s": 16,
       "actual_duration_s": 15.62,
-      "audio_file": "mp3/beat-B08.mp3",
-      "render_duration_s": 15.625,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B08.mp4",
-        "filled_by": "manim:B08_HaveLearning",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B11.mp3"
     },
     {
-      "beat_id": "B09",
+      "beat_id": "B12",
       "act": "Out of scope and the risk",
       "narration_text": "It won't diagnose, predict glucose, or give medical advice. The biggest risk is that a sentence can have the right numbers and still mislead. So anything outside a small set of checkable claim types will be marked unverified and reviewed by hand.",
       "shot": {
@@ -414,17 +443,10 @@
       "label": null,
       "estimated_duration_s": 17,
       "actual_duration_s": 15.94,
-      "audio_file": "mp3/beat-B09.mp3",
-      "render_duration_s": 15.958333333333334,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B09.mp4",
-        "filled_by": "manim:B09_OutOfScope",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B12.mp3"
     },
     {
-      "beat_id": "B10",
+      "beat_id": "B13",
       "act": "First thing that runs",
       "narration_text": "The first thing that will run is one participant, one day, one meal: explained, checked, and written as one row in the evaluation log. That row is how you'll know it ran. Thanks for watching.",
       "shot": {
@@ -449,14 +471,7 @@
       "label": "constructed",
       "estimated_duration_s": 14,
       "actual_duration_s": 12.37,
-      "audio_file": "mp3/beat-B10.mp3",
-      "render_duration_s": 12.375,
-      "build": {
-        "status": "MANIM",
-        "src": "manim/B10.mp4",
-        "filled_by": "manim:B10_FirstRun",
-        "at": "2026-10-24T16:15:23"
-      }
+      "audio_file": "mp3/beat-B13.mp3"
     }
   ]
 }
