@@ -13,6 +13,13 @@ importers:
         version: 3.10.3
 
   scripts:
+    dependencies:
+      '@glucotrace/core':
+        specifier: workspace:^
+        version: link:../src/core
+      csv-parse:
+        specifier: ^7.0.3
+        version: 7.0.3
     devDependencies:
       '@types/node':
         specifier: ^26.6.12

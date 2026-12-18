@@ -12,5 +12,9 @@
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@glucotrace/core": "workspace:^",
+    "csv-parse": "^7.0.3"
   }
 }
