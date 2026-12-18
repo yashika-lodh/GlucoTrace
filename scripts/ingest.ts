@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "csv-parse/sync";
-import { a1cBand, checkGlucose, detectGrid, openDb, parseTimestamp, realReadings, type Point } from "@glucotrace/core";
+import { a1cBand, checkGlucose, openDb, parseTimestamp, realReadingsByDay, type Point } from "@glucotrace/core";
 import { ROOT } from "./lib/paths";
 import { finishRun, startRun } from "./lib/runlog";
 
@@ -12,6 +12,8 @@ const DB_FILE = "data/work/glucotrace.sqlite";
 const SUBSET_FILE = "output/ingest-subset.json";
 const PER_BAND: Record<string, number> = { "A1c below 5.7%": 3, "A1c 5.7–6.4%": 4, "A1c 6.5% or above": 3 };
 const GRID_MIN_SHARE = 0.95;
+// Decision: near-complete glucose coverage = at least 90% of a 10-day Dexcom wear (2,880 five-minute readings).
+const MIN_READINGS = 2592;
 
 const abs = (p: string) => path.join(ROOT, p);
 const run = startRun("ingest", { inputs: [ZIP, BIO] });
@@ -25,8 +27,10 @@ interface Meal {
 interface Summary {
   id: string; file: string; status: "ok" | "empty" | "error"; reason?: string;
   a1c: number | null; band: string | null;
-  real: Point[]; interpolated: number; meals: Meal[]; rejects: Reject[];
+  real: Point[]; interpolated: number; daysRejected: number; meals: Meal[]; rejects: Reject[];
 }
+
+const mealsWithCarbs = (s: Summary) => s.meals.filter((m) => m.carbs !== null).length;
 
 // rows[i] is line i + 2 of the file (line 1 is the header). Assumes no field spans two lines.
 function readCsv(rel: string) {
@@ -46,7 +50,7 @@ function ingestParticipant(id: string, bioById: Map<string, { a1c: number | null
   const a1c = bioById.get(id)?.a1c ?? null;
   const base: Omit<Summary, "status" | "reason"> = {
     id, file, a1c, band: a1c === null ? null : a1cBand(a1c),
-    real: [], interpolated: 0, meals: [], rejects: [],
+    real: [], interpolated: 0, daysRejected: 0, meals: [], rejects: [],
   };
 
   let csv: ReturnType<typeof readCsv>;
@@ -103,19 +107,27 @@ function ingestParticipant(id: string, bioById: Map<string, { a1c: number | null
 
   if (points.length === 0) return { ...base, status: "empty", reason: "no Dexcom values", meals, rejects };
 
-  const grid = detectGrid(points, 5);
-  if (grid.offset === null || grid.share < GRID_MIN_SHARE) {
-    return { ...base, status: "error", reason: `no clear 5-minute Dexcom grid (share ${grid.share.toFixed(2)})`, meals, rejects };
+  // Grid detected per day: a new sensor shifts the 5-minute clock (seen in CGMacros-018 and -026).
+  const byDay = realReadingsByDay(points, 5, GRID_MIN_SHARE);
+  for (const d of byDay.rejectedDays) {
+    rejects.push({
+      file, line: d.firstLine, field: "Dexcom GL", value: d.day,
+      reason: `day ${d.day}: no clear 5-minute grid (share ${d.share.toFixed(2)}); ${d.rows} rows not used`,
+    });
   }
-
-  const onGrid = realReadings(points, 5, grid.offset);
   const real: Point[] = [];
-  for (const p of onGrid) {
+  for (const p of byDay.real) {
     const why = checkGlucose(p.value);
     if (why) rejects.push({ file, line: p.line, field: "Dexcom GL", value: String(p.value), reason: why });
     else real.push(p);
   }
-  return { ...base, status: "ok", real, interpolated: points.length - onGrid.length, meals, rejects };
+  if (real.length === 0) {
+    return { ...base, status: "error", reason: "no day with a clear 5-minute Dexcom grid", meals, rejects };
+  }
+  return {
+    ...base, status: "ok", real, interpolated: byDay.interpolated,
+    daysRejected: byDay.rejectedDays.length, meals, rejects,
+  };
 }
 
 try {
@@ -145,11 +157,11 @@ try {
   const errors = all.filter((s) => s.status === "error");
   const noBio = all.filter((s) => s.a1c === null);
 
-  // 4. Subset: the most real Dexcom readings in each A1c band.
+  // 4. Subset: near-complete coverage, then the most meals with a carbs value, in each A1c band.
   const selected: Summary[] = [];
   for (const [band, n] of Object.entries(PER_BAND)) {
-    const pool = ok.filter((s) => s.band === band)
-      .sort((a, b) => b.real.length - a.real.length || a.id.localeCompare(b.id));
+    const pool = ok.filter((s) => s.band === band && s.real.length >= MIN_READINGS)
+      .sort((a, b) => mealsWithCarbs(b) - mealsWithCarbs(a) || b.real.length - a.real.length || a.id.localeCompare(b.id));
     selected.push(...pool.slice(0, n));
   }
   const target = Object.values(PER_BAND).reduce((a, b) => a + b, 0);
@@ -178,13 +190,14 @@ try {
 
   // 6. Record which participants were chosen and why. Every number carries a source.
   writeFileSync(abs(SUBSET_FILE), JSON.stringify({
-    description: "Participants chosen for the GlucoTrace demo: the most real Dexcom readings in each A1c band. Bands use common A1c cutoffs (external standard), not a diagnosis.",
+    description: "Participants chosen for the GlucoTrace demo: in each A1c band, those with at least 2,592 real Dexcom readings, ranked by meals with a carbs value. Bands use common A1c cutoffs (external standard), not a diagnosis.",
     participants: selected.map((s) => ({
       id: s.id,
       a1c_band: s.band,
       a1c_pct: s.a1c,
       dexcom_real_readings: s.real.length,
       meals: s.meals.length,
+      meals_with_carbs: mealsWithCarbs(s),
       source: `scripts/ingest.ts from ${s.file} and ${BIO}`,
     })),
   }, null, 2) + "\n");
@@ -205,6 +218,7 @@ try {
       meals_stored: sum(selected, (s) => s.meals.length),
       rejects_stored: sum(selected, (s) => s.rejects.length),
       rejects_all_participants: sum(all, (s) => s.rejects.length),
+      days_rejected_no_grid: sum(all, (s) => s.daysRejected),
     },
     gates: [
       { name: "zip-matches-published-sha256", pass: published !== undefined && published === zipHash,
@@ -222,7 +236,7 @@ try {
   });
 
   console.log(`ingest: ${status} — ${ok.length} ok, ${empty.length} empty, ${errors.length} error; selected ${selected.length}`);
-  console.log(`subset: ${selected.map((s) => `${s.id} (${s.band}, ${s.real.length} readings)`).join("; ")}`);
+  console.log(`subset: ${selected.map((s) => `${s.id} (${s.band}, ${s.real.length} readings, ${mealsWithCarbs(s)} meals)`).join("; ")}`);
   console.log(`report: ${reportPath}`);
   process.exit(status === "ok" ? 0 : 1);
 } catch (e) {
