@@ -232,6 +232,7 @@ try {
       `subset: ${selected.map((s) => s.id).join(", ")}`,
       ...empty.map((s) => `EMPTY ${s.id}: ${s.reason}`),
       ...errors.map((s) => `ERROR ${s.id}: ${s.reason}`),
+      ...all.filter((s) => !selected.includes(s)).flatMap((s) => s.rejects.map((x) => `REJECT (not in subset) ${s.id} line ${x.line}: ${x.reason}`)),
     ],
   });
 
