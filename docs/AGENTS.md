@@ -114,4 +114,4 @@ output/    model_runs/, handcheck/, generated artifacts
 Every JSON object written to `output/` or `reports/` that contains a number must also contain a `source` field
 naming the script and record it came from, e.g.
 `{"rise": 42, "unit": "mg/dL", "source": "scripts/compute-metrics.ts, meal 812"}`.
-Model judgments use `"source": "model-inference"`; values entered by the Yashika use `"source": "your-input"`.
+Model judgments use `"source": "model-inference"`; values entered by Yashika use `"source": "your-input"`.

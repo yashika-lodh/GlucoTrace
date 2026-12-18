@@ -69,3 +69,20 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **10:32 PM — Entry names the previous commit.** The first entry records commit `32ae92d` because I ran smoke
   before committing `scripts/smoke.ts`, so that commit doesn't contain the script that ran. From now on I
   commit before a logged run, so every entry points at the code that produced it.
+
+  ## 2026-12-18
+
+### Ethics gate
+- **~4:17–4:23 PM — Ethics gate.** Added `pnpm check` with three checks: privacy (forbidden files like .env,
+  .sqlite and data/raw, files tracked despite .gitignore, and secret patterns), no-key (code under src/ or
+  scripts/ must never name the API key variable), and honesty (every number in output/ and reports/ JSON
+  needs a `source`). Added `pnpm verify` to run check, tests, typecheck and lint together. Code from Claude's
+  chat instructions; I ran and checked each step.
+- **~4:23 PM — JSON rule written down.** Added the `source` convention to docs/AGENTS.md, since the honesty
+  check enforces it. Committed together with `pnpm check` (b017960).
+- **4:24 PM — First real run failed.** `pnpm check` caught a root `.DS_Store` still tracked by git. My
+  commit-1 cleanup (`**/.DS_Store`) had only removed the ones inside fall-2026/. Untracked it (committed
+  4:25 PM); the gate passed at 4:25 PM.
+- **4:26 PM — Planted failures.** Staged a fake key and a key-variable reference, and wrote an output JSON
+  with a number but no source. All three gates failed as expected. Removed the files; the gate passed again
+  at 4:27 PM. Run logs committed 4:29 PM.
