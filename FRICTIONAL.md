@@ -86,3 +86,13 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **4:26 PM — Planted failures.** Staged a fake key and a key-variable reference, and wrote an output JSON
   with a number but no source. All three gates failed as expected. Removed the files; the gate passed again
   at 4:27 PM. Run logs committed 4:29 PM.
+
+  ### Dataset
+- **~4:40 PM — Downloaded CGMacros 1.0.0** file by file into data/raw/ (gitignored) instead of the bundled
+  ZIP, because SHA256SUMS.txt lists the individual files. Skipped the gut-health and microbes dictionaries
+  (not used).
+- **~4:45 PM — Checksum format.** SHA256SUMS.txt uses one space between hash and filename, which `shasum -c`
+  rejects. Checked a copy with fixed spacing; the original file is untouched.
+- **~4:46–4:48 PM — LICENSE.txt came back empty.** The plain and `?download` links returned 0 bytes, even
+  with `curl -f`. The `?inline` link returned the full 17,406 bytes. All 5 files now match SHA256SUMS.txt
+  (zip, PDF dictionary, 2 CSV dictionaries, licence: CC BY-NC-SA 4.0).
