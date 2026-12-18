@@ -47,3 +47,25 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **~11:37 PM — "No projects matched the filters."** `pnpm --filter @glucotrace/web` failed because I hadn't
   renamed the Vite package yet. Renamed it to `@glucotrace/web`, then the installs worked.
 - **~11:44 PM — Result:** `pnpm test`, `pnpm typecheck` and `pnpm lint` pass across all packages.
+
+## 2026-12-17
+
+### Run logging
+- **~10:24 PM — Vitest in the scripts package.** The scripts package only had a typecheck script, so there was
+  nowhere to run tests for the run logger. Added `vitest` and a `test` script, so `pnpm test` now covers it.
+- **~10:31 PM — Run logger.** `scripts/lib/runlog.ts` appends an entry to RUN_LOG.md and writes a report to
+  `reports/` for every run: command, commit, duration, sha256 of each input, counts and gates. If any gate
+  fails, the whole run is marked failed, so one failed check can't be outvoted. Covered by `runlog.test.ts`.
+  Code from Claude's chat instructions; I ran and checked each step.
+- **~[time] — Broke it on purpose.** Changed `!g.pass` to `g.pass` in runlog.ts; the "marks the run failed"
+  test failed as expected. Reverted, and all 3 tests passed again.
+- **10:32 PM — First real RUN_LOG entry.** Added `pnpm smoke`, which checks that the four required files exist
+  (docs/AGENTS.md, CLAUDE.md, FRICTIONAL.md, RUN_LOG.md). It passed with 4 of 4 present. Committed 10:33 PM.
+
+### Things I noticed
+- **10:32 PM — Log times are UTC.** The run at 10:32 PM on Dec 17 is logged as `2026-12-18T03:32:39Z`, and its
+  report file is named for Dec 18. That comes from `toISOString()`, which is always UTC. Keeping it, so logs
+  don't depend on the machine's time zone, but the dates won't match this file's local dates.
+- **10:32 PM — Entry names the previous commit.** The first entry records commit `32ae92d` because I ran smoke
+  before committing `scripts/smoke.ts`, so that commit doesn't contain the script that ran. From now on I
+  commit before a logged run, so every entry points at the code that produced it.
