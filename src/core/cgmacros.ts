@@ -49,3 +49,36 @@ export function checkGlucose(value: number): string | null {
   if (value < GLUCOSE_MIN || value > GLUCOSE_MAX) return `outside plausible range ${GLUCOSE_MIN}–${GLUCOSE_MAX} mg/dL`;
   return null;
 }
+
+export interface RejectedDay {
+  day: string;
+  share: number;
+  rows: number;
+  firstLine: number;
+}
+
+// A new Dexcom sensor starts its own 5-minute clock, so the grid can shift between days.
+// Detect it per day; a day without a clear grid is rejected, not guessed.
+export function realReadingsByDay(points: Point[], step: number, minShare: number) {
+  const byDay = new Map<string, Point[]>();
+  for (const p of points) {
+    const day = p.ts.slice(0, 10);
+    const list = byDay.get(day) ?? [];
+    list.push(p);
+    byDay.set(day, list);
+  }
+  const real: Point[] = [];
+  const rejectedDays: RejectedDay[] = [];
+  let interpolated = 0;
+  for (const [day, dayPoints] of byDay) {
+    const grid = detectGrid(dayPoints, step);
+    if (grid.offset === null || grid.share < minShare) {
+      rejectedDays.push({ day, share: grid.share, rows: dayPoints.length, firstLine: dayPoints[0].line });
+      continue;
+    }
+    const onGrid = realReadings(dayPoints, step, grid.offset);
+    real.push(...onGrid);
+    interpolated += dayPoints.length - onGrid.length;
+  }
+  return { real, rejectedDays, interpolated };
+}

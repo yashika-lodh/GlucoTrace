@@ -61,3 +61,39 @@ describe("checkGlucose", () => {
     expect(checkGlucose(Number.NaN)).not.toBeNull();
   });
 });
+
+import { minuteOfHour, realReadingsByDay } from "./cgmacros";
+
+function daySeries(day: string, firstMinute: number, real: number[], startLine = 2): Point[] {
+  const points: Point[] = [];
+  let line = startLine;
+  for (let i = 0; i < real.length - 1; i++) {
+    for (let k = 0; k < 5; k++) {
+      const m = firstMinute + i * 5 + k;
+      const ts = `${day}T${String(10 + Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+      points.push({ line: line++, ts, value: real[i] + ((real[i + 1] - real[i]) * k) / 5 });
+    }
+  }
+  return points;
+}
+
+describe("sensor change between days", () => {
+  const values = [90, 96, 110, 104, 101, 99, 120, 115];
+  const sensorChange = [...daySeries("2021-03-30", 4, values), ...daySeries("2021-04-01", 1, values, 100)];
+
+  it("whole-series detection is unclear when the grid shifts (the bug)", () => {
+    expect(detectGrid(sensorChange, 5).share).toBeLessThan(0.95);
+  });
+
+  it("per-day detection keeps real readings from both sensors", () => {
+    const r = realReadingsByDay(sensorChange, 5, 0.95);
+    expect(r.rejectedDays).toEqual([]);
+    expect(r.real.map((p) => minuteOfHour(p.ts) % 5)).toEqual([...Array(7).fill(4), ...Array(7).fill(1)]);
+  });
+
+  it("rejects a day with no clear grid instead of guessing", () => {
+    const flat = daySeries("2021-04-02", 4, [100, 100, 100, 100], 200);
+    const r = realReadingsByDay([...daySeries("2021-03-30", 4, values), ...flat], 5, 0.95);
+    expect(r.rejectedDays.map((d) => d.day)).toEqual(["2021-04-02"]);
+  });
+});
