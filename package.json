@@ -12,7 +12,9 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "pnpm -r --if-present lint",
     "format": "prettier --write .",
-    "smoke": "pnpm --filter @glucotrace/scripts exec tsx smoke.ts"
+    "smoke": "pnpm --filter @glucotrace/scripts exec tsx smoke.ts",
+    "check": "pnpm --filter @glucotrace/scripts exec tsx check.ts",
+    "verify": "pnpm check && pnpm test && pnpm typecheck && pnpm lint"
   },
   "devDependencies": {
     "prettier": "^3.10.3"
