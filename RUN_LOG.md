@@ -89,3 +89,25 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Outputs: data/work/glucotrace.sqlite, output/ingest-subset.json
 - Report: reports/ingest-2026-12-18T22-54-27.918Z.md
 - Note: subset: CGMacros-004, CGMacros-031, CGMacros-015, CGMacros-043, CGMacros-041, CGMacros-010, CGMacros-044, CGMacros-005, CGMacros-014, CGMacros-038
+
+## 2026-12-18T23:01:44Z — ingest (ok)
+- Command: `tsx scripts/ingest.ts`
+- Commit: 8bf5bb1
+- Duration: 1.7 s
+- Inputs: data/raw/CGMacros_dateshifted365.zip (sha256 05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d); data/raw/CGMacros/bio.csv (sha256 801abf305ebfa6e52cf0da8fc1c52f7689b8cb05f973888fb8bc4ba362802bab)
+- Counts: participant_folders=45, bio_rows=45, ok=45, empty=0, error=0, no_bio_row=0, selected=10, dexcom_real_readings_stored=28396, dexcom_interpolated_minutes_dropped=113583, meals_stored=494, rejects_stored=0, rejects_all_participants=1, days_rejected_no_grid=1
+- Gates: PASS zip-matches-published-sha256; PASS no-participant-errors; PASS subset-complete — 10 of 10
+- Outputs: data/work/glucotrace.sqlite, output/ingest-subset.json
+- Report: reports/ingest-2026-12-18T23-01-44.548Z.md
+- Note: subset: CGMacros-004, CGMacros-031, CGMacros-015, CGMacros-043, CGMacros-041, CGMacros-010, CGMacros-044, CGMacros-005, CGMacros-014, CGMacros-038
+- Note: REJECT (not in subset) CGMacros-026 line 7083: day 2021-03-31: no clear 5-minute grid (share 0.00); 3 rows not used
+
+## 2026-12-18T23:04:07Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 8bf5bb1
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=88, text_files_scanned=85, json_files_checked=1, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-18T23-04-07.848Z.md

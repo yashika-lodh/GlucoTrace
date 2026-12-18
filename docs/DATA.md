@@ -63,3 +63,28 @@ read-only Python check; ingest (commit 8) re-checks them for every participant.
 - **Demo subset: about 10 participants** mixing the three A1c groups, chosen by Dexcom coverage in commit 8.
   The ingest script reports the IDs and why each was picked.
 - Meals: Breakfast, Lunch, Dinner and Snacks all kept as meal events.
+
+## Ingest findings (2026-12-18, scripts/ingest.ts)
+- **The Dexcom grid shifts between days.** A new sensor starts its own 5-minute clock. CGMacros-026 uses
+  minutes ending in 1/6 until 2021-03-30, then 2/7 from 2021-04-01; CGMacros-018 uses 4/9 on 2024-01-28, then
+  1/6 from 2024-02-07, after a 10-day gap. A single grid per participant failed for both (shares 0.93 and 0.53),
+  so the grid is detected per day. Days without a clear grid (share below 0.95) are rejected with a reason.
+- **Many participants have the same reading count.** 2,855 real readings is a full ~10-day wear with no gaps,
+  so readings alone can't rank participants.
+- **Subset rule (decision, replaces "chosen by Dexcom coverage" above).** In each A1c band (3 / 4 / 3), keep
+  participants with at least 2,592 real readings (90% of a 10-day wear), then rank by meals with a carbs value.
+  Chosen IDs and counts are in output/ingest-subset.json; the run is logged in RUN_LOG.md.
+- **About 80% of per-minute glucose values are interpolated.** In the subset, 28,396 real readings were kept
+  and 113,583 interpolated minutes were dropped.
+- **9 different header layouts across the 45 files** (checked with `head -1` on every file):
+  - Column order varies: CGMacros-004 has `Dexcom GL` before `Libre GL`; the others have Libre first.
+  - Activity columns vary: most files have `METs`, 11 have `Intensity` instead, and 1 has `Steps` instead of
+    `Calories (Activity)` (plus an extra `RecordIndex`). GlucoTrace must not assume METs exists.
+  - 2 files have no `Amount Consumed` column; 1 has an extra `Sugar` column; only 10 have the `Unnamed: 0`
+    index column; `Amount Consumed` has a trailing space in one file.
+  - Ingest finds columns by name (trimmed), never by position, and only needs Timestamp, Dexcom GL, Meal Type
+    and the macro columns, which every layout has.
+- **Provenance spot-check.** Database row CGMacros-004 line 7 (2023-09-11 09:59, 111.0 mg/dL) matches the
+  `Dexcom GL` column of that line in the raw file.
+- **Rejected day.** 1 day rejected across all 45 participants: CGMacros-026, 2021-03-31: only 3 rows that day, no clear 5-minute grid (share 0.00); this is the gap between its two sensors. Not in the demo
+  subset; listed in the ingest report.
