@@ -6,3 +6,4 @@ export * from "./fixtures";
 export * from "./metrics";
 export * from "./handcheck";
 export * from "./explain";
+export * from "./explainable";
