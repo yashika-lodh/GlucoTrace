@@ -15,7 +15,11 @@
     "smoke": "pnpm --filter @glucotrace/scripts exec tsx smoke.ts",
     "check": "pnpm --filter @glucotrace/scripts exec tsx check.ts",
     "verify": "pnpm check && pnpm test && pnpm typecheck && pnpm lint",
-    "ingest": "pnpm --filter @glucotrace/scripts exec tsx ingest.ts"
+    "ingest": "pnpm --filter @glucotrace/scripts exec tsx ingest.ts",
+    "fixtures": "pnpm --filter @glucotrace/scripts exec tsx make-fixtures.ts",
+    "metrics": "pnpm --filter @glucotrace/scripts exec tsx compute-metrics.ts",
+    "export-handcheck": "pnpm --filter @glucotrace/scripts exec tsx export-handcheck.ts",
+    "eval-handcheck": "pnpm --filter @glucotrace/scripts exec tsx eval-handcheck.ts"
   },
   "devDependencies": {
     "prettier": "^3.10.3"

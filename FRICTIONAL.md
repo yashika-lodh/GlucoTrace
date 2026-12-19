@@ -117,3 +117,85 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **~6:07 PM — AI misread a file.** A Claude Code review said the "Rejected day" line in DATA.md was broken.
   Checked lines 89–90 myself: the sentence was complete. Claude Code said it had cut each line at 160
   characters while reading, which hid the middle of the sentence. Left the line unchanged.
+
+  ## 2026-12-19
+
+### Test fixtures
+- **~11:20 AM — Why fixtures.** The grader's clean machine has no data/raw/ and no database, so tests need real
+  data that lives in the repo. Added a fixture loader in core (builds an in-memory database) and
+  `scripts/make-fixtures.ts`, which exports a small slice from the ingest database. Code from Claude's chat
+  instructions; I ran and checked each step.
+- **11:23 AM — Exported the fixture.** CGMacros-004 (A1c below 5.7%) and CGMacros-005 (A1c 6.5% or above), one
+  from each end of the demo subset; each participant's first two days with at least 270 of 288 possible
+  readings. 1,152 readings, 19 meals, 211,600 bytes. All three gates passed (two days each, meals present,
+  under 1 MB).
+- **~11:23 AM — Licence.** CGMacros is CC BY-NC-SA 4.0, which allows sharing a subset with attribution,
+  non-commercially, under the same licence. Added data/fixtures/README.md with the source link, the licence,
+  what I changed (real readings only, renamed columns with units, provenance kept) and that dates are shifted.
+- **11:24 AM — Clean-machine tests pass.** Five tests run on the fixture alone: size under 1 MB, loads into
+  SQLite, provenance on every row, one 5-minute grid per participant-day, plausible glucose only. 19 core
+  tests pass; `pnpm check` passes.
+
+  ### Metric definitions
+- **11:37 AM — Wrote docs/METRICS.md.** Baseline (median, 30 min before), peak and time to peak (2 h), rise,
+  settle time (within 10 mg/dL of baseline, 3 h), and three skip rules (too few baseline readings, another meal
+  within 2 h, gap after the meal). Asked Claude to check the choices: added time to peak (promised in the film),
+  used 2 h instead of 3 h for the peak and overlap window so fewer meals are skipped, and left out iAUC as too
+  hard to explain. Decisions are mine; Claude drafted the wording.
+  
+  ### Metrics engine
+- **11:38 AM — Metrics engine.** `src/core/metrics.ts` implements docs/METRICS.md exactly: baseline, peak, time
+  to peak, rise, settle time and the three skip rules, each rule a named constant. Every computed metric keeps
+  the reading ids it came from. Added a `metrics` table. Code from Claude's chat instructions; I ran and checked
+  each step.
+- **11:39 AM — Tests.** 10 tests: one per rule with hand-workable answers (e.g. the spike case: baseline 100,
+  peak 150 at 45 min, rise 50, settles at 95 min), plus one on the real fixture checking every meal gets metrics
+  or a known skip reason, and that cited readings exist.
+- **11:40 AM — Broke it on purpose.** Changed the minimum baseline readings from 4 to 3; the "fewer than 4
+  baseline readings" test failed. Reverted; all tests passed again.
+- **11:41 AM — First run.** 494 meals in the demo subset: 266 computed (54%), 228 skipped (219 overlapping
+  meal, 3 too few baseline readings, 6 gap after). The "not mostly skipped" gate passed.
+- **~11:43 AM — Overlap trade-off.** The 2-hour overlap rule causes almost all skips, since participants often
+  log meals close together. Kept it: those meals' responses would mix two meals. Skips are under half, the limit
+  I set in METRICS.md, so the rule was not changed. Recorded this in METRICS.md.
+- **~11:44 AM — Sanity check.** Looked at 3 computed meals: baselines 97–118.5 mg/dL, peaks 153–209 at 55–84 min,
+  all settled within 100–144 min. Time to peak isn't a multiple of 5 because meal times and readings are on
+  different clocks (e.g. 11:30 to 12:54 = 84 min), which is correct.
+
+  ### Gate 1: hand-check
+- **~11:53 AM — Export for a blind hand-check.** Added `scripts/export-handcheck.ts`: 10 meals (each demo
+  participant's last computed meal), with readings from 30 min before to 3 h after and nearby meals, written
+  to eval/handcheck/. Picked the last meal per participant because I had already seen meals 1, 4 and 5 in a
+  spot-check. The export leaves out the code's answers.
+- **~11:55 AM — Decided to do it myself.** Considered giving the hand-check to Claude Code, but then the answers
+  would be AI checking AI-written code, and labeling them "your-input" would be false. Did all 10 by hand.
+- **~11:55 AM–1:15 PM — Hand-checked 10 meals** in Excel (not saved) following docs/METRICS.md; answers in
+  eval/hand_checks.json, each "source": "your-input". Rule questions I had to settle while working: a tied
+  peak uses the earliest minute; minute 0 belongs to neither window; minutes after 120 can't be the peak;
+  earlier meals (negative minutes) don't affect settle; an even-count median averages the middle two.
+- **Claude's help during the hand-check.** I asked Claude to check my working on 5 meals (61, 411, 453,
+  [meal id], 278). It confirmed my values on 4. On meal [meal id] it caught two errors: I had written the rise as
+  13.5 instead of −13.5, and the time to peak as −12 instead of 3. I corrected both before comparing with the
+  code. So the other 5 meals were checked without any help.
+- **Findings from the hand-check:**
+  - Meal 411: glucose still rising at the 2-hour cut-off (true peak 236 at 130 min), so the reported peak
+    (218 at 120 min) and rise understate this response.
+  - Meal 453: rise of only 7 mg/dL and "settled at 50 min"; glucose was high and falling before the meal. True
+    by the rules, misleading in plain language.
+  - Meal [meal id]: glucose falling before and after the meal; rise −13.5, flagged as no rise.
+  - Meal 278: did not settle, but its lowest value (142) was only 2.5 mg/dL above the target (139.5). With a
+    15 mg/dL margin it would count as settled, so settle time depends on a judgment-call threshold.
+  - Meal-type labels vary: "snack" here vs "Snacks" in participant 001's file.
+- **~1:15 PM — Committed my answers before the comparison,** so they couldn't be adjusted after seeing the code.
+
+### Gate 1: result
+- **1:19 PM — 10 of 10 match** (±1 mg/dL, ±5 min, settle status exact). This first run was before the
+  comparison test file existed and before the comparison code was committed; I added the test and committed
+  afterwards.
+- **1:20 PM — Gate 1 now runs in `pnpm test`.** handcheck.test.ts: 11 tests (count check + one per meal).
+  All 55 tests pass. Code from Claude's chat instructions; I ran and checked each step.
+- **1:21 PM — Honesty gate caught my own output.** `pnpm check` failed: handcheck-results.json had numbers in
+  each meal's nested `settle` object without a source. The commit still went through because I ran the
+  commands on separate lines, not joined with `&&`. Fixed the script to add a source to nested objects,
+  re-ran gate 1 (10 of 10 again) and the check passed at 1:23 PM. Now I chain check and commit with `&&`.
+  

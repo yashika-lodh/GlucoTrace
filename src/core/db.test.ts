@@ -2,11 +2,11 @@ import { describe, it, expect } from "vitest";
 import { openDb } from "./db";
 
 describe("database", () => {
-  it("creates the four tables", () => {
+  it("creates all tables", () => {
     const db = openDb();
     const names = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all()
       .map((r) => (r as { name: string }).name);
-    expect(names).toEqual(["meals", "participants", "readings", "rejects"]);
+    expect(names).toEqual(["meals", "metrics", "participants", "readings", "rejects"]);
   });
 
   it("refuses the same reading twice", () => {

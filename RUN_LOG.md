@@ -111,3 +111,99 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-18T23-04-07.848Z.md
+
+## 2026-12-19T16:23:19Z — make-fixtures (ok)
+- Command: `tsx scripts/make-fixtures.ts`
+- Commit: ef7548b
+- Duration: 0.0 s
+- Inputs: data/work/glucotrace.sqlite (sha256 67992c45b44d5b52e41847915c3fa3b8a275486029f360b6a0207355a31ff350)
+- Counts: participants=2, readings=1152, meals=19, bytes=211600
+- Gates: PASS two-days-per-participant — CGMacros-004: 2 days, CGMacros-005: 2 days; PASS meals-present — CGMacros-004: 11 meals, CGMacros-005: 8 meals; PASS under-1-mb — 211600 bytes
+- Outputs: data/fixtures/cgmacros-fixture.json
+- Report: reports/make-fixtures-2026-12-19T16-23-19.636Z.md
+
+## 2026-12-19T16:23:57Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: ef7548b
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=92, text_files_scanned=89, json_files_checked=1, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T16-23-57.051Z.md
+
+## 2026-12-19T16:41:56Z — compute-metrics (ok)
+- Command: `tsx scripts/compute-metrics.ts`
+- Commit: f33d3a8
+- Duration: 0.1 s
+- Inputs: data/work/glucotrace.sqlite (sha256 67992c45b44d5b52e41847915c3fa3b8a275486029f360b6a0207355a31ff350)
+- Counts: meals=494, computed=266, skipped_overlap=219, skipped_baseline=3, skipped_gap=6, settled=189, did_not_settle=77, no_rise=20, skipped=228
+- Gates: PASS every-meal-has-metrics-or-reason — 494 of 494; PASS not-mostly-skipped — 228 of 494 skipped (METRICS.md: revisit the rule if most are skipped)
+- Outputs: data/work/glucotrace.sqlite (metrics table)
+- Report: reports/compute-metrics-2026-12-19T16-41-56.865Z.md
+
+## 2026-12-19T16:43:49Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: f33d3a8
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=101, text_files_scanned=98, json_files_checked=1, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T16-43-49.314Z.md
+
+## 2026-12-19T16:53:14Z — export-handcheck (ok)
+- Command: `tsx scripts/export-handcheck.ts`
+- Commit: a8dbb72
+- Duration: 0.0 s
+- Inputs: data/work/glucotrace.sqlite (sha256 f080187179259f9c7dc9a71fa9983b2b9863c63efa6b8b2f2a7ed1623f5ea36f)
+- Counts: meals_exported=10, readings_exported=409
+- Gates: PASS ten-meals — 10 meals
+- Outputs: eval/handcheck, eval/hand_checks.json
+- Report: reports/export-handcheck-2026-12-19T16-53-14.848Z.md
+- Note: meals: 61, 411, 325, 453, 167, 112, 494, 278, 226, 365
+
+## 2026-12-19T18:19:40Z — eval-handcheck (ok)
+- Command: `tsx scripts/eval-handcheck.ts`
+- Commit: 65ad40a
+- Duration: 0.0 s
+- Inputs: eval/hand_checks.json (sha256 d8f12a2f94613827b9cc144e8748d8c5c348dab7919c4051404359c0eeabcf5f); eval/handcheck/meals.json (sha256 f0a1ae862a8786504d843deafc842be31e95fafcb7b3c4034161be6cf630a10f)
+- Counts: meals=10, passed=10, failed=0
+- Gates: PASS all-ten-match — 10 of 10
+- Outputs: output/handcheck-results.json
+- Report: reports/eval-handcheck-2026-12-19T18-19-40.088Z.md
+
+## 2026-12-19T18:21:26Z — check (failed)
+- Command: `tsx scripts/check.ts`
+- Commit: f6a14b7
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=121, text_files_scanned=118, json_files_checked=2, findings=5
+- Gates: PASS privacy; PASS no-key; FAIL honesty — 5 finding(s)
+- Outputs: none
+- Report: reports/check-2026-12-19T18-21-26.306Z.md
+- Note: honesty: output/handcheck-results.json — results[0].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[2].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[3].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[5].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[8].code.settle: number field(s) minutes, readingId without "source"
+
+## 2026-12-19T18:23:45Z — eval-handcheck (ok)
+- Command: `tsx scripts/eval-handcheck.ts`
+- Commit: 760f82d
+- Duration: 0.0 s
+- Inputs: eval/hand_checks.json (sha256 d8f12a2f94613827b9cc144e8748d8c5c348dab7919c4051404359c0eeabcf5f); eval/handcheck/meals.json (sha256 f0a1ae862a8786504d843deafc842be31e95fafcb7b3c4034161be6cf630a10f)
+- Counts: meals=10, passed=10, failed=0
+- Gates: PASS all-ten-match — 10 of 10
+- Outputs: output/handcheck-results.json
+- Report: reports/eval-handcheck-2026-12-19T18-23-45.681Z.md
+
+## 2026-12-19T18:23:46Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 760f82d
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=124, text_files_scanned=121, json_files_checked=2, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T18-23-46.216Z.md

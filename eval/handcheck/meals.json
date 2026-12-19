@@ -1,0 +1,116 @@
+[
+  {
+    "meal_id": 61,
+    "participant_id": "CGMacros-004",
+    "ts": "2023-09-20T20:30",
+    "meal_type": "Dinner",
+    "readings_file": "eval/handcheck/meal-61.csv",
+    "other_meals_within_3h": [
+      {
+        "ts": "2023-09-20T18:01",
+        "minutes_from_meal": -149,
+        "source": "meals table (ingest)"
+      }
+    ]
+  },
+  {
+    "meal_id": 411,
+    "participant_id": "CGMacros-005",
+    "ts": "2020-08-26T14:48",
+    "meal_type": "Lunch",
+    "readings_file": "eval/handcheck/meal-411.csv",
+    "other_meals_within_3h": []
+  },
+  {
+    "meal_id": 325,
+    "participant_id": "CGMacros-010",
+    "ts": "2020-07-01T05:40",
+    "meal_type": "breakfast",
+    "readings_file": "eval/handcheck/meal-325.csv",
+    "other_meals_within_3h": []
+  },
+  {
+    "meal_id": 453,
+    "participant_id": "CGMacros-014",
+    "ts": "2023-05-18T21:47",
+    "meal_type": "snack",
+    "readings_file": "eval/handcheck/meal-453.csv",
+    "other_meals_within_3h": [
+      {
+        "ts": "2023-05-18T18:53",
+        "minutes_from_meal": -174,
+        "source": "meals table (ingest)"
+      },
+      {
+        "ts": "2023-05-18T19:11",
+        "minutes_from_meal": -156,
+        "source": "meals table (ingest)"
+      }
+    ]
+  },
+  {
+    "meal_id": 167,
+    "participant_id": "CGMacros-015",
+    "ts": "2024-02-03T22:22",
+    "meal_type": "dinner",
+    "readings_file": "eval/handcheck/meal-167.csv",
+    "other_meals_within_3h": []
+  },
+  {
+    "meal_id": 112,
+    "participant_id": "CGMacros-031",
+    "ts": "2022-07-08T15:00",
+    "meal_type": "snack",
+    "readings_file": "eval/handcheck/meal-112.csv",
+    "other_meals_within_3h": [
+      {
+        "ts": "2022-07-08T17:31",
+        "minutes_from_meal": 151,
+        "source": "meals table (ingest)"
+      }
+    ]
+  },
+  {
+    "meal_id": 494,
+    "participant_id": "CGMacros-038",
+    "ts": "2022-02-04T06:02",
+    "meal_type": "breakfast",
+    "readings_file": "eval/handcheck/meal-494.csv",
+    "other_meals_within_3h": []
+  },
+  {
+    "meal_id": 278,
+    "participant_id": "CGMacros-041",
+    "ts": "2022-05-05T14:30",
+    "meal_type": "snack",
+    "readings_file": "eval/handcheck/meal-278.csv",
+    "other_meals_within_3h": [
+      {
+        "ts": "2022-05-05T16:50",
+        "minutes_from_meal": 140,
+        "source": "meals table (ingest)"
+      },
+      {
+        "ts": "2022-05-05T17:01",
+        "minutes_from_meal": 151,
+        "source": "meals table (ingest)"
+      }
+    ]
+  },
+  {
+    "meal_id": 226,
+    "participant_id": "CGMacros-043",
+    "ts": "2025-10-23T12:52",
+    "meal_type": "lunch",
+    "readings_file": "eval/handcheck/meal-226.csv",
+    "other_meals_within_3h": []
+  },
+  {
+    "meal_id": 365,
+    "participant_id": "CGMacros-044",
+    "ts": "2022-10-26T12:24",
+    "meal_type": "lunch",
+    "readings_file": "eval/handcheck/meal-365.csv",
+    "other_meals_within_3h": []
+  }
+]

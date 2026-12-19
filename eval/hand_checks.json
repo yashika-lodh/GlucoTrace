@@ -1,0 +1,102 @@
+[
+  {
+    "meal_id": 61,
+    "baseline_mg_dl": 110,
+    "peak_mg_dl": 145,
+    "time_to_peak_min": 24,
+    "rise_mg_dl": 35,
+    "settle_status": "settled",
+    "settle_min": 59,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 411,
+    "baseline_mg_dl": 114,
+    "peak_mg_dl": 218,
+    "time_to_peak_min": 120,
+    "rise_mg_dl": 104,
+    "settle_status": "did_not_settle",
+    "settle_min": null,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 325,
+    "baseline_mg_dl": 122,
+    "peak_mg_dl": 150,
+    "time_to_peak_min": 31,
+    "rise_mg_dl": 28,
+    "settle_status": "settled",
+    "settle_min": 86,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 453,
+    "baseline_mg_dl": 181,
+    "peak_mg_dl": 188,
+    "time_to_peak_min": 45,
+    "rise_mg_dl": 7,
+    "settle_status": "settled",
+    "settle_min": 50,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 167,
+    "baseline_mg_dl": 91.5,
+    "peak_mg_dl": 138,
+    "time_to_peak_min": 104,
+    "rise_mg_dl": 46.5,
+    "settle_status": "did_not_settle",
+    "settle_min": null,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 112,
+    "baseline_mg_dl": 148.5,
+    "peak_mg_dl": 135,
+    "time_to_peak_min": 3,
+    "rise_mg_dl": -13.5,
+    "settle_status": "settled",
+    "settle_min": 8,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 494,
+    "baseline_mg_dl": 139,
+    "peak_mg_dl": 268,
+    "time_to_peak_min": 72,
+    "rise_mg_dl": 129,
+    "settle_status": "did_not_settle",
+    "settle_min": null,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 278,
+    "baseline_mg_dl": 129.5,
+    "peak_mg_dl": 212,
+    "time_to_peak_min": 68,
+    "rise_mg_dl": 82.5,
+    "settle_status": "did_not_settle",
+    "settle_min": null,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 226,
+    "baseline_mg_dl": 106,
+    "peak_mg_dl": 160,
+    "time_to_peak_min": 49,
+    "rise_mg_dl": 54,
+    "settle_status": "settled",
+    "settle_min": 114,
+    "source": "your-input"
+  },
+  {
+    "meal_id": 365,
+    "baseline_mg_dl": 104,
+    "peak_mg_dl": 180,
+    "time_to_peak_min": 95,
+    "rise_mg_dl": 75.5,
+    "settle_status": "did_not_settle",
+    "settle_min": null,
+    "source": "your-input"
+  }
+]
