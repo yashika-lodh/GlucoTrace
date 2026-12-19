@@ -135,3 +135,10 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **11:24 AM — Clean-machine tests pass.** Five tests run on the fixture alone: size under 1 MB, loads into
   SQLite, provenance on every row, one 5-minute grid per participant-day, plausible glucose only. 19 core
   tests pass; `pnpm check` passes.
+
+  ### Metric definitions
+- **11:37 AM — Wrote docs/METRICS.md.** Baseline (median, 30 min before), peak and time to peak (2 h), rise,
+  settle time (within 10 mg/dL of baseline, 3 h), and three skip rules (too few baseline readings, another meal
+  within 2 h, gap after the meal). Asked Claude to check the choices: added time to peak (promised in the film),
+  used 2 h instead of 3 h for the peak and overlap window so fewer meals are skipped, and left out iAUC as too
+  hard to explain. Decisions are mine; Claude drafted the wording.
