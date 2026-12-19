@@ -368,3 +368,23 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-19T20-37-48.535Z.md
+
+## 2026-12-19T20:38:01Z — export-review (ok)
+- Command: `tsx scripts/export-review.ts`
+- Commit: 40c83f9
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: recordings=11, sentences=33
+- Gates: PASS at-least-30-sentences — 33 sentences
+- Outputs: eval/review/review.json
+- Report: reports/export-review-2026-12-19T20-38-01.109Z.md
+
+## 2026-12-19T20:38:01Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 40c83f9
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=158, text_files_scanned=155, json_files_checked=4, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T20-38-01.660Z.md

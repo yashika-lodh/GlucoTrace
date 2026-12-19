@@ -1,0 +1,769 @@
+[
+  {
+    "key": "CGMacros-004 2023-09-12T09:52",
+    "sentence": 1,
+    "text": "Glucose started at a baseline of 118.5 mg/dL and peaked at 209 mg/dL 62 minutes after the meal.",
+    "cites": [
+      "baseline",
+      "peak",
+      "timeToPeakMin"
+    ],
+    "facts": {
+      "baseline": 118.5,
+      "peak": 209,
+      "timeToPeakMin": 62,
+      "rise": 90.5,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 132,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-12T09:52",
+    "sentence": 2,
+    "text": "That was a rise of 90.5 mg/dL.",
+    "cites": [
+      "rise",
+      "noRise"
+    ],
+    "facts": {
+      "baseline": 118.5,
+      "peak": 209,
+      "timeToPeakMin": 62,
+      "rise": 90.5,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 132,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-12T09:52",
+    "sentence": 3,
+    "text": "Glucose returned near baseline 132 minutes after the meal.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 118.5,
+      "peak": 209,
+      "timeToPeakMin": 62,
+      "rise": 90.5,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 132,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-12T13:29",
+    "sentence": 1,
+    "text": "Glucose rose from a baseline of 97 mg/dL to a peak of 153 mg/dL, a rise of 56 mg/dL.",
+    "cites": [
+      "baseline",
+      "peak",
+      "rise"
+    ],
+    "facts": {
+      "baseline": 97,
+      "peak": 153,
+      "timeToPeakMin": 55,
+      "rise": 56,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 100,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-12T13:29",
+    "sentence": 2,
+    "text": "The peak came 55 minutes after the meal.",
+    "cites": [
+      "timeToPeakMin"
+    ],
+    "facts": {
+      "baseline": 97,
+      "peak": 153,
+      "timeToPeakMin": 55,
+      "rise": 56,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 100,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-12T13:29",
+    "sentence": 3,
+    "text": "Glucose settled back near baseline 100 minutes after the meal.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 97,
+      "peak": 153,
+      "timeToPeakMin": 55,
+      "rise": 56,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 100,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T09:49",
+    "sentence": 1,
+    "text": "Glucose started at a baseline of 102 mg/dL and peaked at 163 mg/dL 50 minutes after the meal.",
+    "cites": [
+      "baseline",
+      "peak",
+      "timeToPeakMin"
+    ],
+    "facts": {
+      "baseline": 102,
+      "peak": 163,
+      "timeToPeakMin": 50,
+      "rise": 61,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 150,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T09:49",
+    "sentence": 2,
+    "text": "That is a rise of 61 mg/dL.",
+    "cites": [
+      "rise"
+    ],
+    "facts": {
+      "baseline": 102,
+      "peak": 163,
+      "timeToPeakMin": 50,
+      "rise": 61,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 150,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T09:49",
+    "sentence": 3,
+    "text": "Glucose returned near baseline 150 minutes after the meal.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 102,
+      "peak": 163,
+      "timeToPeakMin": 50,
+      "rise": 61,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 150,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T13:37",
+    "sentence": 1,
+    "text": "Glucose started at a baseline of 95 mg/dL and reached a peak of 101 mg/dL 52 minutes after the meal.",
+    "cites": [
+      "baseline",
+      "peak",
+      "timeToPeakMin"
+    ],
+    "facts": {
+      "baseline": 95,
+      "peak": 101,
+      "timeToPeakMin": 52,
+      "rise": 6,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 57,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T13:37",
+    "sentence": 2,
+    "text": "This was a rise of 6 mg/dL.",
+    "cites": [
+      "rise",
+      "noRise"
+    ],
+    "facts": {
+      "baseline": 95,
+      "peak": 101,
+      "timeToPeakMin": 52,
+      "rise": 6,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 57,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T13:37",
+    "sentence": 3,
+    "text": "Glucose returned near baseline 57 minutes after the meal.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 95,
+      "peak": 101,
+      "timeToPeakMin": 52,
+      "rise": 6,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 57,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T21:14",
+    "sentence": 1,
+    "text": "Glucose rose from a baseline of 109 mg/dL to a peak of 142 mg/dL, a rise of 33 mg/dL.",
+    "cites": [
+      "baseline",
+      "peak",
+      "rise"
+    ],
+    "facts": {
+      "baseline": 109,
+      "peak": 142,
+      "timeToPeakMin": 40,
+      "rise": 33,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 65,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T21:14",
+    "sentence": 2,
+    "text": "The peak came 40 minutes after the meal.",
+    "cites": [
+      "timeToPeakMin"
+    ],
+    "facts": {
+      "baseline": 109,
+      "peak": 142,
+      "timeToPeakMin": 40,
+      "rise": 33,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 65,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-004 2023-09-13T21:14",
+    "sentence": 3,
+    "text": "Glucose settled back near baseline 65 minutes after the meal.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 109,
+      "peak": 142,
+      "timeToPeakMin": 40,
+      "rise": 33,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 65,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-18T09:51",
+    "sentence": 1,
+    "text": "Glucose started at a baseline of 161.5 mg/dL and reached a peak of 268 mg/dL, a rise of 106.5 mg/dL.",
+    "cites": [
+      "baseline",
+      "peak",
+      "rise",
+      "noRise"
+    ],
+    "facts": {
+      "baseline": 161.5,
+      "peak": 268,
+      "timeToPeakMin": 117,
+      "rise": 106.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-18T09:51",
+    "sentence": 2,
+    "text": "The peak came 117 minutes after the meal, and glucose may still have been rising when the peak window ended.",
+    "cites": [
+      "timeToPeakMin",
+      "peakAtWindowEnd"
+    ],
+    "facts": {
+      "baseline": 161.5,
+      "peak": 268,
+      "timeToPeakMin": 117,
+      "rise": 106.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-18T09:51",
+    "sentence": 3,
+    "text": "Glucose did not return near baseline within the window.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 161.5,
+      "peak": 268,
+      "timeToPeakMin": 117,
+      "rise": 106.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-18T13:28",
+    "sentence": 1,
+    "text": "There was no rise in glucose after this meal: from a baseline of 230 mg/dL, the change to the peak was -34 mg/dL.",
+    "cites": [
+      "noRise",
+      "baseline",
+      "rise"
+    ],
+    "facts": {
+      "baseline": 230,
+      "peak": 196,
+      "timeToPeakMin": 5,
+      "rise": -34,
+      "noRise": true,
+      "settleStatus": "settled",
+      "settleMin": 10,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-18T13:28",
+    "sentence": 2,
+    "text": "The highest reading in the peak window was 196 mg/dL, 5 minutes after the meal.",
+    "cites": [
+      "peak",
+      "timeToPeakMin"
+    ],
+    "facts": {
+      "baseline": 230,
+      "peak": 196,
+      "timeToPeakMin": 5,
+      "rise": -34,
+      "noRise": true,
+      "settleStatus": "settled",
+      "settleMin": 10,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-18T13:28",
+    "sentence": 3,
+    "text": "Glucose settled 10 minutes after the meal.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 230,
+      "peak": 196,
+      "timeToPeakMin": 5,
+      "rise": -34,
+      "noRise": true,
+      "settleStatus": "settled",
+      "settleMin": 10,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T09:50",
+    "sentence": 1,
+    "text": "Glucose started at a baseline of 141.5 mg/dL and peaked at 205 mg/dL, a rise of 63.5 mg/dL.",
+    "cites": [
+      "baseline",
+      "peak",
+      "rise",
+      "noRise"
+    ],
+    "facts": {
+      "baseline": 141.5,
+      "peak": 205,
+      "timeToPeakMin": 118,
+      "rise": 63.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T09:50",
+    "sentence": 2,
+    "text": "The peak came 118 minutes after the meal, and glucose may still have been rising when the peak window ended.",
+    "cites": [
+      "timeToPeakMin",
+      "peakAtWindowEnd"
+    ],
+    "facts": {
+      "baseline": 141.5,
+      "peak": 205,
+      "timeToPeakMin": 118,
+      "rise": 63.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T09:50",
+    "sentence": 3,
+    "text": "Glucose did not return near baseline within the window.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 141.5,
+      "peak": 205,
+      "timeToPeakMin": 118,
+      "rise": 63.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T13:22",
+    "sentence": 1,
+    "text": "Glucose started at a baseline of 160 mg/dL and rose by 20 mg/dL to a peak of 180 mg/dL.",
+    "cites": [
+      "baseline",
+      "rise",
+      "peak"
+    ],
+    "facts": {
+      "baseline": 160,
+      "peak": 180,
+      "timeToPeakMin": 16,
+      "rise": 20,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 31,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T13:22",
+    "sentence": 2,
+    "text": "The peak came 16 minutes after the meal.",
+    "cites": [
+      "timeToPeakMin"
+    ],
+    "facts": {
+      "baseline": 160,
+      "peak": 180,
+      "timeToPeakMin": 16,
+      "rise": 20,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 31,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T13:22",
+    "sentence": 3,
+    "text": "Glucose returned near baseline 31 minutes after the meal.",
+    "cites": [
+      "settleStatus",
+      "settleMin"
+    ],
+    "facts": {
+      "baseline": 160,
+      "peak": 180,
+      "timeToPeakMin": 16,
+      "rise": 20,
+      "noRise": false,
+      "settleStatus": "settled",
+      "settleMin": 31,
+      "peakAtWindowEnd": false,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T18:19",
+    "sentence": 1,
+    "text": "Glucose started at 117 mg/dL and reached a peak of 158 mg/dL, a rise of 41 mg/dL.",
+    "cites": [
+      "baseline",
+      "peak",
+      "rise",
+      "noRise"
+    ],
+    "facts": {
+      "baseline": 117,
+      "peak": 158,
+      "timeToPeakMin": 119,
+      "rise": 41,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T18:19",
+    "sentence": 2,
+    "text": "The peak came 119 minutes after the meal, and glucose may still have been rising when the peak window ended.",
+    "cites": [
+      "timeToPeakMin",
+      "peakAtWindowEnd"
+    ],
+    "facts": {
+      "baseline": 117,
+      "peak": 158,
+      "timeToPeakMin": 119,
+      "rise": 41,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T18:19",
+    "sentence": 3,
+    "text": "Glucose did not return near baseline within the window.",
+    "cites": [
+      "settleStatus"
+    ],
+    "facts": {
+      "baseline": 117,
+      "peak": 158,
+      "timeToPeakMin": 119,
+      "rise": 41,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T21:35",
+    "sentence": 1,
+    "text": "Glucose started at a baseline of 132.5 mg/dL and reached a peak of 190 mg/dL 118 minutes after the meal, a rise of 57.5 mg/dL.",
+    "cites": [
+      "baseline",
+      "peak",
+      "timeToPeakMin",
+      "rise"
+    ],
+    "facts": {
+      "baseline": 132.5,
+      "peak": 190,
+      "timeToPeakMin": 118,
+      "rise": 57.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T21:35",
+    "sentence": 2,
+    "text": "Glucose may still have been rising when the peak window ended.",
+    "cites": [
+      "peakAtWindowEnd"
+    ],
+    "facts": {
+      "baseline": 132.5,
+      "peak": 190,
+      "timeToPeakMin": 118,
+      "rise": 57.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  },
+  {
+    "key": "CGMacros-005 2020-08-19T21:35",
+    "sentence": 3,
+    "text": "Glucose did not return near baseline within the window.",
+    "cites": [
+      "settleStatus"
+    ],
+    "facts": {
+      "baseline": 132.5,
+      "peak": 190,
+      "timeToPeakMin": 118,
+      "rise": 57.5,
+      "noRise": false,
+      "settleStatus": "did_not_settle",
+      "settleMin": null,
+      "peakAtWindowEnd": true,
+      "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
+    },
+    "verdict": "",
+    "note": "",
+    "source": "your-input"
+  }
+]
