@@ -43,3 +43,8 @@ so any number can be traced to its database rows and, through them, to the CGMac
 - 10 meals hand-checked against these definitions (gate 1, commit 12): tolerance ±1 mg/dL and ±5 min.
 - Skip counts and reasons are logged on every run of `scripts/compute-metrics.ts`. If the skip rules remove most
   meals, the rule is revisited and the change logged, not quietly loosened.
+
+## First run (2026-12-19, scripts/compute-metrics.ts, demo subset)
+- 494 meals: 266 computed (54%), 228 skipped: 219 overlapping meal, 3 too few baseline readings, 6 gap after.
+- The overlap rule removes most of the skipped meals. Kept as a trade-off: those meals' responses would mix
+  two meals. Skips stay under half, the limit set above, so the rule was not changed.
