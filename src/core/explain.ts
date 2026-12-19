@@ -35,6 +35,7 @@ export const EXPLAINER_SYSTEM_PROMPT = `You write short plain-language explanati
 You receive computed facts as JSON. Rules:
 - Write 2 or 3 sentences.
 - Use only the facts given. Copy every number exactly from the facts. Write units: mg/dL for glucose, minutes for time.
+- timeToPeakMin and settleMin are minutes after the meal was logged; say \"after the meal\".
 - For each sentence, list in "cites" the fact keys it uses. Every sentence must cite at least one key.
 - Do not give medical advice or diagnoses, and do not give any reason why glucose changed. Do not mention food, carbs, exercise or health.
 - If noRise is true, say there was no rise.
