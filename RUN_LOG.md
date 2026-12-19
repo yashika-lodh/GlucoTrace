@@ -162,3 +162,28 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Outputs: eval/handcheck, eval/hand_checks.json
 - Report: reports/export-handcheck-2026-12-19T16-53-14.848Z.md
 - Note: meals: 61, 411, 325, 453, 167, 112, 494, 278, 226, 365
+
+## 2026-12-19T18:19:40Z — eval-handcheck (ok)
+- Command: `tsx scripts/eval-handcheck.ts`
+- Commit: 65ad40a
+- Duration: 0.0 s
+- Inputs: eval/hand_checks.json (sha256 d8f12a2f94613827b9cc144e8748d8c5c348dab7919c4051404359c0eeabcf5f); eval/handcheck/meals.json (sha256 f0a1ae862a8786504d843deafc842be31e95fafcb7b3c4034161be6cf630a10f)
+- Counts: meals=10, passed=10, failed=0
+- Gates: PASS all-ten-match — 10 of 10
+- Outputs: output/handcheck-results.json
+- Report: reports/eval-handcheck-2026-12-19T18-19-40.088Z.md
+
+## 2026-12-19T18:21:26Z — check (failed)
+- Command: `tsx scripts/check.ts`
+- Commit: f6a14b7
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=121, text_files_scanned=118, json_files_checked=2, findings=5
+- Gates: PASS privacy; PASS no-key; FAIL honesty — 5 finding(s)
+- Outputs: none
+- Report: reports/check-2026-12-19T18-21-26.306Z.md
+- Note: honesty: output/handcheck-results.json — results[0].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[2].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[3].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[5].code.settle: number field(s) minutes, readingId without "source"
+- Note: honesty: output/handcheck-results.json — results[8].code.settle: number field(s) minutes, readingId without "source"
