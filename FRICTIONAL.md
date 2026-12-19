@@ -69,3 +69,51 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **10:32 PM — Entry names the previous commit.** The first entry records commit `32ae92d` because I ran smoke
   before committing `scripts/smoke.ts`, so that commit doesn't contain the script that ran. From now on I
   commit before a logged run, so every entry points at the code that produced it.
+
+  ## 2026-12-18
+
+### Ethics gate
+- **~4:17–4:23 PM — Ethics gate.** Added `pnpm check` with three checks: privacy (forbidden files like .env,
+  .sqlite and data/raw, files tracked despite .gitignore, and secret patterns), no-key (code under src/ or
+  scripts/ must never name the API key variable), and honesty (every number in output/ and reports/ JSON
+  needs a `source`). Added `pnpm verify` to run check, tests, typecheck and lint together. Code from Claude's
+  chat instructions; I ran and checked each step.
+- **~4:23 PM — JSON rule written down.** Added the `source` convention to docs/AGENTS.md, since the honesty
+  check enforces it. Committed together with `pnpm check` (b017960).
+- **4:24 PM — First real run failed.** `pnpm check` caught a root `.DS_Store` still tracked by git. My
+  commit-1 cleanup (`**/.DS_Store`) had only removed the ones inside fall-2026/. Untracked it (committed
+  4:25 PM); the gate passed at 4:25 PM.
+- **4:26 PM — Planted failures.** Staged a fake key and a key-variable reference, and wrote an output JSON
+  with a number but no source. All three gates failed as expected. Removed the files; the gate passed again
+  at 4:27 PM. Run logs committed 4:29 PM.
+
+  ### Dataset
+- **~4:40 PM — Downloaded CGMacros 1.0.0** file by file into data/raw/ (gitignored) instead of the bundled
+  ZIP, because SHA256SUMS.txt lists the individual files. Skipped the gut-health and microbes dictionaries
+  (not used).
+- **~4:45 PM — Checksum format.** SHA256SUMS.txt uses one space between hash and filename, which `shasum -c`
+  rejects. Checked a copy with fixed spacing; the original file is untouched.
+- **~4:46–4:48 PM — LICENSE.txt came back empty.** The plain and `?download` links returned 0 bytes, even
+  with `curl -f`. The `?inline` link returned the full 17,406 bytes. All 5 files now match SHA256SUMS.txt
+  (zip, PDF dictionary, 2 CSV dictionaries, licence: CC BY-NC-SA 4.0).
+
+  ### Ingest
+- **5:45 PM — First ingest run failed.** 2 participants errored (CGMacros-018, -026: no clear 5-minute grid,
+  shares 0.93 and 0.53), and all 10 chosen participants had exactly 2,855 readings, so the "most readings"
+  rule was really choosing by ID.
+- **~5:46–5:51 PM — Found the cause day by day.** Each day sits on one grid, but the grid shifts between days
+  when a new sensor starts (026: minutes 1/6, then 2/7). Moved grid detection to per day, with tests that
+  reproduce the bug. Committed 5:51 PM.
+- **~5:54 PM — New subset rule.** 2,855 readings is a full ~10-day wear, so many participants tie. Now: at
+  least 2,592 readings (90% of a wear), ranked by meals with a carbs value, 3/4/3 across A1c bands.
+- **5:54 PM — Re-run passed.** 45 ok, 0 errors, all gates pass. 28,396 real readings kept, 113,583
+  interpolated minutes dropped. Code from Claude's chat instructions; I ran and checked each step.
+- **~5:55–6:01 PM (estimate) — Provenance spot-check looked wrong.** Database row for CGMacros-004 line 7 had
+  111.0, which sat where Libre was in 001's file. The header showed 004 puts Dexcom first; ingest reads
+  columns by name, so it was right. Checked all files: 9 different header layouts.
+- **6:01 PM — Untraceable count.** The report counted 1 rejected day but didn't say which. Changed ingest to
+  list rejects for participants outside the subset: CGMacros-026, 2021-03-31, 3 rows (the gap between
+  sensors). Runs and DATA.md findings committed together at 6:04 PM.
+- **~6:07 PM — AI misread a file.** A Claude Code review said the "Rejected day" line in DATA.md was broken.
+  Checked lines 89–90 myself: the sentence was complete. Claude Code said it had cut each line at 160
+  characters while reading, which hid the middle of the sentence. Left the line unchanged.

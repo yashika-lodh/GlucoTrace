@@ -109,3 +109,9 @@ data/      raw/ (gitignored) · work/ (gitignored) · fixtures/ (committed, smal
 reports/   per-run audit reports
 output/    model_runs/, handcheck/, generated artifacts
 ```
+
+## JSON output convention (enforced by `pnpm check`)
+Every JSON object written to `output/` or `reports/` that contains a number must also contain a `source` field
+naming the script and record it came from, e.g.
+`{"rise": 42, "unit": "mg/dL", "source": "scripts/compute-metrics.ts, meal 812"}`.
+Model judgments use `"source": "model-inference"`; values entered by Yashika use `"source": "your-input"`.

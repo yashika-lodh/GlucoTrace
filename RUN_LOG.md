@@ -11,3 +11,103 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS required-files-present
 - Outputs: none
 - Report: reports/smoke-2026-12-18T03-32-39.092Z.md
+
+## 2026-12-18T21:24:20Z — check (failed)
+- Command: `tsx scripts/check.ts`
+- Commit: b017960
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=74, text_files_scanned=70, json_files_checked=0, findings=1
+- Gates: FAIL privacy — 1 finding(s); PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-18T21-24-20.573Z.md
+- Note: privacy: .DS_Store — tracked but matches .gitignore
+
+## 2026-12-18T21:25:55Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 150dee2
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=73, text_files_scanned=70, json_files_checked=0, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-18T21-25-55.629Z.md
+
+## 2026-12-18T21:26:53Z — check (failed)
+- Command: `tsx scripts/check.ts`
+- Commit: 150dee2
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=74, text_files_scanned=71, json_files_checked=1, findings=3
+- Gates: FAIL privacy — 1 finding(s); FAIL no-key — 1 finding(s); FAIL honesty — 1 finding(s)
+- Outputs: none
+- Report: reports/check-2026-12-18T21-26-53.416Z.md
+- Note: privacy: scripts/planted.ts — Anthropic key pattern (line 1)
+- Note: no-key: scripts/planted.ts — code references the API key variable (line 1)
+- Note: honesty: output/planted.json — (top level): number field(s) rise without "source"
+
+## 2026-12-18T21:27:02Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 150dee2
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=73, text_files_scanned=70, json_files_checked=0, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-18T21-27-02.979Z.md
+
+## 2026-12-18T21:27:09Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 150dee2
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=73, text_files_scanned=70, json_files_checked=0, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-18T21-27-09.204Z.md
+
+## 2026-12-18T22:45:22Z — ingest (failed)
+- Command: `tsx scripts/ingest.ts`
+- Commit: dddbc8f
+- Duration: 1.6 s
+- Inputs: data/raw/CGMacros_dateshifted365.zip (sha256 05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d); data/raw/CGMacros/bio.csv (sha256 801abf305ebfa6e52cf0da8fc1c52f7689b8cb05f973888fb8bc4ba362802bab)
+- Counts: participant_folders=45, bio_rows=45, ok=43, empty=0, error=2, no_bio_row=0, selected=10, dexcom_real_readings_stored=28550, dexcom_interpolated_minutes_dropped=114200, meals_stored=406, rejects_stored=0, rejects_all_participants=0
+- Gates: PASS zip-matches-published-sha256; FAIL no-participant-errors — 2 participant(s) with errors; PASS subset-complete — 10 of 10
+- Outputs: data/work/glucotrace.sqlite, output/ingest-subset.json
+- Report: reports/ingest-2026-12-18T22-45-22.977Z.md
+- Note: subset: CGMacros-004, CGMacros-006, CGMacros-021, CGMacros-010, CGMacros-011, CGMacros-013, CGMacros-016, CGMacros-005, CGMacros-014, CGMacros-036
+- Note: ERROR CGMacros-018: no clear 5-minute Dexcom grid (share 0.93)
+- Note: ERROR CGMacros-026: no clear 5-minute Dexcom grid (share 0.53)
+
+## 2026-12-18T22:54:27Z — ingest (ok)
+- Command: `tsx scripts/ingest.ts`
+- Commit: 767b25b
+- Duration: 1.6 s
+- Inputs: data/raw/CGMacros_dateshifted365.zip (sha256 05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d); data/raw/CGMacros/bio.csv (sha256 801abf305ebfa6e52cf0da8fc1c52f7689b8cb05f973888fb8bc4ba362802bab)
+- Counts: participant_folders=45, bio_rows=45, ok=45, empty=0, error=0, no_bio_row=0, selected=10, dexcom_real_readings_stored=28396, dexcom_interpolated_minutes_dropped=113583, meals_stored=494, rejects_stored=0, rejects_all_participants=1, days_rejected_no_grid=1
+- Gates: PASS zip-matches-published-sha256; PASS no-participant-errors; PASS subset-complete — 10 of 10
+- Outputs: data/work/glucotrace.sqlite, output/ingest-subset.json
+- Report: reports/ingest-2026-12-18T22-54-27.918Z.md
+- Note: subset: CGMacros-004, CGMacros-031, CGMacros-015, CGMacros-043, CGMacros-041, CGMacros-010, CGMacros-044, CGMacros-005, CGMacros-014, CGMacros-038
+
+## 2026-12-18T23:01:44Z — ingest (ok)
+- Command: `tsx scripts/ingest.ts`
+- Commit: 8bf5bb1
+- Duration: 1.7 s
+- Inputs: data/raw/CGMacros_dateshifted365.zip (sha256 05c8b0e6f1a2757050aced55ce4bf6ab2ac9b30f2fd8ca193056812d9c621d4d); data/raw/CGMacros/bio.csv (sha256 801abf305ebfa6e52cf0da8fc1c52f7689b8cb05f973888fb8bc4ba362802bab)
+- Counts: participant_folders=45, bio_rows=45, ok=45, empty=0, error=0, no_bio_row=0, selected=10, dexcom_real_readings_stored=28396, dexcom_interpolated_minutes_dropped=113583, meals_stored=494, rejects_stored=0, rejects_all_participants=1, days_rejected_no_grid=1
+- Gates: PASS zip-matches-published-sha256; PASS no-participant-errors; PASS subset-complete — 10 of 10
+- Outputs: data/work/glucotrace.sqlite, output/ingest-subset.json
+- Report: reports/ingest-2026-12-18T23-01-44.548Z.md
+- Note: subset: CGMacros-004, CGMacros-031, CGMacros-015, CGMacros-043, CGMacros-041, CGMacros-010, CGMacros-044, CGMacros-005, CGMacros-014, CGMacros-038
+- Note: REJECT (not in subset) CGMacros-026 line 7083: day 2021-03-31: no clear 5-minute grid (share 0.00); 3 rows not used
+
+## 2026-12-18T23:04:07Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 8bf5bb1
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=88, text_files_scanned=85, json_files_checked=1, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-18T23-04-07.848Z.md

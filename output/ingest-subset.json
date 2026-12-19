@@ -1,0 +1,95 @@
+{
+  "description": "Participants chosen for the GlucoTrace demo: in each A1c band, those with at least 2,592 real Dexcom readings, ranked by meals with a carbs value. Bands use common A1c cutoffs (external standard), not a diagnosis.",
+  "participants": [
+    {
+      "id": "CGMacros-004",
+      "a1c_band": "A1c below 5.7%",
+      "a1c_pct": 5.5,
+      "dexcom_real_readings": 2855,
+      "meals": 62,
+      "meals_with_carbs": 62,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-004/CGMacros-004.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-031",
+      "a1c_band": "A1c below 5.7%",
+      "a1c_pct": 5.1,
+      "dexcom_real_readings": 2734,
+      "meals": 54,
+      "meals_with_carbs": 54,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-031/CGMacros-031.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-015",
+      "a1c_band": "A1c below 5.7%",
+      "a1c_pct": 5.4,
+      "dexcom_real_readings": 2842,
+      "meals": 52,
+      "meals_with_carbs": 52,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-015/CGMacros-015.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-043",
+      "a1c_band": "A1c 5.7–6.4%",
+      "a1c_pct": 6,
+      "dexcom_real_readings": 2852,
+      "meals": 64,
+      "meals_with_carbs": 64,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-043/CGMacros-043.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-041",
+      "a1c_band": "A1c 5.7–6.4%",
+      "a1c_pct": 6.3,
+      "dexcom_real_readings": 2849,
+      "meals": 48,
+      "meals_with_carbs": 48,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-041/CGMacros-041.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-010",
+      "a1c_band": "A1c 5.7–6.4%",
+      "a1c_pct": 5.7,
+      "dexcom_real_readings": 2855,
+      "meals": 45,
+      "meals_with_carbs": 45,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-010/CGMacros-010.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-044",
+      "a1c_band": "A1c 5.7–6.4%",
+      "a1c_pct": 6,
+      "dexcom_real_readings": 2845,
+      "meals": 43,
+      "meals_with_carbs": 43,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-044/CGMacros-044.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-005",
+      "a1c_band": "A1c 6.5% or above",
+      "a1c_pct": 6.6,
+      "dexcom_real_readings": 2855,
+      "meals": 46,
+      "meals_with_carbs": 46,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-005/CGMacros-005.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-014",
+      "a1c_band": "A1c 6.5% or above",
+      "a1c_pct": 7.1,
+      "dexcom_real_readings": 2855,
+      "meals": 40,
+      "meals_with_carbs": 40,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-014/CGMacros-014.csv and data/raw/CGMacros/bio.csv"
+    },
+    {
+      "id": "CGMacros-038",
+      "a1c_band": "A1c 6.5% or above",
+      "a1c_pct": 7.2,
+      "dexcom_real_readings": 2854,
+      "meals": 40,
+      "meals_with_carbs": 40,
+      "source": "scripts/ingest.ts from data/raw/CGMacros/CGMacros-038/CGMacros-038.csv and data/raw/CGMacros/bio.csv"
+    }
+  ]
+}
