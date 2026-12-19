@@ -40,7 +40,8 @@
         "settle": {
           "status": "settled",
           "minutes": 59,
-          "readingId": 2732
+          "readingId": 2732,
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -78,7 +79,8 @@
         "noRise": false,
         "settle": {
           "status": "did_not_settle",
-          "reason": "did not return within 3 hours"
+          "reason": "did not return within 3 hours",
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -117,7 +119,8 @@
         "settle": {
           "status": "settled",
           "minutes": 86,
-          "readingId": 16973
+          "readingId": 16973,
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -156,7 +159,8 @@
         "settle": {
           "status": "settled",
           "minutes": 50,
-          "readingId": 25429
+          "readingId": 25429,
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -194,7 +198,8 @@
         "noRise": false,
         "settle": {
           "status": "did_not_settle",
-          "reason": "did not return within 3 hours"
+          "reason": "did not return within 3 hours",
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -233,7 +238,8 @@
         "settle": {
           "status": "settled",
           "minutes": 8,
-          "readingId": 5388
+          "readingId": 5388,
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -271,7 +277,8 @@
         "noRise": false,
         "settle": {
           "status": "did_not_settle",
-          "reason": "did not return within 3 hours"
+          "reason": "did not return within 3 hours",
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -309,7 +316,8 @@
         "noRise": false,
         "settle": {
           "status": "did_not_settle",
-          "reason": "next meal started before glucose settled"
+          "reason": "next meal started before glucose settled",
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -348,7 +356,8 @@
         "settle": {
           "status": "settled",
           "minutes": 114,
-          "readingId": 11074
+          "readingId": 11074,
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
@@ -386,7 +395,8 @@
         "noRise": false,
         "settle": {
           "status": "did_not_settle",
-          "reason": "did not return within 3 hours"
+          "reason": "did not return within 3 hours",
+          "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
         },
         "source": "src/core/metrics.ts via scripts/eval-handcheck.ts"
       }
