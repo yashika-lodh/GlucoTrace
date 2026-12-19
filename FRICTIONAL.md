@@ -142,3 +142,22 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   within 2 h, gap after the meal). Asked Claude to check the choices: added time to peak (promised in the film),
   used 2 h instead of 3 h for the peak and overlap window so fewer meals are skipped, and left out iAUC as too
   hard to explain. Decisions are mine; Claude drafted the wording.
+  
+  ### Metrics engine
+- **11:38 AM — Metrics engine.** `src/core/metrics.ts` implements docs/METRICS.md exactly: baseline, peak, time
+  to peak, rise, settle time and the three skip rules, each rule a named constant. Every computed metric keeps
+  the reading ids it came from. Added a `metrics` table. Code from Claude's chat instructions; I ran and checked
+  each step.
+- **11:39 AM — Tests.** 10 tests: one per rule with hand-workable answers (e.g. the spike case: baseline 100,
+  peak 150 at 45 min, rise 50, settles at 95 min), plus one on the real fixture checking every meal gets metrics
+  or a known skip reason, and that cited readings exist.
+- **11:40 AM — Broke it on purpose.** Changed the minimum baseline readings from 4 to 3; the "fewer than 4
+  baseline readings" test failed. Reverted; all tests passed again.
+- **11:41 AM — First run.** 494 meals in the demo subset: 266 computed (54%), 228 skipped (219 overlapping
+  meal, 3 too few baseline readings, 6 gap after). The "not mostly skipped" gate passed.
+- **~11:43 AM — Overlap trade-off.** The 2-hour overlap rule causes almost all skips, since participants often
+  log meals close together. Kept it: those meals' responses would mix two meals. Skips are under half, the limit
+  I set in METRICS.md, so the rule was not changed. Recorded this in METRICS.md.
+- **~11:44 AM — Sanity check.** Looked at 3 computed meals: baselines 97–118.5 mg/dL, peaks 153–209 at 55–84 min,
+  all settled within 100–144 min. Time to peak isn't a multiple of 5 because meal times and readings are on
+  different clocks (e.g. 11:30 to 12:54 = 84 min), which is correct.
