@@ -117,3 +117,21 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **~6:07 PM — AI misread a file.** A Claude Code review said the "Rejected day" line in DATA.md was broken.
   Checked lines 89–90 myself: the sentence was complete. Claude Code said it had cut each line at 160
   characters while reading, which hid the middle of the sentence. Left the line unchanged.
+
+  ## 2026-12-19
+
+### Test fixtures
+- **~11:20 AM — Why fixtures.** The grader's clean machine has no data/raw/ and no database, so tests need real
+  data that lives in the repo. Added a fixture loader in core (builds an in-memory database) and
+  `scripts/make-fixtures.ts`, which exports a small slice from the ingest database. Code from Claude's chat
+  instructions; I ran and checked each step.
+- **11:23 AM — Exported the fixture.** CGMacros-004 (A1c below 5.7%) and CGMacros-005 (A1c 6.5% or above), one
+  from each end of the demo subset; each participant's first two days with at least 270 of 288 possible
+  readings. 1,152 readings, 19 meals, 211,600 bytes. All three gates passed (two days each, meals present,
+  under 1 MB).
+- **~11:23 AM — Licence.** CGMacros is CC BY-NC-SA 4.0, which allows sharing a subset with attribution,
+  non-commercially, under the same licence. Added data/fixtures/README.md with the source link, the licence,
+  what I changed (real readings only, renamed columns with units, provenance kept) and that dates are shifted.
+- **11:24 AM — Clean-machine tests pass.** Five tests run on the fixture alone: size under 1 MB, loads into
+  SQLite, provenance on every row, one 5-minute grid per participant-day, plausible glucose only. 19 core
+  tests pass; `pnpm check` passes.
