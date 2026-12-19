@@ -5,3 +5,4 @@ export * from "./cgmacros";
 export * from "./fixtures";
 export * from "./metrics";
 export * from "./handcheck";
+export * from "./explain";
