@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { compareHandCheck, HANDCHECK_TOLERANCE, parseHandcheckCsv, type HandCheck, type HandCheckMeal } from "@glucotrace/core";
+import { compareHandCheck, HANDCHECK_TOLERANCE, parseHandcheckCsv, type HandCheck, type HandCheckMeal, type MealMetrics } from "@glucotrace/core";
 import { ROOT } from "./lib/paths";
 import { finishRun, startRun } from "./lib/runlog";
 
@@ -8,6 +8,12 @@ const HAND = "eval/hand_checks.json";
 const MEALS = "eval/handcheck/meals.json";
 const OUT = "output/handcheck-results.json";
 const read = (p: string) => readFileSync(path.join(ROOT, p), "utf8");
+const CODE_SOURCE = "src/core/metrics.ts via scripts/eval-handcheck.ts";
+// Every nested object with numbers needs its own source (pnpm check, honesty).
+const withSource = (c: MealMetrics) =>
+  c.status === "computed"
+    ? { ...c, settle: { ...c.settle, source: CODE_SOURCE }, source: CODE_SOURCE }
+    : { ...c, source: CODE_SOURCE };
 const run = startRun("eval-handcheck", { inputs: [HAND, MEALS] });
 
 try {
@@ -30,7 +36,7 @@ try {
     results: results.map((r) => ({
       meal_id: r.meal_id, pass: r.pass, diffs: r.diffs, source: "scripts/eval-handcheck.ts",
       hand: r.hand,
-      code: r.code ? { ...r.code, source: "src/core/metrics.ts via scripts/eval-handcheck.ts" } : null,
+      code: r.code ? withSource(r.code) : null,
     })),
     summary: { passed, total: results.length, source: "scripts/eval-handcheck.ts" },
   }, null, 2) + "\n");
