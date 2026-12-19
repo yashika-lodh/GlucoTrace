@@ -36,3 +36,9 @@ warning, not a failure, because it states nothing false. Seen in the first live 
 CGMacros-004 2023-09-12T09:52 cites noRise and peakAtWindowEnd without stating them).
 Limit: the forbidden list is a word list, so a cause phrased in other words can slip through.
 That is why gate 4 is a human review.
+
+## Gate 3: planted errors (src/core/planted.ts)
+Each recorded explanation is broken in nine known ways (wrong number, missing unit, uncited number,
+cause word, advice, no citation, unknown key, too long, edge case omitted). The verifier must catch
+every one. A tenth plant, a cause in other words ("The large lunch drove this rise."), is expected to
+pass: it shows the word-list limit and why gate 4 is a human review.

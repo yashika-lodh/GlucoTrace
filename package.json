@@ -21,7 +21,8 @@
     "export-handcheck": "pnpm --filter @glucotrace/scripts exec tsx export-handcheck.ts",
     "eval-handcheck": "pnpm --filter @glucotrace/scripts exec tsx eval-handcheck.ts",
     "explain": "pnpm --filter @glucotrace/scripts exec tsx explain.ts",
-    "verify-explanations": "pnpm --filter @glucotrace/scripts exec tsx verify-explanations.ts"
+    "verify-explanations": "pnpm --filter @glucotrace/scripts exec tsx verify-explanations.ts",
+    "eval-planted": "pnpm --filter @glucotrace/scripts exec tsx eval-planted.ts"
   },
   "devDependencies": {
     "prettier": "^3.10.3"
