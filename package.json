@@ -17,7 +17,8 @@
     "verify": "pnpm check && pnpm test && pnpm typecheck && pnpm lint",
     "ingest": "pnpm --filter @glucotrace/scripts exec tsx ingest.ts",
     "fixtures": "pnpm --filter @glucotrace/scripts exec tsx make-fixtures.ts",
-    "metrics": "pnpm --filter @glucotrace/scripts exec tsx compute-metrics.ts"
+    "metrics": "pnpm --filter @glucotrace/scripts exec tsx compute-metrics.ts",
+    "export-handcheck": "pnpm --filter @glucotrace/scripts exec tsx export-handcheck.ts"
   },
   "devDependencies": {
     "prettier": "^3.10.3"
