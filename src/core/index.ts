@@ -3,3 +3,4 @@ export * from "./schema";
 export * from "./db";
 export * from "./cgmacros";
 export * from "./fixtures";
+export * from "./metrics";

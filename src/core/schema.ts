@@ -41,3 +41,22 @@ CREATE TABLE IF NOT EXISTS rejects (
   reason TEXT NOT NULL
 );
 `;
+
+export const METRICS_SCHEMA = `
+CREATE TABLE IF NOT EXISTS metrics (
+  meal_id INTEGER PRIMARY KEY REFERENCES meals(id),
+  status TEXT NOT NULL,
+  skip_reason TEXT,
+  baseline_mg_dl REAL,
+  peak_mg_dl REAL,
+  time_to_peak_min REAL,
+  rise_mg_dl REAL,
+  no_rise INTEGER,
+  settle_status TEXT,
+  settle_min REAL,
+  settle_reason TEXT,
+  baseline_reading_ids TEXT,
+  peak_reading_id INTEGER,
+  settle_reading_id INTEGER
+);
+`;
