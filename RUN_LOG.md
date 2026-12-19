@@ -307,3 +307,24 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-19T20-32-54.330Z.md
+
+## 2026-12-19T20:34:43Z — eval-planted (ok)
+- Command: `tsx scripts/eval-planted.ts`
+- Commit: d1ed3b9
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 25fed4dcd75d2f78af56e4ef968e66cd5fe3b97c03bd53bd1be332d20ea85c89)
+- Counts: planted=27, caught=27, missed=0, known_miss_plants=3
+- Gates: PASS every-planted-error-caught — 27 of 27 caught
+- Outputs: output/planted-results.json
+- Report: reports/eval-planted-2026-12-19T20-34-43.393Z.md
+- Note: 3 cause-in-other-words plants: the word list is not expected to catch these (docs/EXPLAINER.md, Limit)
+
+## 2026-12-19T20:35:27Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: d1ed3b9
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=148, text_files_scanned=145, json_files_checked=4, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T20-35-27.427Z.md
