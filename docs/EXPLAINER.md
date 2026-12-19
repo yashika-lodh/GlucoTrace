@@ -27,3 +27,12 @@ Skipped meals are never sent to the model; the app shows the code's skip reason 
 `--system-prompt` (replaces Claude Code's default prompt and the repo instructions) and
 `--tools ""` (the model cannot read files or run commands). Responses are recorded with the
 model name and replayed in tests, so tests never call the model.
+
+## Verifier (src/core/verify.ts)
+Checks every sentence in code: length, citations, every number equals a cited fact, units,
+forbidden words, and the three edge cases. A number matching a fact the sentence does not cite fails.
+Decision: an extra citation (citing a fact the sentence does not state, or a false flag) is a
+warning, not a failure, because it states nothing false. Seen in the first live run (meal
+CGMacros-004 2023-09-12T09:52 cites noRise and peakAtWindowEnd without stating them).
+Limit: the forbidden list is a word list, so a cause phrased in other words can slip through.
+That is why gate 4 is a human review.
