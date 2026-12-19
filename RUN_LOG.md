@@ -207,3 +207,53 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-19T18-23-46.216Z.md
+
+## 2026-12-19T20:14:57Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: a329cf5
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=126, text_files_scanned=123, json_files_checked=2, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T20-14-57.931Z.md
+
+## 2026-12-19T20:16:27Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: cc61327
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=129, text_files_scanned=126, json_files_checked=2, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T20-16-27.668Z.md
+
+## 2026-12-19T20:19:29Z — explain (ok)
+- Command: `tsx scripts/explain.ts --mode live --limit 3`
+- Commit: cc6dc72
+- Duration: 12.6 s
+- Inputs: data/fixtures/cgmacros-fixture.json (sha256 0fc1df7a8bbcd7cce4d17d038cbb9c688d517f0657d29e702991f539fe3ca31e); data/fixtures/explanations.json (sha256 missing)
+- Counts: computed_meals=11, called=3, parse_errors=0, recorded_total=3
+- Gates: PASS every-reply-parsed — 0 of 3 failed to parse
+- Outputs: data/fixtures/explanations.json
+- Report: reports/explain-2026-12-19T20-19-29.713Z.md
+
+## 2026-12-19T20:19:30Z — explain (ok)
+- Command: `tsx scripts/explain.ts --mode replay`
+- Commit: cc6dc72
+- Duration: 0.0 s
+- Inputs: data/fixtures/cgmacros-fixture.json (sha256 0fc1df7a8bbcd7cce4d17d038cbb9c688d517f0657d29e702991f539fe3ca31e); data/fixtures/explanations.json (sha256 e44d9c8c39b59092295260cc1ad756aff8014e4cb695faab65f88f1ed58c1c56)
+- Counts: recordings=3, drift=0, old_prompt=0, unparsed=0
+- Gates: PASS has-recordings — 3 recordings; PASS facts-unchanged — none; PASS prompt-unchanged — 0 recorded with an older prompt; PASS all-parsed — 0 unparsed
+- Outputs: none
+- Report: reports/explain-2026-12-19T20-19-30.264Z.md
+
+## 2026-12-19T20:21:27Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: cc6dc72
+- Duration: 0.0 s
+- Inputs: none
+- Counts: tracked_files=130, text_files_scanned=127, json_files_checked=2, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-19T20-21-27.566Z.md
