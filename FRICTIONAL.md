@@ -256,6 +256,18 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **8:47 PM — Tried to break it four ways.** A wrong number in a recorded sentence: verifier failed that
   meal. A recorded fact changed: replay and 3 tests failed. Database missing: clear message, no crash.
   No raw data or database: all 206 tests still pass. Restored everything; git status showed only logs.
-- **~[time] — Honest run.** docs/HONEST_RUN.md: the break results, my limits list, and a clean run of
+- **8:49 PM — Honest run.** docs/HONEST_RUN.md: the break results, my limits list, and a clean run of
   every command appended straight from the terminal. Code and doc structure from Claude's chat
   instructions; outputs are from my machine.
+
+  - **8:55 PM — Attestation.** docs/ATTESTATION.md labels every field as record, script-output,
+  local-evidence, external-source, model-inference, your-input or missing, with its source; ethics gate
+  output pasted. Table drafted from Claude's chat instructions; I checked it against the code and signed it.
+
+- **~9:03 PM — Minimal env for claude -p.** Comparing AGENTS.md with the code, I found the helper passed my
+  whole shell environment, though the hard rules say PATH and HOME only. Fixed the code rather than the
+  rule; login still works.
+- **~9:04 PM — Human card and AGENTS.md updated together.** New docs/glucotrace.card.md (purpose, what it
+  can and cannot verify, dependencies, annotated commands, failure modes). AGENTS.md had drifted from the
+  build (planned script names, output/model_runs/, sentence statuses); updated those lines to match
+  what exists, keeping all nine sections. Marked first-run.ts as not built.
