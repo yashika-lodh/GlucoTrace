@@ -6,7 +6,10 @@ import "./App.css";
 
 type Participant = { id: string; a1c_band: string | null };
 type Reading = { id: number; ts: string; glucose_mg_dl: number; source: string };
-type Meal = { ts: string; meal_type: string; status: "computed" | "skipped"; skip_reason: string | null; has_explanation: boolean };
+type Meal = {
+  ts: string; meal_type: string; status: "computed" | "skipped"; skip: string | null; skip_reason: string | null;
+  has_explanation: boolean; response: { rise_mg_dl: number } | null;
+};
 type Issue = { where: string; severity: "fail" | "warn"; rule: string; message: string };
 type Facts = {
   baseline: number; peak: number; timeToPeakMin: number; rise: number; noRise: boolean;
@@ -15,8 +18,8 @@ type Facts = {
 type Windows = { baseline_min: number; peak_min: number; settle_min: number; settle_margin_mg_dl: number };
 type Detail = {
   participant_id: string; ts: string; meal_type: string; meal_source: string; status: "computed" | "skipped";
-  skip_reason?: string; facts?: Facts; windows?: Windows;
-  cited_reading_ids?: { baseline: number[]; peak: number[]; settle: number[] };
+  skip?: string; skip_reason?: string; nearby_meals?: { ts: string; meal_type: string }[]; rule?: { overlap_min: number };
+  facts?: Facts; windows?: Windows; cited_reading_ids?: { baseline: number[]; peak: number[]; settle: number[] };
   explanation: null | { model: string; pass: boolean; sentences: { text: string; cites: string[]; issues: Issue[] }[] };
 };
 type Gate = { name: string; file: string; available: boolean; [key: string]: unknown };
@@ -28,7 +31,7 @@ const C = {
 };
 const CITE_LABEL: Record<string, string> = {
   baseline: "baseline", peak: "peak", timeToPeakMin: "time to peak", rise: "rise", noRise: "no-rise flag",
-  settleStatus: "settle status", settleMin: "settle time", peakAtWindowEnd: "peak at window end",
+  settleStatus: "settle status", settleMin: "settle time", peakAtWindowEnd: "still-rising flag",
 };
 const ROWS = [
   { key: "baseline", label: "Baseline", cites: ["baseline"] },
@@ -48,7 +51,20 @@ const clock = (ts: string) => ts.slice(11, 16);
 const day = (ts: string) =>
   new Date(`${ts}:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const riseText = (r: number) => (r > 0 ? `+${r} mg/dL` : `No rise (${r} mg/dL)`);
 
+function tagFor(m: Meal): { text: string; kind: "ok" | "skip" | "plain" } {
+  if (m.status === "skipped") return { text: m.skip === "overlap" ? "Overlaps another meal" : "Not enough readings", kind: "skip" };
+  return m.has_explanation ? { text: "Explained", kind: "ok" } : { text: "Numbers only", kind: "plain" };
+}
+function plainIssue(x: Issue): string {
+  if (x.rule !== "extra-citation") return `Fails: ${x.message}`;
+  const key = /cites (\w+)/.exec(x.message)?.[1] ?? "";
+  const name = CITE_LABEL[key] ?? key;
+  return x.message.includes("false")
+    ? `Also lists the ${name}, which doesn't apply to this meal.`
+    : `Also lists the ${name} without stating it.`;
+}
 function factValue(key: string, f: Facts): string {
   if (key === "baseline") return `${f.baseline} mg/dL`;
   if (key === "peak") return `${f.peak} mg/dL`;
@@ -70,8 +86,7 @@ function gateLine(g: Gate): { text: string; pass: boolean | null } {
   const pair = (a: number | null, b: number | null, text: (a: number, b: number) => string, ok: (a: number, b: number) => boolean) =>
     a !== null && b !== null ? { text: text(a, b), pass: ok(a, b) } : null;
   const line =
-    g.name === "handcheck" ? pair(n("matched") ?? n("matches") ?? n("passed"), n("total") ?? n("meals") ?? n("checked"),
-      (a, b) => `${a} of ${b} hand-checked meals match the code`, (a, b) => a === b)
+    g.name === "handcheck" ? pair(n("matched"), n("total"), (a, b) => `${a} of ${b} hand-checked meals match the code`, (a, b) => a === b)
     : g.name === "verifier" ? pair(n("passed"), n("checked"), (a, b) => `${a} of ${b} explanations pass the verifier`, (a, b) => a === b)
     : g.name === "planted" ? pair(n("caught"), n("planted"), (a, b) => `${a} of ${b} planted errors caught`, (a, b) => a === b)
     : g.name === "review" ? pair(n("flagged_after_verifier_pass"), n("verifier_passed_sentences"),
@@ -80,7 +95,7 @@ function gateLine(g: Gate): { text: string; pass: boolean | null } {
     : null;
   if (line) return line;
   const raw = Object.entries(g).filter(([, v]) => typeof v === "number").map(([k, v]) => `${k} ${String(v)}`).join(", ");
-  return { text: `${cap(g.name)}: ${raw}`, pass: null };
+  return { text: `${cap(g.name)}: ${raw || "no counts in this file"}`, pass: null };
 }
 
 function WindowChart(props: {
@@ -102,16 +117,16 @@ function WindowChart(props: {
     `Glucose from ${w.baseline_min} minutes before to ${w.settle_min} minutes after the meal. ` +
     `Blue shading is the baseline window, amber is the peak window, the dashed line is the baseline (${facts.baseline} mg/dL), ` +
     `and the green band is within ${w.settle_margin_mg_dl} mg/dL of it.`;
+  const band = (value: string) => ({ value, position: "insideBottomLeft" as const, offset: 8, fill: C.muted, fontSize: 12 });
   return (
     <figure className="window" style={{ margin: 0 }}>
       <div role="img" aria-label={summary} style={{ width: "100%", height: 320 }}>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={pts} margin={{ top: 28, right: 20, bottom: 24, left: 4 }}>
+          <LineChart data={pts} margin={{ top: 28, right: 24, bottom: 24, left: 4 }}>
             <CartesianGrid stroke={C.grid} vertical={false} />
-            <ReferenceArea x1={-w.baseline_min} x2={0} fill={C.baseBand} fillOpacity={on(["baseline"]) ? 1 : 0.75}
-              label={{ value: "Baseline window", position: "insideTop", fill: C.muted, fontSize: 12 }} />
+            <ReferenceArea x1={-w.baseline_min} x2={0} fill={C.baseBand} fillOpacity={on(["baseline"]) ? 1 : 0.75} label={band("Baseline window")} />
             <ReferenceArea x1={0} x2={w.peak_min} fill={C.peakBand} fillOpacity={on(["peak", "timeToPeakMin", "peakAtWindowEnd"]) ? 1 : 0.65}
-              label={{ value: "Peak window", position: "insideTop", fill: C.muted, fontSize: 12 }} />
+              label={band("Peak window")} />
             <ReferenceArea x1={facts.timeToPeakMin} x2={w.settle_min} y1={facts.baseline} y2={facts.baseline + w.settle_margin_mg_dl}
               fill={C.settleBand} fillOpacity={on(["settleStatus", "settleMin"]) ? 1 : 0.8} />
             <XAxis dataKey="x" type="number" domain={[lo, hi]} ticks={ticks} tick={{ fontSize: 12, fill: C.muted }}
@@ -120,7 +135,7 @@ function WindowChart(props: {
             <YAxis width={46} domain={["auto", "auto"]} tick={{ fontSize: 12, fill: C.muted }}
               label={{ value: "mg/dL", angle: -90, position: "insideLeft", fill: C.muted, fontSize: 12 }} />
             <ReferenceLine y={facts.baseline} stroke={C.base} strokeDasharray="5 4" strokeWidth={on(["baseline", "rise"]) ? 2.5 : 1.5}
-              label={{ value: `Baseline ${facts.baseline}`, position: "insideBottomRight", fill: C.base, fontSize: 12 }} />
+              label={{ value: `Baseline ${facts.baseline}`, position: "insideTopRight", fill: C.base, fontSize: 12 }} />
             <ReferenceLine x={0} stroke={C.ink} strokeWidth={1.5} />
             {others.map((x) => (
               <ReferenceLine key={x} x={x} stroke={C.muted} strokeDasharray="2 4"
@@ -136,7 +151,7 @@ function WindowChart(props: {
             )}
             {settle && (
               <ReferenceDot x={settle.x} y={settle.g} r={on(["settleStatus", "settleMin"]) ? 8 : 6} fill={C.settle} stroke="#fff"
-                label={{ value: "Back near baseline", position: "bottom", fill: C.settle, fontSize: 12 }} />
+                label={{ value: "Back near baseline", position: "right", offset: 10, fill: C.settle, fontSize: 12 }} />
             )}
             <Tooltip formatter={(v) => [`${String(v)} mg/dL`, "Glucose"]} labelFormatter={(v) => `${String(v)} minutes from the meal`} />
           </LineChart>
@@ -243,17 +258,21 @@ export default function App() {
             <div key={d}>
               <h2 className="day">{day(meals[0].ts)}</h2>
               <ul className="meal-list">
-                {meals.map((m) => (
-                  <li key={m.ts}>
-                    <button type="button" aria-pressed={m.ts === mealTs} onClick={() => chooseMeal(m.ts)}>
-                      <span className="when">{clock(m.ts)}</span>
-                      <span>{cap(m.meal_type)}</span>
-                      <span className="state">
-                        {m.status === "skipped" ? `Not explained: ${m.skip_reason}` : m.has_explanation ? "Explained" : "Numbers only"}
-                      </span>
-                    </button>
-                  </li>
-                ))}
+                {meals.map((m) => {
+                  const tag = tagFor(m);
+                  return (
+                    <li key={m.ts}>
+                      <button type="button" aria-pressed={m.ts === mealTs} onClick={() => chooseMeal(m.ts)}>
+                        <span className="when">{clock(m.ts)}</span>
+                        <span>{cap(m.meal_type)}</span>
+                        <span className="state">
+                          <span className={`tag ${tag.kind}`}>{tag.text}</span>
+                          {m.response && <span className="rise">{riseText(m.response.rise_mg_dl)}</span>}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -285,7 +304,23 @@ export default function App() {
             {shown && shown.status === "skipped" && (
               <>
                 <h2 id="meal-h">{cap(shown.meal_type)}, {day(shown.ts)} at {clock(shown.ts)}</h2>
-                <p className="meal-sub">Not explained: {shown.skip_reason}. Skipped meals are never sent to Claude.</p>
+                <p className="meal-sub">Logged in {shown.meal_source.replace("record: ", "")}.</p>
+                <div className="skipped">
+                  <p className="tag skip">{shown.skip === "overlap" ? "Overlaps another meal" : "Not enough readings"}</p>
+                  <p>
+                    {shown.skip === "overlap"
+                      ? "Meals this close together have overlapping glucose responses, so no rise can be credited to this one meal."
+                      : "There weren't enough CGM readings around this meal to compute its numbers honestly."}{" "}
+                    It was never sent to Claude.
+                  </p>
+                  {shown.nearby_meals && shown.nearby_meals.length > 0 && shown.rule && (
+                    <p>
+                      Meals within {shown.rule.overlap_min} minutes:{" "}
+                      {shown.nearby_meals.map((m) => `${cap(m.meal_type)} at ${clock(m.ts)}`).join(", ")}.
+                    </p>
+                  )}
+                  <p className="hint">Rule from the metric definitions: {shown.skip_reason}.</p>
+                </div>
               </>
             )}
 
@@ -332,7 +367,7 @@ export default function App() {
                               <span className="words">{s.text}</span>
                               <span className="uses">Uses: {s.cites.map((c) => CITE_LABEL[c] ?? c).join(", ")}</span>
                               {s.issues.map((x, j) => (
-                                <span key={j} className={`issue ${x.severity}`}>{x.severity === "fail" ? "Fails" : "Note"}: {x.message}</span>
+                                <span key={j} className={`issue ${x.severity}`}>{plainIssue(x)}</span>
                               ))}
                             </li>
                           ))}
@@ -374,6 +409,7 @@ export default function App() {
         <ul>
           <li>A CGM measures fluid under the skin, so it lags blood glucose by several minutes.</li>
           <li>Explanations describe numbers only. They give no cause and no advice, because the data can't support one. Not medical advice.</li>
+          <li>Meals logged close together are not explained, because their glucose responses overlap.</li>
           <li>A small sample: 2 participants here, about 10 in the full audit. Patterns are observations, not findings.</li>
           <li>Data: CGMacros (PhysioNet), CC BY-NC-SA 4.0. Code: MIT.</li>
         </ul>

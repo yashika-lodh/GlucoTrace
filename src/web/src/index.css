@@ -2,7 +2,7 @@
   --paper: #f6f7f5; --surface: #ffffff; --ink: #1d2b30; --muted: #56666c; --line: #d4dbd7;
   --glucose: #1e5b74; --base: #4a7fa8; --base-band: #e1ecf4; --peak: #9a4d0f; --peak-band: #f6e9d3;
   --settle: #2d7a4c; --settle-band: #dcefe2; --fail: #b3261e; --lit: #eef3f6;
-  --ui: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --words: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 * { box-sizing: border-box; }
