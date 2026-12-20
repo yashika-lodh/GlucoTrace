@@ -5,6 +5,14 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 
 ## 2026-12-14
 
+Date: 2026-12-14
+What I tried and expected: Start the build from my Neon Postgres plan, expecting to reuse the Neon project I had already set up.
+What happened: The capstone brief requires no API key and a clean-machine run from the README, so a hosted database needing credentials would not work. Neon's setup had also added files to the repo, including .env.local, and I committed on a recreated old branch name.
+What I did next: Switched to SQLite and to `claude -p` with recorded replies, removed the Neon files after checking .env.local was never committed, and fixed the branch so all work is on contrib/yashika-l-verified-explanations.
+Who contributed what: Claude (chat) rewrote my build guide and instructions file for the new plan; I made the decisions and ran every command.
+What I understand now: A clean-machine requirement rules out anything that needs credentials, so the data and tests have to work from the repo alone.
+Evidence: entries below; commit 1 (gitignore, Neon files removed); branch contrib/yashika-l-verified-explanations.
+
 ### Plan changes
 - **~6:35 PM — Capstone brief posted.** Requirements that changed my plan: no API key anywhere; the project must install
   and run its tests on a clean Linux machine from the README; every number must trace to a record or be labeled a judgment.
@@ -20,13 +28,29 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   `git checkout -b` that recreated the old name, and committed there. Fixed by deleting the empty local branch and
   renaming the current one. All work now on one branch.
 
-  # 2026-12-15
+## 2026-12-15
+
+Date: 2026-12-15
+What I tried and expected: Confirm that `claude -p` would use my Northeastern login rather than an API key.
+What happened: `echo $ANTHROPIC_API_KEY` printed nothing, so no key was set on my machine.
+What I did next: Kept the login-only approach; the no-key rule later became an automated check in `pnpm check`.
+Who contributed what: I ran the check myself; the step came from Claude's chat instructions.
+What I understand now: The no-key rule has to be enforced by code, not only by my machine's setup, which is why it later became a gate.
+Evidence: no-key check in scripts/check.ts (added 2026-12-18).
 
 ### Setup checks
 - **~11:50 PM — No API key on my machine.** Ran `echo $ANTHROPIC_API_KEY`: empty, so `claude -p` uses my
   Northeastern login, as the brief requires.
 
 ## 2026-12-16
+
+Date: 2026-12-16
+What I tried and expected: Put the nine-section instructions file where the brief wants it, and write the monorepo scaffold myself instead of having Claude Code generate it, expecting to understand every config file.
+What happened: pnpm blocked native builds (better-sqlite3, esbuild), the API showed "Cannot GET /" at the root, and `pnpm --filter @glucotrace/web` matched nothing until I renamed the Vite package.
+What I did next: Put the file at docs/AGENTS.md with a one-line CLAUDE.md import, pinned pnpm and allowed native builds, confirmed /api/health returns ok, and renamed the web package. Tests, typecheck and lint then passed.
+Who contributed what: I wrote the scaffold by hand in five commits; the instructions file was drafted by Claude in chat and placed and checked by me.
+What I understand now: "Cannot GET /" was expected, not a bug, and newer pnpm blocks native build scripts by default, so they must be allowed explicitly.
+Evidence: commits at 12:03 AM and at 10:16, 10:19, 10:23, 11:38 and 11:44 PM; docs/AGENTS.md, CLAUDE.md, pnpm-workspace.yaml.
 
 ### Instructions file
 - **12:00 AM — Instructions file location.** The brief wants the instructions file and card under `docs/` or
@@ -50,6 +74,14 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 
 ## 2026-12-17
 
+Date: 2026-12-17
+What I tried and expected: Add a run logger so every script run records its command, commit, input hashes, counts and gates.
+What happened: The scripts package had no test runner, the first logged run recorded the previous commit because I ran it before committing, and log times came out in UTC, a day ahead of this file's local dates.
+What I did next: Added vitest to scripts, broke the logger on purpose to see its test fail, and from then on committed before every logged run. Kept UTC so logs don't depend on the time zone.
+Who contributed what: Run logger code from Claude's chat instructions; I ran and checked each step and did the deliberate break.
+What I understand now: A log entry is only traceable if the commit it names contains the code that ran, and UTC timestamps mean log dates can differ from local dates.
+Evidence: scripts/lib/runlog.ts, runlog.test.ts, first RUN_LOG entry (commit 32ae92d), scripts/smoke.ts.
+
 ### Run logging
 - **~10:24 PM — Vitest in the scripts package.** The scripts package only had a typecheck script, so there was
   nowhere to run tests for the run logger. Added `vitest` and a `test` script, so `pnpm test` now covers it.
@@ -70,7 +102,15 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   before committing `scripts/smoke.ts`, so that commit doesn't contain the script that ran. From now on I
   commit before a logged run, so every entry points at the code that produced it.
 
-  ## 2026-12-18
+## 2026-12-18
+
+Date: 2026-12-18
+What I tried and expected: Add the ethics gate, download CGMacros, and ingest about 10 participants with full provenance.
+What happened: The gate's first real run caught a tracked .DS_Store, LICENSE.txt downloaded empty, the first ingest errored on 2 participants and the "most readings" rule was really choosing by ID, and a Claude Code review wrongly said a DATA.md line was broken.
+What I did next: Untracked the file, used the ?inline link and verified all files against SHA256SUMS.txt, moved grid detection to per day with tests and changed the subset rule, and checked the DATA.md line myself and left it unchanged.
+Who contributed what: Ethics gate and ingest code from Claude's chat instructions; I ran and checked each step, did the planted failures and the provenance spot-check, and caught the Claude Code misread.
+What I understand now: The CGM grid shifts when a new sensor starts, CGMacros files use 9 different header layouts, and an AI review can misread a file it truncated, so I check claims against the file myself.
+Evidence: commit b017960 (pnpm check), ingest commits at 5:51 and 6:04 PM, docs/DATA.md, the SHA256SUMS.txt check.
 
 ### Ethics gate
 - **~4:17–4:23 PM — Ethics gate.** Added `pnpm check` with three checks: privacy (forbidden files like .env,
@@ -87,7 +127,7 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   with a number but no source. All three gates failed as expected. Removed the files; the gate passed again
   at 4:27 PM. Run logs committed 4:29 PM.
 
-  ### Dataset
+### Dataset
 - **~4:40 PM — Downloaded CGMacros 1.0.0** file by file into data/raw/ (gitignored) instead of the bundled
   ZIP, because SHA256SUMS.txt lists the individual files. Skipped the gut-health and microbes dictionaries
   (not used).
@@ -97,28 +137,36 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   with `curl -f`. The `?inline` link returned the full 17,406 bytes. All 5 files now match SHA256SUMS.txt
   (zip, PDF dictionary, 2 CSV dictionaries, licence: CC BY-NC-SA 4.0).
 
-  ### Ingest
+### Ingest
 - **5:45 PM — First ingest run failed.** 2 participants errored (CGMacros-018, -026: no clear 5-minute grid,
   shares 0.93 and 0.53), and all 10 chosen participants had exactly 2,855 readings, so the "most readings"
   rule was really choosing by ID.
 - **~5:46–5:51 PM — Found the cause day by day.** Each day sits on one grid, but the grid shifts between days
   when a new sensor starts (026: minutes 1/6, then 2/7). Moved grid detection to per day, with tests that
-  reproduce the bug. Committed 5:51 PM.
+  reproduce the bug, committed at 5.51 PM.
 - **~5:54 PM — New subset rule.** 2,855 readings is a full ~10-day wear, so many participants tie. Now: at
   least 2,592 readings (90% of a wear), ranked by meals with a carbs value, 3/4/3 across A1c bands.
 - **5:54 PM — Re-run passed.** 45 ok, 0 errors, all gates pass. 28,396 real readings kept, 113,583
   interpolated minutes dropped. Code from Claude's chat instructions; I ran and checked each step.
 - **~5:55–6:01 PM (estimate) — Provenance spot-check looked wrong.** Database row for CGMacros-004 line 7 had
   111.0, which sat where Libre was in 001's file. The header showed 004 puts Dexcom first; ingest reads
-  columns by name, so it was right. Checked all files: 9 different header layouts.
+  columns by name, so it was right. Checked all files and found 9 different header layouts.
 - **6:01 PM — Untraceable count.** The report counted 1 rejected day but didn't say which. Changed ingest to
   list rejects for participants outside the subset: CGMacros-026, 2021-03-31, 3 rows (the gap between
-  sensors). Runs and DATA.md findings committed together at 6:04 PM.
+  sensors). Runs and DATA.md findings committed together at 6.04 PM.
 - **~6:07 PM — AI misread a file.** A Claude Code review said the "Rejected day" line in DATA.md was broken.
-  Checked lines 89–90 myself: the sentence was complete. Claude Code said it had cut each line at 160
+  Checked lines 89–90 myself, and the sentence was complete. Claude Code said it had cut each line at 160
   characters while reading, which hid the middle of the sentence. Left the line unchanged.
 
-  ## 2026-12-19
+## 2026-12-19
+
+Date: 2026-12-19
+What I tried and expected: Build the rest of the loop and its evidence: fixtures, metrics, the explainer through `claude -p`, the verifier, gates 1 and 3 to 5, the honest run, attestation, card, README and the Frictional audit.
+What happened: The honesty gate caught my own unsourced output; `claude -p` loaded my repo instructions, `--tools` swallowed the prompt, and a minimal environment without USER could not read my login; the first explanations used vague time wording; and the Frictional audit found my date headings indented and without template fields.
+What I did next: Added sources to nested output, ran the model from a temp folder with its own prompt, no tools and PATH, HOME and USER only, tightened the prompt and re-recorded, then fixed the headings and added these labelled blocks.
+Who contributed what: Code and doc drafts from Claude's chat instructions; I ran and checked every step, hand-checked 10 meals (Claude checked my working on 5 and caught two errors), and reviewed all 33 sentences myself without AI help.
+What I understand now: A verifier can check numbers but not meaning ("the large lunch drove this rise" passes), so my human review is the only check on meaning. I am still unsure why the token count rose to about 70,600 with the lean setup.
+Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f212a and 951eaa9 (explainer), 9135a58 (minimal env), 227439d (honest run), e041104 (attestation), 7bd5299 (card and AGENTS.md), 5e68c32 (README).
 
 ### Test fixtures
 - **~11:20 AM — Why fixtures.** The grader's clean machine has no data/raw/ and no database, so tests need real
@@ -136,14 +184,14 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   SQLite, provenance on every row, one 5-minute grid per participant-day, plausible glucose only. 19 core
   tests pass; `pnpm check` passes.
 
-  ### Metric definitions
+### Metric definitions
 - **11:37 AM — Wrote docs/METRICS.md.** Baseline (median, 30 min before), peak and time to peak (2 h), rise,
   settle time (within 10 mg/dL of baseline, 3 h), and three skip rules (too few baseline readings, another meal
   within 2 h, gap after the meal). Asked Claude to check the choices: added time to peak (promised in the film),
   used 2 h instead of 3 h for the peak and overlap window so fewer meals are skipped, and left out iAUC as too
   hard to explain. Decisions are mine; Claude drafted the wording.
   
-  ### Metrics engine
+### Metrics engine
 - **11:38 AM — Metrics engine.** `src/core/metrics.ts` implements docs/METRICS.md exactly: baseline, peak, time
   to peak, rise, settle time and the three skip rules, each rule a named constant. Every computed metric keeps
   the reading ids it came from. Added a `metrics` table. Code from Claude's chat instructions; I ran and checked
@@ -162,7 +210,7 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   all settled within 100–144 min. Time to peak isn't a multiple of 5 because meal times and readings are on
   different clocks (e.g. 11:30 to 12:54 = 84 min), which is correct.
 
-  ### Gate 1: hand-check
+### Gate 1: hand-check
 - **~11:53 AM — Export for a blind hand-check.** Added `scripts/export-handcheck.ts`: 10 meals (each demo
   participant's last computed meal), with readings from 30 min before to 3 h after and nearby meals, written
   to eval/handcheck/. Picked the last meal per participant because I had already seen meals 1, 4 and 5 in a
@@ -199,7 +247,7 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   commands on separate lines, not joined with `&&`. Fixed the script to add a source to nested objects,
   re-ran gate 1 (10 of 10 again) and the check passed at 1:23 PM. Now I chain check and commit with `&&`.
 
-  ### Explainer
+### Explainer
 - **~3:10 PM — Explainer rules.** Wrote docs/EXPLAINER.md: 2–3 sentences, every sentence cites the fact
   keys it uses, every number must equal a computed fact with units written out, no causes, advice or
   diagnoses (the data has no meal contents, so no cause can be supported), and edge cases from my
@@ -242,7 +290,7 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   sentence's facts: 33 accurate, 0 misleading, 0 wrong (0 of 33 verifier-passed sentences flagged).
   Committed my verdicts before running the summary. I did not ask Claude to judge any sentence.
 
-  ### Gate 5: plausibility
+### Gate 5: plausibility
 - **8:43 PM — Gate 5: 266 computed meals audited on the full ingest database, 0 flagged.** Bounds (my
   decisions, src/core/plausibility.ts): glucose 40–400 mg/dL, rise at most 250 mg/dL, rise equals peak
   minus baseline, peak inside the window, settle after the peak and inside the window. Code from Claude's
@@ -252,7 +300,7 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   (33 mg/dL) than in the two higher bands (44 and 44.5), which barely differ. About 10 participants,
   so this is too small a sample to claim anything.
 
-  ### Break attempt and honest run
+### Break attempt and honest run
 - **8:47 PM — Tried to break it four ways.** A wrong number in a recorded sentence: verifier failed that
   meal. A recorded fact changed: replay and 3 tests failed. Database missing: clear message, no crash.
   No raw data or database: all 206 tests still pass. Restored everything; git status showed only logs.
