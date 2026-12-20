@@ -241,3 +241,13 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
 - **~8:36 PM — Gate 4: reviewed all 33 sentences myself,** blind to the verifier, against each
   sentence's facts: 33 accurate, 0 misleading, 0 wrong (0 of 33 verifier-passed sentences flagged).
   Committed my verdicts before running the summary. I did not ask Claude to judge any sentence.
+
+  ### Gate 5: plausibility
+- **8:43 PM — Gate 5: 266 computed meals audited on the full ingest database, 0 flagged.** Bounds (my
+  decisions, src/core/plausibility.ts): glucose 40–400 mg/dL, rise at most 250 mg/dL, rise equals peak
+  minus baseline, peak inside the window, settle after the peak and inside the window. Code from Claude's
+  chat instructions; I ran and checked each step.
+- **Observation, not a validated finding:** median baseline rises with A1c band (below 5.7%: 100.5,
+  5.7–6.4%: 121.5, 6.5% or above: 128.5 mg/dL; 69, 116 and 81 meals). Median rise is lower below 5.7%
+  (33 mg/dL) than in the two higher bands (44 and 44.5), which barely differ. About 10 participants,
+  so this is too small a sample to claim anything.
