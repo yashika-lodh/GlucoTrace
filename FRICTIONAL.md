@@ -89,7 +89,7 @@ Evidence: scripts/lib/runlog.ts, runlog.test.ts, first RUN_LOG entry (commit 32a
   `reports/` for every run: command, commit, duration, sha256 of each input, counts and gates. If any gate
   fails, the whole run is marked failed, so one failed check can't be outvoted. Covered by `runlog.test.ts`.
   Code from Claude's chat instructions; I ran and checked each step.
-- **~[time] — Broke it on purpose.** Changed `!g.pass` to `g.pass` in runlog.ts; the "marks the run failed"
+- **~10:31 PM — Broke it on purpose.** Changed `!g.pass` to `g.pass` in runlog.ts; the "marks the run failed"
   test failed as expected. Reverted, and all 3 tests passed again.
 - **10:32 PM — First real RUN_LOG entry.** Added `pnpm smoke`, which checks that the four required files exist
   (docs/AGENTS.md, CLAUDE.md, FRICTIONAL.md, RUN_LOG.md). It passed with 4 of 4 present. Committed 10:33 PM.
@@ -222,7 +222,7 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
   peak uses the earliest minute; minute 0 belongs to neither window; minutes after 120 can't be the peak;
   earlier meals (negative minutes) don't affect settle; an even-count median averages the middle two.
 - **Claude's help during the hand-check.** I asked Claude to check my working on 5 meals (61, 411, 453,
-  [meal id], 278). It confirmed my values on 4. On meal [meal id] it caught two errors: I had written the rise as
+  112, 278). It confirmed my values on 4. On meal 112 it caught two errors: I had written the rise as
   13.5 instead of −13.5, and the time to peak as −12 instead of 3. I corrected both before comparing with the
   code. So the other 5 meals were checked without any help.
 - **Findings from the hand-check:**
@@ -230,7 +230,7 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
     (218 at 120 min) and rise understate this response.
   - Meal 453: rise of only 7 mg/dL and "settled at 50 min"; glucose was high and falling before the meal. True
     by the rules, misleading in plain language.
-  - Meal [meal id]: glucose falling before and after the meal; rise −13.5, flagged as no rise.
+  - Meal 112: glucose falling before and after the meal; rise −13.5, flagged as no rise.
   - Meal 278: did not settle, but its lowest value (142) was only 2.5 mg/dL above the target (139.5). With a
     15 mg/dL margin it would count as settled, so settle time depends on a judgment-call threshold.
   - Meal-type labels vary: "snack" here vs "Snacks" in participant 001's file.
@@ -308,13 +308,14 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
   every command appended straight from the terminal. Code and doc structure from Claude's chat
   instructions; outputs are from my machine.
 
-  - **8:55 PM — Attestation.** docs/ATTESTATION.md labels every field as record, script-output,
+- **8:55 PM — Attestation.** docs/ATTESTATION.md labels every field as record, script-output,
   local-evidence, external-source, model-inference, your-input or missing, with its source; ethics gate
   output pasted. Table drafted from Claude's chat instructions; I checked it against the code and signed it.
 
 - **~9:03 PM — Minimal env for claude -p.** Comparing AGENTS.md with the code, I found the helper passed my
-  whole shell environment, though the hard rules say PATH and HOME only. Fixed the code rather than the
-  rule; login still works.
+  whole shell environment, though the hard rules say PATH and HOME only. With only those two, claude -p
+  failed silently: no tokens were sent, because macOS needs USER to read the saved login. Tested with
+  `env -i`; the helper now passes PATH, HOME and USER, and I updated the hard rule to match.
 - **~9:04 PM — Human card and AGENTS.md updated together.** New docs/glucotrace.card.md (purpose, what it
   can and cannot verify, dependencies, annotated commands, failure modes). AGENTS.md had drifted from the
   build (planned script names, output/model_runs/, sentence statuses); updated those lines to match
@@ -325,22 +326,56 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
   claude -p, recorded replies, SQLite, no causes), plus one worked example and the licences. Drafted
   from Claude's chat instructions; I checked it against my outputs.
 
-  - **~9:27 PM — Read-only API.** Five routes over the committed fixture and recordings (no database file
+- **~9:27 PM — Read-only API.** Five routes over the committed fixture and recordings (no database file
   needed): participants, timeline, meal detail, gates, health. The meal route re-runs the verifier on
   every request, so a stale recording would show as failed. zod on every parameter; a test checks
   that every number in every response carries a source. Code from Claude's chat instructions; I ran
   and checked each step.
 
-  - **~9:40 PM — Page redesign.** Rebuilt the web page around checking one meal: what it does and the
+- **~9:40 PM — Page redesign.** Rebuilt the web page around checking one meal: what it does and the
   three steps up top, gate results in plain language, meals by day, a meal-window chart that shades
   the baseline and peak windows (windows now come from METRIC_RULES through the API), and sentences
   that highlight the numbers they use. The tests caught a bug: clicking the meal already open left
   the panel stuck on "Loading"; fixed. Design and code from Claude's chat instructions; I ran,
   checked and clicked through it.
 
-  - **~10:05 PM — Product polish after looking at the page.** From my screenshots: the font's slashed zero
+- **~10:05 PM — Product polish after looking at the page.** From my screenshots: the font's slashed zero
   made "0 of 33" read as "Ø of 33", so I switched to Source Sans 3; the hand-check gate showed no counts
   (its file has a results list, so the API now counts passes); chart labels collided with the curve;
   verifier notes showed internal names like "noRise". Added a status tag and rise to each meal, and
   skipped meals now explain why and list the meals they overlap. Code from Claude's chat instructions;
   I ran, checked and clicked through it.
+
+- **~11:52–11:57 PM (Dec 19) — First take.** Uncut terminal run; the restore step failed because I pasted
+  instruction text into the git checkout command, so gate 3 failed on the still-broken recording
+  (eval-planted FAIL at 11:54 PM). Restored the files and committed that take's logs (11:57 PM).
+
+  
+## 2026-12-20
+
+Date: 2026-12-20
+What I tried and expected: Record the explainer video with an uncut live terminal run, then confirm the project installs from a fresh clone.
+What happened: My first take (just before midnight) failed at the restore step, because I pasted instruction text into the git checkout command. The fresh-clone test then showed better-sqlite3 was not building on a clean install: pnpm ignored its build script, and once allowed, node-gyp was missing.
+What I did next: Restored the files and re-recorded clean takes, the second showing Claude's live sentences. Added onlyBuiltDependencies to package.json and node-gyp as a dev dependency; a new fresh clone installs and passes all tests.
+Who contributed what: I recorded the clips, chose the voice and the lesson line, and ran every check; Claude wrote the narration script, assembled the video with ffmpeg, and diagnosed the install failure with me.
+What I understand now: An uncut take means no cuts inside it, not one attempt; and passing tests on my own machine can hide a cached build that a clean machine would not have.
+Evidence: run logs from both takes in RUN_LOG.md and reports/; commit "fix: clean-machine install"; the fresh-clone output in this log.
+
+- **~12:00–12:02 AM — Clean take.** One uncut terminal run: check, tests, a live explanation, the verifier,
+  a deliberate break that was caught, the restore, and gate 3 (PASS), with the screen only.
+- **~12:02–1:13 AM (estimate) — Page walkthrough.** Recorded the page walkthrough and committed the run
+  logs (1:13 AM).
+- **~1:15–1:45 AM (estimate) — Assembly.** Claude assembled the video in chat with ffmpeg: cropped the
+  terminal take to the terminal panel (no cuts inside it), placed the Kokoro (af_bella) narration I
+  generated with my brutalist.art toolkit, built the closing card, and cut an outdated "nothing is built
+  yet" sentence from my pitch-film intro. I chose the voice, the lesson and the cuts, and watched the result.
+- **~1:01–1:04 PM — Second clean take.** Re-recorded the uncut terminal run with one added step,
+  `pnpm explain --mode replay | grep -A3 "09:52"`, so the video shows the sentences Claude wrote in the
+  live call, with the facts each cites, before the verifier checks them. Maximized the terminal panel
+  so the output is readable. Claude re-assembled the video with ffmpeg and a new narration line (B17).
+- **~2:10 PM — Fresh-clone test caught an install gap.** All tests passed on a fresh clone, but pnpm
+  warned that better-sqlite3 and esbuild build scripts were ignored; my Mac was reusing a cached build.
+  pnpm 10.4.1 reads onlyBuiltDependencies from package.json, not pnpm-workspace.yaml, so I added it there.
+  A clean reinstall then failed with "node-gyp: command not found": better-sqlite3 compiles itself and
+  nothing provided node-gyp. Added node-gyp as a dev dependency. A new fresh clone installs with no
+  warnings and all 222 tests pass.
