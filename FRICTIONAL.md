@@ -251,3 +251,11 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   5.7–6.4%: 121.5, 6.5% or above: 128.5 mg/dL; 69, 116 and 81 meals). Median rise is lower below 5.7%
   (33 mg/dL) than in the two higher bands (44 and 44.5), which barely differ. About 10 participants,
   so this is too small a sample to claim anything.
+
+  ### Break attempt and honest run
+- **8:47 PM — Tried to break it four ways.** A wrong number in a recorded sentence: verifier failed that
+  meal. A recorded fact changed: replay and 3 tests failed. Database missing: clear message, no crash.
+  No raw data or database: all 206 tests still pass. Restored everything; git status showed only logs.
+- **~[time] — Honest run.** docs/HONEST_RUN.md: the break results, my limits list, and a clean run of
+  every command appended straight from the terminal. Code and doc structure from Claude's chat
+  instructions; outputs are from my machine.
