@@ -1,0 +1,110 @@
+{
+  "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json",
+  "checked": 11,
+  "passed": 11,
+  "failed": 0,
+  "warnings": 5,
+  "results": [
+    {
+      "key": "CGMacros-004 2023-09-12T09:52",
+      "pass": true,
+      "issues": [
+        {
+          "where": "sentence 2",
+          "severity": "warn",
+          "rule": "extra-citation",
+          "message": "cites noRise, which is false"
+        }
+      ],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-12T13:29",
+      "pass": true,
+      "issues": [],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T09:49",
+      "pass": true,
+      "issues": [],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "pass": true,
+      "issues": [
+        {
+          "where": "sentence 2",
+          "severity": "warn",
+          "rule": "extra-citation",
+          "message": "cites noRise, which is false"
+        }
+      ],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "pass": true,
+      "issues": [],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "pass": true,
+      "issues": [
+        {
+          "where": "sentence 1",
+          "severity": "warn",
+          "rule": "extra-citation",
+          "message": "cites noRise, which is false"
+        }
+      ],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "pass": true,
+      "issues": [],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "pass": true,
+      "issues": [
+        {
+          "where": "sentence 1",
+          "severity": "warn",
+          "rule": "extra-citation",
+          "message": "cites noRise, which is false"
+        }
+      ],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "pass": true,
+      "issues": [],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "pass": true,
+      "issues": [
+        {
+          "where": "sentence 1",
+          "severity": "warn",
+          "rule": "extra-citation",
+          "message": "cites noRise, which is false"
+        }
+      ],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "pass": true,
+      "issues": [],
+      "source": "scripts/verify-explanations.ts on data/fixtures/explanations.json"
+    }
+  ]
+}

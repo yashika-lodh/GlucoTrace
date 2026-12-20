@@ -5,3 +5,8 @@ export * from "./cgmacros";
 export * from "./fixtures";
 export * from "./metrics";
 export * from "./handcheck";
+export * from "./explain";
+export * from "./explainable";
+export * from "./verify";
+export * from "./planted";
+export * from "./plausibility";

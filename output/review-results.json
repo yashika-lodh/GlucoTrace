@@ -1,0 +1,10 @@
+{
+  "source": "scripts/eval-review.ts on eval/review/review.json (my verdicts) and output/verify-results.json",
+  "reviewed": 33,
+  "accurate": 33,
+  "misleading": 0,
+  "wrong": 0,
+  "verifier_passed_sentences": 33,
+  "flagged_after_verifier_pass": 0,
+  "flagged": []
+}
