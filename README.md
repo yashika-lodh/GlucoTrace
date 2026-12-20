@@ -1,0 +1,117 @@
+# GlucoTrace
+
+**Meal-by-meal glucose explanations you can check.** GlucoTrace computes how a person's glucose responded
+to each logged meal, has Claude explain each response in plain language, and then checks every sentence
+in code. Every number must equal a computed fact, every sentence must cite the facts it uses, and the
+explanation may give no cause, advice or diagnosis.
+
+**code computes → Claude explains → code checks**
+
+INFO7375 Fall 2026 capstone · Yashika Lodh · data: CGMacros (PhysioNet)
+
+---
+
+## 1. How to run it
+
+Tested with Node 22 and pnpm on macOS. From a fresh clone:
+
+```bash
+git clone https://github.com/yashika-lodh/GlucoTrace.git
+cd GlucoTrace
+pnpm install
+pnpm test     # all tests on committed fixtures and recorded model replies: no model, no internet
+pnpm check    # ethics gate: privacy, no API key, every output number has a source
+pnpm verify   # check + tests + typecheck + lint
+```
+
+Replay the gates on committed data (no model, no internet, no raw data):
+
+```bash
+pnpm explain --mode replay     # recorded explanations; fails if facts or prompt changed
+pnpm verify-explanations       # verifier on every recorded sentence
+pnpm eval-handcheck            # gate 1
+pnpm eval-planted              # gate 3
+pnpm eval-review               # gate 4 summary
+```
+
+**Only one step needs a model and internet:** `pnpm explain --mode live`. It calls Claude through
+Claude Code's headless mode (`claude -p`) with your own Claude login. There is **no API key** anywhere in
+this project.
+
+**Steps that need the raw dataset:** `pnpm ingest`, `pnpm metrics` and `pnpm plausibility`. Download
+CGMacros from PhysioNet into `data/raw/CGMacros/` (see `docs/DATA.md`). Raw data and the local
+database are gitignored and never committed.
+
+## 2. How I validated it
+
+Five gates, each with a command and a failure path (`docs/AGENTS.md`, section 3). Results from my
+runs, with every count in `output/` and `RUN_LOG.md`:
+
+| Gate | What it checks | Result |
+|---|---|---|
+| 1 · Hand-check | I computed 10 meals by hand from `docs/METRICS.md`; the code must match | **10 of 10** match (±1 mg/dL, ±5 min) |
+| 2 · Verifier | every recorded sentence checked in code | **11 of 11** explanations pass (33 sentences, 5 warnings) |
+| 3 · Planted errors | 9 kinds of known errors planted in every explanation | **99 of 99** caught; 11 known misses shown on purpose |
+| 4 · Human review | I reviewed every sentence, blind to the verifier | **0 of 33** judged misleading or wrong |
+| 5 · Plausibility | every computed meal in the full database | **266** meals audited, **0** flagged |
+
+The 11 known misses in gate 3 are a cause written in other words ("The large lunch drove this rise."),
+which the verifier's word list can't catch. That's why gate 4 is a human review. Break attempts, a clean
+run with pasted output and the limits are in `docs/HONEST_RUN.md`. What is verified and what is inferred,
+field by field, is in `docs/ATTESTATION.md`.
+
+### One worked example
+
+Meal `CGMacros-004 2023-09-12T13:29` (from the committed fixture):
+
+| Fact | Value | Label |
+|---|---|---|
+| baseline (median, 30 min before) | 97 mg/dL | script-output from CGM readings (record) |
+| peak (highest, 2 h after) | 153 mg/dL | script-output |
+| time to peak | 55 minutes | script-output |
+| rise | 56 mg/dL | script-output |
+| settle | settled, 100 minutes | script-output |
+
+Claude's explanation (model-inference, recorded in `data/fixtures/explanations.json`):
+
+> Glucose rose from a baseline of 97 mg/dL to a peak of 153 mg/dL, a rise of 56 mg/dL. [baseline, peak, rise]
+> The peak came 55 minutes after the meal. [timeToPeakMin]
+> Glucose settled back near baseline 100 minutes after the meal. [settleStatus, settleMin]
+
+Verifier: **PASS**. Every number equals a cited fact, with units; no forbidden words; length 3.
+Each metric keeps the ids of the readings it came from, and each reading keeps its CGMacros file and row.
+
+## 3. Why these decisions
+
+- **Verifier first, in code.** An AI judging AI output can share the same mistake. A deterministic
+  verifier gives the same answer every time and can be tested with planted errors. *Rejected:* an
+  LLM-as-judge.
+- **`claude -p` with my own login, no API key.** It's a course requirement, and it keeps secrets out of the
+  repo. It runs from a temp folder with a fixed system prompt, no tools and a minimal environment, so the
+  model sees only one meal's computed numbers. *Rejected:* the Anthropic SDK with a key.
+- **Recorded replies, replayed in tests.** Tests can't depend on a model or the internet, and recordings
+  make every explanation reproducible. Replay fails if the facts or the prompt change.
+- **SQLite.** A clean machine needs no server or account. *Rejected:* Neon/Postgres, my first plan.
+- **No causes at all.** The data has meal times but the model gets no meal contents, so no cause can be
+  supported. Explanations describe the numbers only.
+- **Every output number has a source.** Enforced by `pnpm check`; it caught my own unsourced output once.
+
+## Validated vs future work
+
+**Validated:** ingest with provenance, meal metrics, the explainer, the verifier and all five gates.
+**In progress / future work:** the API and web timeline view, provenance links in the UI, a second
+human reviewer, CGM sensor error, and a larger sample (2 fixture participants; about 10 overall).
+
+## More
+
+- `docs/glucotrace.card.md`: what it can and cannot verify, commands, failure modes
+- `docs/METRICS.md` · `docs/EXPLAINER.md` · `docs/DATA.md`: definitions and rules (my decisions)
+- `docs/HONEST_RUN.md` · `docs/ATTESTATION.md`: evidence and the verified/inferred boundary
+- `FRICTIONAL.md`: dated build log, including where Claude helped · `RUN_LOG.md`: every script run
+
+## Data and licences
+
+- **Data:** CGMacros (PhysioNet), licensed **CC BY-NC-SA 4.0**. The committed fixture is a small subset,
+  with attribution, changes and licence in `data/fixtures/README.md`. Non-commercial use only.
+- **Code:** MIT, see `LICENSE`.
+- Not medical advice. GlucoTrace describes numbers; it does not diagnose or recommend anything.
