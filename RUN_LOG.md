@@ -388,3 +388,23 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-19T20-38-01.660Z.md
+
+## 2026-12-20T01:36:23Z — eval-review (ok)
+- Command: `tsx scripts/eval-review.ts`
+- Commit: a3f95c1
+- Duration: 0.0 s
+- Inputs: eval/review/review.json (sha256 5cd200e65d629c449533d6f1d51ae0efe390b18ffcf7b5203074fd876c9e3c44); data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); output/verify-results.json (sha256 b1fb54b2125b6a94e81cfc92f14120ea5765a9bbab9a697cf23b00300344dea9)
+- Counts: reviewed=33, accurate=33, misleading=0, wrong=0, verifier_passed_sentences=33, flagged_after_verifier_pass=0
+- Gates: PASS every-sentence-has-verdict — 0 missing or invalid; PASS at-least-30-reviewed — 33 reviewed; PASS flagged-have-notes — 0 flagged without a note; PASS review-matches-recordings — 0 stale, 0 unreviewed
+- Outputs: output/review-results.json
+- Report: reports/eval-review-2026-12-20T01-36-23.763Z.md
+
+## 2026-12-20T01:36:43Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: a3f95c1
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=164, text_files_scanned=161, json_files_checked=5, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T01-36-43.529Z.md
