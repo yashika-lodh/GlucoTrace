@@ -344,3 +344,15 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
   verifier notes showed internal names like "noRise". Added a status tag and rise to each meal, and
   skipped meals now explain why and list the meals they overlap. Code from Claude's chat instructions;
   I ran, checked and clicked through it.
+
+- **~11:52–11:57 PM (Dec 19) — First take.** Uncut terminal run; the restore step failed because I pasted
+  instruction text into the git checkout command, so gate 3 failed on the still-broken recording
+  (eval-planted FAIL at 11:54 PM). Restored the files and committed that take's logs (11:57 PM).
+- **~12:00–12:02 AM — Clean take.** One uncut terminal run: check, tests, a live explanation, the verifier,
+  a deliberate break that was caught, the restore, and gate 3 (PASS), with the screen only.
+- **~12:02–1:13 AM (estimate) — Page walkthrough.** Recorded the page walkthrough and committed the run
+  logs (1:13 AM).
+- **~1:15–1:45 AM (estimate) — Assembly.** Claude assembled the video in chat with ffmpeg: cropped the
+  terminal take to the terminal panel (no cuts inside it), placed the Kokoro (af_bella) narration I
+  generated with my brutalist.art toolkit, built the closing card, and cut an outdated "nothing is built
+  yet" sentence from my pitch-film intro. I chose the voice, the lesson and the cuts, and watched the result.
