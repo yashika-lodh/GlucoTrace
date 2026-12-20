@@ -76,6 +76,28 @@ describe("GET /api/gates", () => {
   });
 });
 
+describe("meal list and skipped meals", () => {
+  it("gives each computed meal its rise, with a source", async () => {
+    const res = await request(app).get("/api/participants/CGMacros-004/timeline");
+    const lunch = res.body.meals.find((m: { ts: string }) => m.ts === "2023-09-12T13:29");
+    expect(lunch.response.rise_mg_dl).toBe(56);
+    expect(unsourced(res.body)).toEqual([]);
+  });
+  it("explains a skipped meal with the meals it overlaps", async () => {
+    const res = await request(app).get("/api/participants/CGMacros-004/meals/2023-09-12T18:11");
+    expect(res.body.status).toBe("skipped");
+    expect(res.body.skip).toBe("overlap");
+    expect(res.body.nearby_meals.map((m: { ts: string }) => m.ts)).toContain("2023-09-12T18:43");
+    expect(unsourced(res.body)).toEqual([]);
+  });
+  it("counts the hand-checked meals", async () => {
+    const res = await request(app).get("/api/gates");
+    const hc = res.body.gates.find((g: { name: string }) => g.name === "handcheck");
+    expect(hc.total).toBeGreaterThan(0);
+    expect(hc.matched).toBe(hc.total);
+  });
+});
+
 describe("unknown routes", () => {
   it("return 404", async () => {
     expect((await request(app).get("/api/nothing")).status).toBe(404);
