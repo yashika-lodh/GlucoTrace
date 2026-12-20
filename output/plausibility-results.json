@@ -1,0 +1,36 @@
+{
+  "source": "scripts/plausibility.ts on data/work/glucotrace.sqlite (metrics table, from pnpm metrics)",
+  "bounds": {
+    "minGlucose": 40,
+    "maxGlucose": 400,
+    "maxRise": 250,
+    "source": "src/core/plausibility.ts (my decisions)"
+  },
+  "audited": 266,
+  "flagged": 0,
+  "flags": [],
+  "bands": [
+    {
+      "band": "A1c 5.7–6.4%",
+      "meals": 116,
+      "median_baseline_mg_dl": 121.5,
+      "median_rise_mg_dl": 44,
+      "source": "scripts/plausibility.ts on data/work/glucotrace.sqlite (metrics table, from pnpm metrics)"
+    },
+    {
+      "band": "A1c 6.5% or above",
+      "meals": 81,
+      "median_baseline_mg_dl": 128.5,
+      "median_rise_mg_dl": 44.5,
+      "source": "scripts/plausibility.ts on data/work/glucotrace.sqlite (metrics table, from pnpm metrics)"
+    },
+    {
+      "band": "A1c below 5.7%",
+      "meals": 69,
+      "median_baseline_mg_dl": 100.5,
+      "median_rise_mg_dl": 33,
+      "source": "scripts/plausibility.ts on data/work/glucotrace.sqlite (metrics table, from pnpm metrics)"
+    }
+  ],
+  "bands_note": "observation only, not a validated finding: small sample, about 10 participants"
+}
