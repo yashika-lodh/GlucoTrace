@@ -1,7 +1,7 @@
 # GlucoTrace: meal-by-meal glucose explanations you can check
 
 **Yashika Lodh** · INFO7375 capstone, Northeastern University, December 2026
-Repo: https://github.com/yashika-lodh/GlucoTrace · Video: *(link added after recording)*
+Repo: https://github.com/yashika-lodh/GlucoTrace · Live case study: https://www.yashikalodh.com/projects/glucotrace
 
 ![GlucoTrace showing one meal: the glucose curve with the baseline and peak windows shaded, the computed numbers, and Claude's explanation marked "Verified by code"](glucotrace-ui.png)
 
