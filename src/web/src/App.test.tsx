@@ -16,6 +16,7 @@ const responses: Record<string, unknown> = {
   "/api/participants/CGMacros-004/meals/2023-09-12T13:29": {
     participant_id: "CGMacros-004", ts: "2023-09-12T13:29", meal_type: "lunch", meal_source: "record: file line 3", status: "computed",
     facts: { baseline: 97, peak: 153, timeToPeakMin: 55, rise: 56, noRise: false, settleStatus: "settled", settleMin: 100, peakAtWindowEnd: false, source: "s" },
+    windows: { baseline_min: 30, peak_min: 120, settle_min: 180, settle_margin_mg_dl: 10, source: "s" },
     cited_reading_ids: { baseline: [1], peak: [2], settle: [], source: "s" },
     explanation: {
       model: "claude-opus-5-5", recorded_at: "x", pass: true, label: "verified", source: "s",
@@ -36,18 +37,30 @@ afterEach(() => {
 });
 
 describe("App", () => {
-  it("shows the title", () => {
+  it("shows the title and the three steps", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { name: /GlucoTrace/ })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /GlucoTrace/ })).toBeTruthy();
+    expect(screen.getByText("Code checks")).toBeTruthy();
   });
-  it("shows a verified explanation after choosing a meal", async () => {
+  it("opens the first explained meal, verified", async () => {
     render(<App />);
-    fireEvent.click(await screen.findByRole("button", { name: /13:29/ }));
     expect(await screen.findByText(/Verified by code/)).toBeTruthy();
     expect(screen.getByText("The peak came 55 minutes after the meal.")).toBeTruthy();
   });
-  it("shows the gate results", async () => {
+  it("lets a meal be chosen from the list", async () => {
     render(<App />);
-    expect(await screen.findByText(/planted 99/)).toBeTruthy();
+    fireEvent.click(await screen.findByRole("button", { name: /13:29/ }));
+    expect(await screen.findByText(/Verified by code/)).toBeTruthy();
+  });
+  it("highlights the numbers a sentence uses when it gets focus", async () => {
+    render(<App />);
+    const sentence = (await screen.findByText("The peak came 55 minutes after the meal.")).closest("li")!;
+    fireEvent.focus(sentence);
+    expect(screen.getByRole("row", { name: /Time to peak/ }).className).toContain("lit");
+    expect(screen.getByRole("row", { name: /^Baseline/ }).className).not.toContain("lit");
+  });
+  it("states gate results in plain language", async () => {
+    render(<App />);
+    expect(await screen.findByText("99 of 99 planted errors caught")).toBeTruthy();
   });
 });
