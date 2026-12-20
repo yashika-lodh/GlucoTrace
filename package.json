@@ -23,7 +23,8 @@
     "explain": "pnpm --filter @glucotrace/scripts exec tsx explain.ts",
     "verify-explanations": "pnpm --filter @glucotrace/scripts exec tsx verify-explanations.ts",
     "eval-planted": "pnpm --filter @glucotrace/scripts exec tsx eval-planted.ts",
-    "export-review": "pnpm --filter @glucotrace/scripts exec tsx export-review.ts"
+    "export-review": "pnpm --filter @glucotrace/scripts exec tsx export-review.ts",
+    "review": "pnpm --filter @glucotrace/scripts exec tsx review.ts"
   },
   "devDependencies": {
     "prettier": "^3.10.3"

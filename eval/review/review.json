@@ -19,7 +19,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -42,7 +42,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -65,7 +65,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -89,7 +89,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -111,7 +111,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -134,7 +134,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -158,7 +158,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -180,7 +180,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -203,7 +203,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -227,7 +227,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -250,7 +250,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -273,7 +273,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -297,7 +297,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -319,7 +319,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -342,7 +342,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -367,7 +367,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -390,7 +390,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -413,7 +413,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -437,7 +437,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -460,7 +460,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -483,7 +483,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -508,7 +508,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -531,7 +531,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -554,7 +554,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -578,7 +578,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -600,7 +600,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -623,7 +623,7 @@
       "peakAtWindowEnd": false,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -648,7 +648,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -671,7 +671,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -693,7 +693,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -718,7 +718,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -740,7 +740,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   },
@@ -762,7 +762,7 @@
       "peakAtWindowEnd": true,
       "source": "src/core/metrics.ts on data/fixtures/cgmacros-fixture.json via scripts/explain.ts"
     },
-    "verdict": "",
+    "verdict": "accurate",
     "note": "",
     "source": "your-input"
   }
