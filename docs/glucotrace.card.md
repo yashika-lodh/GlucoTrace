@@ -30,6 +30,7 @@ checks: every sentence must cite the computed facts it uses, and a verifier chec
 | `pnpm test` | nothing | all tests on committed fixtures and recordings, no model | pass/fail |
 | `pnpm check` | nothing | ethics gate: privacy, no API key, every output number has a source | reports/check-*.md |
 | `pnpm verify` | nothing | check, tests, typecheck and lint together | pass/fail |
+| `pnpm dev` | nothing | starts the API (port 3001) and the web app on the committed fixture | local site |
 | `pnpm ingest` | data/raw | reads CGMacros, picks ~10 participants, builds the local database | data/work/glucotrace.sqlite (not committed) |
 | `pnpm metrics` | database | computes every meal's metrics or skip reason | metrics table |
 | `pnpm fixtures` | database | exports the small committed test slice | data/fixtures/cgmacros-fixture.json |
@@ -60,4 +61,6 @@ Every script logs its inputs (with hashes), counts, gates and commit to RUN_LOG.
 
 ## Validated vs future work
 Validated: ingest, metrics, explainer, verifier and all five gates (results in README and docs/HONEST_RUN.md).
-In progress: API and web timeline view.
+Also built: a read-only API and a web timeline (`pnpm dev`): glucose chart with meals, each meal's facts
+and cited readings, its explanation re-checked by the verifier, and the gate results. Tested with
+mocked data; keyboard reachable with text labels. Future work: an axe accessibility audit, user testing.

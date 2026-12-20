@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import {
-  computeMealMetrics, factsFor, loadFixture, openDb, verifyExplanation,
+  computeMealMetrics, factsFor, loadFixture, METRIC_RULES, openDb, verifyExplanation,
   type ExplainSentence, type Fixture, type MealRef, type Reading,
 } from "@glucotrace/core";
 
@@ -23,6 +23,7 @@ const GATE_FILES = {
 
 const Pid = z.string().regex(/^CGMacros-\d{3}$/);
 const Ts = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+const toMin = (ts: string) => Date.parse(`${ts}:00Z`) / 60000;
 
 interface Recording { key: string; model: string; recorded_at: string; sentences: ExplainSentence[] | null }
 interface ReadingRow { id: number; ts: string; glucose_mg_dl: number; source_file: string; source_line: number }
@@ -78,7 +79,11 @@ export function createApp(root = ROOT) {
         const metrics = computeMealMetrics({ id: m.id, ts: m.ts }, refs, readings);
         return {
           ts: m.ts, meal_type: m.meal_type, status: metrics.status,
+          skip: metrics.status === "skipped" ? metrics.skip : null,
           skip_reason: metrics.status === "skipped" ? metrics.reason : null,
+          response: metrics.status === "computed"
+            ? { rise_mg_dl: metrics.rise, source: "script-output: src/core/metrics.ts" }
+            : null,
           has_explanation: recordings.has(`${pid.data} ${m.ts}`),
           source: `record: ${m.source_file} line ${m.source_line}`,
         };
@@ -101,7 +106,15 @@ export function createApp(root = ROOT) {
       meal_source: `record: ${meal.source_file} line ${meal.source_line}`,
     };
     if (metrics.status === "skipped") {
-      return res.json({ ...base, status: "skipped", skip_reason: metrics.reason, explanation: null });
+      const t = toMin(meal.ts);
+      const nearby = meals
+        .filter((m) => m.id !== meal.id && Math.abs(toMin(m.ts) - t) <= METRIC_RULES.overlapMin)
+        .map((m) => ({ ts: m.ts, meal_type: m.meal_type }));
+      return res.json({
+        ...base, status: "skipped", skip: metrics.skip, skip_reason: metrics.reason, nearby_meals: nearby,
+        rule: { overlap_min: METRIC_RULES.overlapMin, source: "script-output: METRIC_RULES in src/core/metrics.ts" },
+        explanation: null,
+      });
     }
     const facts = factsFor(metrics)!;
     const rec = recordings.get(`${pid.data} ${meal.ts}`);
@@ -129,6 +142,11 @@ export function createApp(root = ROOT) {
         settle: metrics.settle.status === "settled" ? [metrics.settle.readingId] : [],
         source: "script-output: src/core/metrics.ts",
       },
+      windows: {
+        baseline_min: METRIC_RULES.baselineWindowMin, peak_min: METRIC_RULES.peakWindowMin,
+        settle_min: METRIC_RULES.settleWindowMin, settle_margin_mg_dl: METRIC_RULES.settleMarginMgDl,
+        source: "script-output: METRIC_RULES in src/core/metrics.ts (docs/METRICS.md)",
+      },
       explanation,
     });
   });
@@ -138,7 +156,11 @@ export function createApp(root = ROOT) {
       if (!existsSync(path.join(root, file))) return { name, file, available: false };
       const data = read(file) as Record<string, unknown>;
       const summary = Object.fromEntries(Object.entries(data).filter(([, v]) => typeof v !== "object" || v === null));
-      return { name, file, available: true, source: `script-output: ${file}`, ...summary };
+      const results = Array.isArray(data.results) ? (data.results as { pass?: unknown }[]) : null;
+      const counts = name === "handcheck" && results
+        ? { matched: results.filter((r) => r.pass === true).length, total: results.length }
+        : {};
+      return { name, file, available: true, source: `script-output: ${file}`, ...summary, ...counts };
     });
     res.json({ gates });
   });

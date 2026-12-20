@@ -330,3 +330,17 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
   every request, so a stale recording would show as failed. zod on every parameter; a test checks
   that every number in every response carries a source. Code from Claude's chat instructions; I ran
   and checked each step.
+
+  - **~9:40 PM — Page redesign.** Rebuilt the web page around checking one meal: what it does and the
+  three steps up top, gate results in plain language, meals by day, a meal-window chart that shades
+  the baseline and peak windows (windows now come from METRIC_RULES through the API), and sentences
+  that highlight the numbers they use. The tests caught a bug: clicking the meal already open left
+  the panel stuck on "Loading"; fixed. Design and code from Claude's chat instructions; I ran,
+  checked and clicked through it.
+
+  - **~10:05 PM — Product polish after looking at the page.** From my screenshots: the font's slashed zero
+  made "0 of 33" read as "Ø of 33", so I switched to Source Sans 3; the hand-check gate showed no counts
+  (its file has a results list, so the API now counts passes); chart labels collided with the curve;
+  verifier notes showed internal names like "noRise". Added a status tag and rise to each meal, and
+  skipped meals now explain why and list the meals they overlap. Code from Claude's chat instructions;
+  I ran, checked and clicked through it.

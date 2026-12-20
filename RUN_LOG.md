@@ -630,3 +630,83 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-20T02-27-52.602Z.md
+
+## 2026-12-20T02:35:24Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 5aa1b3b
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=198, text_files_scanned=195, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-35-24.735Z.md
+
+## 2026-12-20T02:37:37Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: e768b22
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=198, text_files_scanned=195, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-37-37.083Z.md
+
+## 2026-12-20T02:39:19Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: b264df1
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=198, text_files_scanned=195, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-39-19.779Z.md
+
+## 2026-12-20T02:49:39Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 9d3d920
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=201, text_files_scanned=198, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-49-39.449Z.md
+
+## 2026-12-20T02:53:16Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 92a3b77
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=201, text_files_scanned=198, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-53-16.593Z.md
+
+## 2026-12-20T02:55:05Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 92a3b77
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=201, text_files_scanned=198, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-55-05.176Z.md
+
+## 2026-12-20T03:06:29Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: a7f75cc
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=204, text_files_scanned=201, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T03-06-29.848Z.md
+
+## 2026-12-20T03:10:01Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 2271c09
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=204, text_files_scanned=201, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T03-10-01.843Z.md

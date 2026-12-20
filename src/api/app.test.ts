@@ -56,6 +56,7 @@ describe("GET /api/participants/:id/meals/:ts", () => {
     expect(res.body.status).toBe("computed");
     expect(res.body.facts.peak).toBe(153);
     expect(res.body.cited_reading_ids.peak).toHaveLength(1);
+    expect(res.body.windows).toMatchObject({ baseline_min: 30, peak_min: 120, settle_min: 180, settle_margin_mg_dl: 10 });
     expect(res.body.explanation.label).toBe("verified");
     expect(res.body.explanation.sentences).toHaveLength(3);
     expect(unsourced(res.body)).toEqual([]);
@@ -72,6 +73,28 @@ describe("GET /api/gates", () => {
     expect(res.status).toBe(200);
     expect(res.body.gates.map((g: { name: string }) => g.name)).toEqual(["handcheck", "verifier", "planted", "review", "plausibility"]);
     expect(unsourced(res.body)).toEqual([]);
+  });
+});
+
+describe("meal list and skipped meals", () => {
+  it("gives each computed meal its rise, with a source", async () => {
+    const res = await request(app).get("/api/participants/CGMacros-004/timeline");
+    const lunch = res.body.meals.find((m: { ts: string }) => m.ts === "2023-09-12T13:29");
+    expect(lunch.response.rise_mg_dl).toBe(56);
+    expect(unsourced(res.body)).toEqual([]);
+  });
+  it("explains a skipped meal with the meals it overlaps", async () => {
+    const res = await request(app).get("/api/participants/CGMacros-004/meals/2023-09-12T18:11");
+    expect(res.body.status).toBe("skipped");
+    expect(res.body.skip).toBe("overlap");
+    expect(res.body.nearby_meals.map((m: { ts: string }) => m.ts)).toContain("2023-09-12T18:43");
+    expect(unsourced(res.body)).toEqual([]);
+  });
+  it("counts the hand-checked meals", async () => {
+    const res = await request(app).get("/api/gates");
+    const hc = res.body.gates.find((g: { name: string }) => g.name === "handcheck");
+    expect(hc.total).toBeGreaterThan(0);
+    expect(hc.matched).toBe(hc.total);
   });
 });
 
