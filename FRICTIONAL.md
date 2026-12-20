@@ -355,4 +355,7 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
 - **~1:15–1:45 AM (estimate) — Assembly.** Claude assembled the video in chat with ffmpeg: cropped the
   terminal take to the terminal panel (no cuts inside it), placed the Kokoro (af_bella) narration I
   generated with my brutalist.art toolkit, built the closing card, and cut an outdated "nothing is built
-  yet" sentence from my pitch-film intro. I chose the voice, the lesson and the cuts, and watched the result.
+  yet" sentence from my pitch-film intro. I chose the voice, the lesson and the cuts, and watched the result.- **~1:01–1:04 PM — Second clean take.** Re-recorded the uncut terminal run with one added step,
+  `pnpm explain --mode replay | grep -A3 "09:52"`, so the video shows the sentences Claude wrote in the
+  live call, with the facts each cites, before the verifier checks them. Maximized the terminal panel
+  so the output is readable. Claude re-assembled the video with ffmpeg and a new narration line (B17).

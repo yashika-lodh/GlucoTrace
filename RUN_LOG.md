@@ -954,3 +954,13 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Outputs: output/planted-results.json
 - Report: reports/eval-planted-2026-12-20T18-03-12.062Z.md
 - Note: 11 cause-in-other-words plants: the word list is not expected to catch these (docs/EXPLAINER.md, Limit)
+
+## 2026-12-20T19:05:15Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 7cedcbe
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=232, text_files_scanned=228, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T19-05-15.026Z.md
