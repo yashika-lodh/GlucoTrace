@@ -13,6 +13,8 @@ INFO7375 Fall 2026 capstone · Yashika Lodh · data: CGMacros (PhysioNet)
 
 ## 1. How to run it
 
+### Install
+
 Tested with Node 22 and pnpm on macOS. From a fresh clone:
 
 ```bash
@@ -23,6 +25,8 @@ pnpm test     # all tests on committed fixtures and recorded model replies: no m
 pnpm check    # ethics gate: privacy, no API key, every output number has a source
 pnpm verify   # check + tests + typecheck + lint
 ```
+
+### Usage
 
 Replay the gates on committed data (no model, no internet, no raw data):
 
