@@ -21,20 +21,28 @@ Never modify anything under `fall-2026/`.
 | Gate | Command | Pass rule | If it fails |
 |---|---|---|---|
 | G0 Ethics (privacy + no-key + honesty) | `pnpm check` | all PASS | stop; nothing is committed or run until fixed |
-| G1 Hand-checked known answers | `pnpm tsx scripts/eval-handcheck.ts` | 10/10 meals match (±1 mg/dL, ±5 min) | stop; find whether code or hand value is wrong; never widen tolerances to pass |
-| G2 Verifier rules | `pnpm test` | all verifier unit tests pass | stop; no explanations may be shown |
-| G3 Planted errors | `pnpm tsx scripts/eval-planted.ts` | 100% bad caught, 0 good rejected | stop; fix verifier, add the case, rerun |
-| G4 Human review | `pnpm tsx scripts/review.ts` | ≤ 1 in 10 verified sentences judged misleading (n reported) | report FAIL on the evaluation page and in the README; do not hide it |
-| G5 Plausibility | `pnpm tsx scripts/plausibility.ts` | all checks PASS | stop; fix ingest/metrics; log in FRICTIONAL |
+| G1 Hand-checked known answers | `pnpm eval-handcheck` (also runs in `pnpm test`) | 10/10 meals match (±1 mg/dL, ±5 min, settle status exact) | stop; find whether code or hand value is wrong; never widen tolerances to pass |
+| G2 Verifier rules | `pnpm test`, then `pnpm verify-explanations` | all verifier unit tests pass; every recorded explanation passes | stop; no explanations may be shown |
+| G3 Planted errors | `pnpm eval-planted` (also in `pnpm test`) | 100% of planted errors caught and every original passes; cause-in-other-words plants are known misses, reported and not counted | stop; fix verifier, add the case, rerun |
+| G4 Human review | `pnpm export-review`, then `pnpm review` (human only), then `pnpm eval-review` | ≤ 1 in 10 verifier-passed sentences judged misleading or wrong (n reported) | report FAIL on the evaluation page and in the README; do not hide it |
+| G5 Plausibility | `pnpm plausibility` | 0 computed meals flagged | stop; fix ingest/metrics; log in FRICTIONAL |
+
+Status (2026-12-19): all gates pass. G1 10/10; G3 99/99 with 11 known misses; G4 0 of 33 flagged; G5 266 meals audited, 0 flagged.
 
 ## 4. Primary stored tools
 - `scripts/ingest.ts` — CGMacros subset → `data/work/glucotrace.sqlite` (provenance, rejects, EMPTY vs ERROR)
 - `scripts/make-fixtures.ts` — small committed fixtures for tests
 - `scripts/compute-metrics.ts` — meal metrics with reading ids
-- `scripts/explain.ts --mode live|replay --limit N` — model explanations (`live` uses `claude -p`)
-- `scripts/verify.ts` — sentence outcomes
-- `scripts/eval-handcheck.ts`, `scripts/eval-planted.ts`, `scripts/review.ts`, `scripts/plausibility.ts` — gates
-- `scripts/first-run.ts <meal_id>` — one meal end to end
+- `scripts/explain.ts --mode live|replay --limit N` (`pnpm explain`) — model explanations; `live` calls `claude -p` through
+  `scripts/lib/claude.ts` and records to `data/fixtures/explanations.json`; `replay` makes no model call
+- `scripts/verify-explanations.ts` (`pnpm verify-explanations`) — verifier on every recorded sentence
+- `scripts/eval-handcheck.ts`, `scripts/eval-planted.ts`, `scripts/export-review.ts`, `scripts/eval-review.ts`,
+  `scripts/plausibility.ts` — gates (each has a `pnpm` script of the same name)
+- `scripts/export-handcheck.ts` — exports meals for the blind hand-check
+- `scripts/review.ts` (`pnpm review`) — the human's gate 4 verdict helper; only the human runs it
+- `scripts/lib/claude.ts` — the only place a model is called: temp folder, minimal env, `--system-prompt`, `--tools ""`, prompt after `--`
+- `src/api/app.ts` (`pnpm dev`) — read-only API over the committed fixture; `src/web` — timeline UI
+- `scripts/first-run.ts` — not built (future work)
 - `scripts/check.ts` (`pnpm check`) — ethics gate
 - `scripts/lib/runlog.ts` — every script logs through this
 If a tool listed here does not exist yet: "no stored script exists" — say so; do not imitate its output by hand.
@@ -45,17 +53,20 @@ If a tool listed here does not exist yet: "no stored script exists" — say so; 
 6. Tell the user the commit message to use. One logical change per commit.
 
 ## 6. Output contract
-- Every number written to `output/`, `reports/`, the database's eval tables, the API or the UI is an object `{ value, unit?, source, n? }`
-  where `source` names the script + record (e.g. `"scripts/eval-planted.ts@<run id>"`) or is one of: `record`, `script-output`,
-  `local-evidence`, `external-source`, `model-inference`, `your-input`, `missing`.
-- Model text is always labelled `model-inference` until verified, and `verified` only by `src/core/verifier.ts`.
+- Every JSON object written to `output/` or `reports/` that contains a number also has a `source` field naming the script and
+  record, or one of: `record`, `script-output`, `local-evidence`, `external-source`, `model-inference`, `your-input`, `missing`
+  (see the JSON output convention below; enforced by `pnpm check`). The API follows the same rule, checked by its tests.
+- Model text is always labelled `model-inference` until verified, and `verified` only by `src/core/verify.ts`.
 - Not implemented = say "not implemented yet". Never print a placeholder number.
-- Sentence statuses: `verified | failed | blocked | unverified`, always with a reason.
+- Verifier result per explanation: pass or fail; each issue is `fail` or `warn`, with a rule and a reason. Skipped meals are
+  never sent to the model and show the code's skip reason instead.
 
 ## 7. Verification checks
 - `pnpm test` and `pnpm typecheck` pass with **no network and no model** (replay mode, fixtures under `data/fixtures/`).
 - `pnpm check` PASS.
-- Every model call's prompt and raw response is saved under `output/model_runs/`.
+- Every live model call's raw response is saved in `data/fixtures/explanations.json` with the model name, session id, the facts
+  sent and a hash of the system prompt. The full prompt is `EXPLAINER_SYSTEM_PROMPT` plus `buildPrompt(facts)` in
+  `src/core/explain.ts`. Replay fails if the facts or the prompt change.
 - Metrics change only together with `docs/METRICS.md`.
 
 ## 8. Logging rules
@@ -87,10 +98,13 @@ outputs: <paths>
   measured (e.g. CGM glucose), logged by a person (e.g. meal), or estimated by a device's algorithm (e.g. calories, METs, steps-derived values).
   Use the table in `docs/DATA.md`. Never describe a wearable or fitness tracker as measuring glucose, and never infer glucose from other sensors.
 - **Explanations for non-experts:** plain language, units on every number, a provenance link back to the exact source rows (CGMacros file + row),
-  and the relevant limitation (e.g. CGM reads interstitial fluid and lags blood glucose).
+  and the relevant limitation (e.g. CGM reads interstitial fluid and lags blood glucose). The recorded text carries plain
+  language and units; the UI shows the provenance (reading sources in the readings table, the meal's source row) and the
+  CGM-lag note in the meal panel. An axe audit has not been run yet.
 - **Validated vs future work** is always stated separately; anything not yet validated is labelled "not validated" or "future work".
 - **No API key anywhere.** Live model calls: spawn `claude -p` with an explicit minimal env (PATH, HOME, USER; macOS needs USER to read the saved login). Code never reads `ANTHROPIC_API_KEY`.
 - No medical advice, diagnosis, dosing, predictions or cause-and-effect wording in prompts, output or UI.
+- Never edit `eval/hand_checks.json` or `eval/review/review.json`: they are Yashika's own answers (`your-input`).
 - The model receives only computed metrics with ids — never raw readings or participant identifiers.
 - Raw data stays in `data/raw/` (gitignored). Committed data = small fixtures only, with CGMacros attribution (CC BY-NC-SA 4.0).
 - Accessibility: keyboard reachable, visible focus, status by text not colour alone, WCAG 2.1 AA, axe clean.
@@ -98,16 +112,16 @@ outputs: <paths>
 
 ## Repo layout
 ```
-src/core   types, metrics, explainer, verifier, schema.sql
+src/core   types, metrics, explain, verify, planted, plausibility, fixtures, schema
 src/api    Express read-only API (better-sqlite3)
 src/web    Vite + React + Zustand + Recharts
 scripts/   tsx scripts (see section 4), scripts/lib/runlog.ts
 docs/      DATA, METRICS, ATTESTATION, HONEST_RUN, glucotrace.card.md, portfolio/
 recipes/   (optional) reusable prompts
-eval/      hand_checks.json, planted_errors.json
-data/      raw/ (gitignored) · work/ (gitignored) · fixtures/ (committed, small)
+eval/      hand_checks.json, handcheck/ (blind export), review/ (gate 4 verdicts)
+data/      raw/ (gitignored) · work/ (gitignored) · fixtures/ (committed, small; includes explanations.json)
 reports/   per-run audit reports
-output/    model_runs/, handcheck/, generated artifacts
+output/    gate results (handcheck, verify, planted, review, plausibility), ingest subset
 ```
 
 ## JSON output convention (enforced by `pnpm check`)

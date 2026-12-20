@@ -38,6 +38,8 @@ pnpm eval-planted              # gate 3
 pnpm eval-review               # gate 4 summary
 ```
 
+To browse it, run `pnpm dev` and open the web address it prints (the API runs on port 3001).
+
 **Only one step needs a model and internet:** `pnpm explain --mode live`. It calls Claude through
 Claude Code's headless mode (`claude -p`) with your own Claude login. There is **no API key** anywhere in
 this project.
@@ -103,8 +105,10 @@ Each metric keeps the ids of the readings it came from, and each reading keeps i
 ## Validated vs future work
 
 **Validated:** ingest with provenance, meal metrics, the explainer, the verifier and all five gates.
-**In progress / future work:** the API and web timeline view, provenance links in the UI, a second
-human reviewer, CGM sensor error, and a larger sample (2 fixture participants; about 10 overall).
+**Also built (tested, not formally validated):** a read-only API and a web timeline (`pnpm dev`) showing
+each meal's facts, cited readings and re-verified explanation.
+**Future work:** an axe accessibility audit, a second human reviewer, CGM sensor error, and a larger
+sample (2 fixture participants; about 10 overall).
 
 ## More
 
