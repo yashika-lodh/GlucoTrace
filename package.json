@@ -25,7 +25,8 @@
     "eval-planted": "pnpm --filter @glucotrace/scripts exec tsx eval-planted.ts",
     "export-review": "pnpm --filter @glucotrace/scripts exec tsx export-review.ts",
     "review": "pnpm --filter @glucotrace/scripts exec tsx review.ts",
-    "eval-review": "pnpm --filter @glucotrace/scripts exec tsx eval-review.ts"
+    "eval-review": "pnpm --filter @glucotrace/scripts exec tsx eval-review.ts",
+    "plausibility": "pnpm --filter @glucotrace/scripts exec tsx plausibility.ts"
   },
   "devDependencies": {
     "prettier": "^3.10.3"
