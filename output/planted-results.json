@@ -1,9 +1,9 @@
 {
   "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json",
-  "planted": 27,
-  "caught": 27,
+  "planted": 99,
+  "caught": 99,
   "missed": 0,
-  "known_miss_plants": 3,
+  "known_miss_plants": 11,
   "results": [
     {
       "key": "CGMacros-004 2023-09-12T09:52",
@@ -65,6 +65,7 @@
       "fail_rules": [
         "citation",
         "number",
+        "number",
         "number"
       ],
       "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
@@ -307,6 +308,830 @@
     },
     {
       "key": "CGMacros-004 2023-09-13T09:49",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "plant": "cause-in-other-words",
+      "expect_rule": null,
+      "caught": false,
+      "fail_rules": [],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "wrong-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "missing-unit",
+      "expect_rule": "unit",
+      "caught": true,
+      "fail_rules": [
+        "unit"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "uncited-number",
+      "expect_rule": "number",
+      "caught": true,
+      "fail_rules": [
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "cause-word",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "advice",
+      "expect_rule": "forbidden",
+      "caught": true,
+      "fail_rules": [
+        "forbidden",
+        "forbidden"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "no-citation",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation",
+        "number",
+        "number",
+        "number",
+        "number"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "unknown-key",
+      "expect_rule": "citation",
+      "caught": true,
+      "fail_rules": [
+        "citation"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "too-long",
+      "expect_rule": "length",
+      "caught": true,
+      "fail_rules": [
+        "length"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "plant": "edge-case-omitted",
+      "expect_rule": "edge-case",
+      "caught": true,
+      "fail_rules": [
+        "edge-case"
+      ],
+      "source": "scripts/eval-planted.ts (src/core/planted.ts + src/core/verify.ts) on data/fixtures/explanations.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
       "plant": "cause-in-other-words",
       "expect_rule": null,
       "caught": false,

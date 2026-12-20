@@ -428,3 +428,105 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-20T01-44-16.514Z.md
+
+## 2026-12-20T01:47:05Z — verify-explanations (failed)
+- Command: `tsx scripts/verify-explanations.ts`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 405a72eae55856c4460530c9b6dd7f19a4c31c8387909980f551c375623d8b67)
+- Counts: checked=11, passed=10, failed=1, warnings=6
+- Gates: PASS has-recordings — 11 recordings; FAIL all-recordings-pass — 10 of 11 pass
+- Outputs: output/verify-results.json
+- Report: reports/verify-explanations-2026-12-20T01-47-05.933Z.md
+
+## 2026-12-20T01:47:25Z — explain (failed)
+- Command: `tsx scripts/explain.ts --mode replay`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/fixtures/cgmacros-fixture.json (sha256 0fc1df7a8bbcd7cce4d17d038cbb9c688d517f0657d29e702991f539fe3ca31e); data/fixtures/explanations.json (sha256 1e7bd186c8d7697422c0c9996c179a4e5c9902c9c152c7185fb407b5d9e30f0a)
+- Counts: recordings=11, drift=1, old_prompt=0, unparsed=0
+- Gates: PASS has-recordings — 11 recordings; FAIL facts-unchanged — CGMacros-004 2023-09-12T13:29; PASS prompt-unchanged — 0 recorded with an older prompt; PASS all-parsed — 0 unparsed
+- Outputs: none
+- Report: reports/explain-2026-12-20T01-47-25.380Z.md
+
+## 2026-12-20T01:47:40Z — plausibility (failed)
+- Command: `tsx scripts/plausibility.ts`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/work/glucotrace.sqlite (sha256 missing)
+- Counts: none
+- Gates: none
+- Outputs: none
+- Report: reports/plausibility-2026-12-20T01-47-40.852Z.md
+- Note: crashed: data/work/glucotrace.sqlite not found: run pnpm ingest and pnpm metrics first
+
+## 2026-12-20T01:48:11Z — verify-explanations (ok)
+- Command: `tsx scripts/verify-explanations.ts`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: checked=11, passed=11, failed=0, warnings=5
+- Gates: PASS has-recordings — 11 recordings; PASS all-recordings-pass — 11 of 11 pass
+- Outputs: output/verify-results.json
+- Report: reports/verify-explanations-2026-12-20T01-48-11.977Z.md
+
+## 2026-12-20T01:49:44Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 7483eaf
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=174, text_files_scanned=171, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T01-49-44.802Z.md
+
+## 2026-12-20T01:49:49Z — explain (ok)
+- Command: `tsx scripts/explain.ts --mode replay`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/fixtures/cgmacros-fixture.json (sha256 0fc1df7a8bbcd7cce4d17d038cbb9c688d517f0657d29e702991f539fe3ca31e); data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: recordings=11, drift=0, old_prompt=0, unparsed=0
+- Gates: PASS has-recordings — 11 recordings; PASS facts-unchanged — none; PASS prompt-unchanged — 0 recorded with an older prompt; PASS all-parsed — 0 unparsed
+- Outputs: none
+- Report: reports/explain-2026-12-20T01-49-49.260Z.md
+
+## 2026-12-20T01:49:49Z — verify-explanations (ok)
+- Command: `tsx scripts/verify-explanations.ts`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: checked=11, passed=11, failed=0, warnings=5
+- Gates: PASS has-recordings — 11 recordings; PASS all-recordings-pass — 11 of 11 pass
+- Outputs: output/verify-results.json
+- Report: reports/verify-explanations-2026-12-20T01-49-49.756Z.md
+
+## 2026-12-20T01:49:50Z — eval-planted (ok)
+- Command: `tsx scripts/eval-planted.ts`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: planted=99, caught=99, missed=0, known_miss_plants=11
+- Gates: PASS every-planted-error-caught — 99 of 99 caught
+- Outputs: output/planted-results.json
+- Report: reports/eval-planted-2026-12-20T01-49-50.292Z.md
+- Note: 11 cause-in-other-words plants: the word list is not expected to catch these (docs/EXPLAINER.md, Limit)
+
+## 2026-12-20T01:49:50Z — eval-review (ok)
+- Command: `tsx scripts/eval-review.ts`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: eval/review/review.json (sha256 5cd200e65d629c449533d6f1d51ae0efe390b18ffcf7b5203074fd876c9e3c44); data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); output/verify-results.json (sha256 b1fb54b2125b6a94e81cfc92f14120ea5765a9bbab9a697cf23b00300344dea9)
+- Counts: reviewed=33, accurate=33, misleading=0, wrong=0, verifier_passed_sentences=33, flagged_after_verifier_pass=0
+- Gates: PASS every-sentence-has-verdict — 0 missing or invalid; PASS at-least-30-reviewed — 33 reviewed; PASS flagged-have-notes — 0 flagged without a note; PASS review-matches-recordings — 0 stale, 0 unreviewed
+- Outputs: output/review-results.json
+- Report: reports/eval-review-2026-12-20T01-49-50.797Z.md
+
+## 2026-12-20T01:49:51Z — plausibility (ok)
+- Command: `tsx scripts/plausibility.ts`
+- Commit: 7483eaf
+- Duration: 0.0 s
+- Inputs: data/work/glucotrace.sqlite (sha256 f080187179259f9c7dc9a71fa9983b2b9863c63efa6b8b2f2a7ed1623f5ea36f)
+- Counts: audited=266, flagged=0
+- Gates: PASS has-computed-meals — 266 computed meals; PASS no-implausible-values — 0 flagged
+- Outputs: output/plausibility-results.json
+- Report: reports/plausibility-2026-12-20T01-49-51.313Z.md
