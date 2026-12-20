@@ -359,3 +359,9 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
   `pnpm explain --mode replay | grep -A3 "09:52"`, so the video shows the sentences Claude wrote in the
   live call, with the facts each cites, before the verifier checks them. Maximized the terminal panel
   so the output is readable. Claude re-assembled the video with ffmpeg and a new narration line (B17).
+- **~2:10 PM — Fresh-clone test caught an install gap.** All tests passed on a fresh clone, but pnpm
+  warned that better-sqlite3 and esbuild build scripts were ignored; my Mac was reusing a cached build.
+  pnpm 10.4.1 reads onlyBuiltDependencies from package.json, not pnpm-workspace.yaml, so I added it there.
+  A clean reinstall then failed with "node-gyp: command not found": better-sqlite3 compiles itself and
+  nothing provided node-gyp. Added node-gyp as a dev dependency. A new fresh clone installs with no
+  warnings and all 222 tests pass.
