@@ -271,3 +271,8 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   can and cannot verify, dependencies, annotated commands, failure modes). AGENTS.md had drifted from the
   build (planned script names, output/model_runs/, sentence statuses); updated those lines to match
   what exists, keeping all nine sections. Marked first-run.ts as not built.
+
+- **~9:09 PM — README.** Four parts: what it is, how to run it (only `explain --mode live` needs a model
+  and internet), how I validated it (5 gates with results), and why these decisions (verifier first,
+  claude -p, recorded replies, SQLite, no causes), plus one worked example and the licences. Drafted
+  from Claude's chat instructions; I checked it against my outputs.

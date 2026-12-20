@@ -580,3 +580,23 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-20T02-07-16.640Z.md
+
+## 2026-12-20T02:10:05Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: aa25e14
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=192, text_files_scanned=189, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-10-05.204Z.md
+
+## 2026-12-20T02:11:16Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 5e68c32
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=193, text_files_scanned=190, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T02-11-16.565Z.md
