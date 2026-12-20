@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import {
-  computeMealMetrics, factsFor, loadFixture, openDb, verifyExplanation,
+  computeMealMetrics, factsFor, loadFixture, METRIC_RULES, openDb, verifyExplanation,
   type ExplainSentence, type Fixture, type MealRef, type Reading,
 } from "@glucotrace/core";
 
@@ -128,6 +128,11 @@ export function createApp(root = ROOT) {
         peak: [metrics.peakId],
         settle: metrics.settle.status === "settled" ? [metrics.settle.readingId] : [],
         source: "script-output: src/core/metrics.ts",
+      },
+      windows: {
+        baseline_min: METRIC_RULES.baselineWindowMin, peak_min: METRIC_RULES.peakWindowMin,
+        settle_min: METRIC_RULES.settleWindowMin, settle_margin_mg_dl: METRIC_RULES.settleMarginMgDl,
+        source: "script-output: METRIC_RULES in src/core/metrics.ts (docs/METRICS.md)",
       },
       explanation,
     });

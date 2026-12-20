@@ -56,6 +56,7 @@ describe("GET /api/participants/:id/meals/:ts", () => {
     expect(res.body.status).toBe("computed");
     expect(res.body.facts.peak).toBe(153);
     expect(res.body.cited_reading_ids.peak).toHaveLength(1);
+    expect(res.body.windows).toMatchObject({ baseline_min: 30, peak_min: 120, settle_min: 180, settle_margin_mg_dl: 10 });
     expect(res.body.explanation.label).toBe("verified");
     expect(res.body.explanation.sentences).toHaveLength(3);
     expect(unsourced(res.body)).toEqual([]);
