@@ -89,7 +89,7 @@ outputs: <paths>
 - **Explanations for non-experts:** plain language, units on every number, a provenance link back to the exact source rows (CGMacros file + row),
   and the relevant limitation (e.g. CGM reads interstitial fluid and lags blood glucose).
 - **Validated vs future work** is always stated separately; anything not yet validated is labelled "not validated" or "future work".
-- **No API key anywhere.** Live model calls: spawn `claude -p` with an explicit minimal env (PATH, HOME). Code never reads `ANTHROPIC_API_KEY`.
+- **No API key anywhere.** Live model calls: spawn `claude -p` with an explicit minimal env (PATH, HOME, USER; macOS needs USER to read the saved login). Code never reads `ANTHROPIC_API_KEY`.
 - No medical advice, diagnosis, dosing, predictions or cause-and-effect wording in prompts, output or UI.
 - The model receives only computed metrics with ids — never raw readings or participant identifiers.
 - Raw data stays in `data/raw/` (gitignored). Committed data = small fixtures only, with CGMacros attribution (CC BY-NC-SA 4.0).
