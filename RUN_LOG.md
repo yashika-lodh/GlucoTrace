@@ -883,3 +883,74 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-20T17-42-33.189Z.md
+
+## 2026-12-20T18:01:21Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 0052ee9
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=225, text_files_scanned=221, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T18-01-21.739Z.md
+
+## 2026-12-20T18:01:56Z — explain (ok)
+- Command: `tsx scripts/explain.ts --mode live --limit 1`
+- Commit: 0052ee9
+- Duration: 5.2 s
+- Inputs: data/fixtures/cgmacros-fixture.json (sha256 0fc1df7a8bbcd7cce4d17d038cbb9c688d517f0657d29e702991f539fe3ca31e); data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: computed_meals=11, called=1, parse_errors=0, recorded_total=11
+- Gates: PASS every-reply-parsed — 0 of 1 failed to parse
+- Outputs: data/fixtures/explanations.json
+- Report: reports/explain-2026-12-20T18-01-56.347Z.md
+
+## 2026-12-20T18:02:01Z — explain (ok)
+- Command: `tsx scripts/explain.ts --mode replay`
+- Commit: 0052ee9
+- Duration: 0.0 s
+- Inputs: data/fixtures/cgmacros-fixture.json (sha256 0fc1df7a8bbcd7cce4d17d038cbb9c688d517f0657d29e702991f539fe3ca31e); data/fixtures/explanations.json (sha256 91d83da3924a65e7d8c297db9942fc18406ca1b9acd5140d53b790ccd47d46e9)
+- Counts: recordings=11, drift=0, old_prompt=0, unparsed=0
+- Gates: PASS has-recordings — 11 recordings; PASS facts-unchanged — none; PASS prompt-unchanged — 0 recorded with an older prompt; PASS all-parsed — 0 unparsed
+- Outputs: none
+- Report: reports/explain-2026-12-20T18-02-01.412Z.md
+
+## 2026-12-20T18:02:11Z — verify-explanations (ok)
+- Command: `tsx scripts/verify-explanations.ts`
+- Commit: 0052ee9
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 91d83da3924a65e7d8c297db9942fc18406ca1b9acd5140d53b790ccd47d46e9)
+- Counts: checked=11, passed=11, failed=0, warnings=4
+- Gates: PASS has-recordings — 11 recordings; PASS all-recordings-pass — 11 of 11 pass
+- Outputs: output/verify-results.json
+- Report: reports/verify-explanations-2026-12-20T18-02-11.804Z.md
+
+## 2026-12-20T18:02:35Z — verify-explanations (failed)
+- Command: `tsx scripts/verify-explanations.ts`
+- Commit: 0052ee9
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 27847139a8f5389f148cc0c754a15aa229ceb36a8b4dd88a2a5cb419e6a41a0c)
+- Counts: checked=11, passed=10, failed=1, warnings=5
+- Gates: PASS has-recordings — 11 recordings; FAIL all-recordings-pass — 10 of 11 pass
+- Outputs: output/verify-results.json
+- Report: reports/verify-explanations-2026-12-20T18-02-35.628Z.md
+
+## 2026-12-20T18:02:58Z — verify-explanations (ok)
+- Command: `tsx scripts/verify-explanations.ts`
+- Commit: 0052ee9
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: checked=11, passed=11, failed=0, warnings=5
+- Gates: PASS has-recordings — 11 recordings; PASS all-recordings-pass — 11 of 11 pass
+- Outputs: output/verify-results.json
+- Report: reports/verify-explanations-2026-12-20T18-02-58.957Z.md
+
+## 2026-12-20T18:03:12Z — eval-planted (ok)
+- Command: `tsx scripts/eval-planted.ts`
+- Commit: 0052ee9
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103)
+- Counts: planted=99, caught=99, missed=0, known_miss_plants=11
+- Gates: PASS every-planted-error-caught — 99 of 99 caught
+- Outputs: output/planted-results.json
+- Report: reports/eval-planted-2026-12-20T18-03-12.062Z.md
+- Note: 11 cause-in-other-words plants: the word list is not expected to catch these (docs/EXPLAINER.md, Limit)
