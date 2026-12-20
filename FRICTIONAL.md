@@ -198,4 +198,46 @@ The planning and pitch-film log (2026-10-24 and 2026-11-24) is in
   each meal's nested `settle` object without a source. The commit still went through because I ran the
   commands on separate lines, not joined with `&&`. Fixed the script to add a source to nested objects,
   re-ran gate 1 (10 of 10 again) and the check passed at 1:23 PM. Now I chain check and commit with `&&`.
-  
+
+  ### Explainer
+- **~3:10 PM — Explainer rules.** Wrote docs/EXPLAINER.md: 2–3 sentences, every sentence cites the fact
+  keys it uses, every number must equal a computed fact with units written out, no causes, advice or
+  diagnoses (the data has no meal contents, so no cause can be supported), and edge cases from my
+  hand-check (no rise, still rising at the window end, did not settle). Added src/core/explain.ts: the
+  facts the model may see, the system prompt, and a parser that checks the reply's shape. Code from
+  Claude's chat instructions; I ran and checked each step.
+- **~3:14 PM — How the model runs.** `claude -p` with my Northeastern login, no API key (checked that the
+  key variable is unset). Run from the repo, it loaded ~3,600 tokens of my build instructions (23,790
+  tokens vs 20,187 from /tmp), so the explainer runs from a temp folder with `--system-prompt` (replaces
+  Claude Code's default prompt) and `--tools ""` (no file or command access). First try failed: `--tools`
+  takes a list and swallowed the prompt; fixed by putting the prompt after `--`. The token count then
+  rose to ~70,600. I couldn't tell why and kept the setup, since correctness doesn't depend on it.
+- **3:16 PM — claude -p helper.** scripts/lib/claude.ts wraps that call and returns the reply text,
+  model name (claude-opus-5-5) and session id. Tested once; the no-key gate passes on it.
+- **3:19 PM — First live run, 3 meals.** scripts/explain.ts: `--mode live` records replies with the model
+  name and prompt hash to data/fixtures/explanations.json; `--mode replay` reads them with no model call
+  and checks they still match today's computed facts and prompt. All 3 parsed and the numbers were
+  correct, but times said "after the start of the meal window", which is vague. Committed that run as
+  it was, then added "minutes after the meal" to the prompt and re-recorded at 3:21 PM. A replay test
+  (runs on a clean machine) rejects recordings made with an older prompt.
+
+### Verifier and gate 3
+- **Between 3:21 and 3:34 PM — Verifier.** src/core/verify.ts checks every sentence in code: length,
+  citations, every number equals a cited fact (a number matching an uncited fact fails), units, a
+  forbidden word list, and the three edge cases. Decision: an extra citation is a warning, not a
+  failure, because it states nothing false. Limit: the forbidden list is a word list.
+- **3:34 PM — Gate 3: 27 of 27 planted errors caught** (9 kinds × 3 meals: wrong number, missing unit,
+  uncited number, cause word, advice, no citation, unknown key, too long, edge case omitted). A cause
+  written in other words ("The large lunch drove this rise.") passed all 3 times, as expected: the
+  word list can't catch it, which is why gate 4 is a human review.
+
+### Live batch and gate 4
+- **3:36 PM — Live batch: 11 fixture meals, 33 sentences, 0 parse errors.** Verifier passes 11 of 11
+  with 5 warnings (extra noRise citations). Known verifier gap: citing an empty settleMin (glucose did
+  not settle) is not warned.
+- **Gate 4 export.** scripts/export-review.ts wrote all 33 sentences with their facts to
+  eval/review/review.json, without the verifier's results, and refuses to overwrite it. Added
+  scripts/review.ts, a terminal helper that shows one sentence at a time and saves my verdict.
+- **~8:36 PM — Gate 4: reviewed all 33 sentences myself,** blind to the verifier, against each
+  sentence's facts: 33 accurate, 0 misleading, 0 wrong (0 of 33 verifier-passed sentences flagged).
+  Committed my verdicts before running the summary. I did not ask Claude to judge any sentence.
