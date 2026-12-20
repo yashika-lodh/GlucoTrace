@@ -112,6 +112,7 @@ sample (2 fixture participants; about 10 overall).
 
 ## More
 
+- Live case study: https://www.yashikalodh.com/projects/glucotrace
 - `docs/portfolio/glucotrace-case-study.md`: portfolio case study for a hiring manager
 - `docs/glucotrace.card.md`: what it can and cannot verify, commands, failure modes
 - `docs/METRICS.md` · `docs/EXPLAINER.md` · `docs/DATA.md`: definitions and rules (my decisions)
