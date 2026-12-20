@@ -324,3 +324,9 @@ Evidence: gate results in output/ and RUN_LOG.md; commits 90aa8f2 (gate 1), c1f2
   and internet), how I validated it (5 gates with results), and why these decisions (verifier first,
   claude -p, recorded replies, SQLite, no causes), plus one worked example and the licences. Drafted
   from Claude's chat instructions; I checked it against my outputs.
+
+  - **~9:27 PM — Read-only API.** Five routes over the committed fixture and recordings (no database file
+  needed): participants, timeline, meal detail, gates, health. The meal route re-runs the verifier on
+  every request, so a stale recording would show as failed. zod on every parameter; a test checks
+  that every number in every response carries a source. Code from Claude's chat instructions; I ran
+  and checked each step.
