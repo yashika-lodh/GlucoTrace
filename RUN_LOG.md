@@ -863,3 +863,23 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Outputs: output/planted-results.json
 - Report: reports/eval-planted-2026-12-20T05-02-10.904Z.md
 - Note: 11 cause-in-other-words plants: the word list is not expected to catch these (docs/EXPLAINER.md, Limit)
+
+## 2026-12-20T17:42:09Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: dcd3d10
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=223, text_files_scanned=219, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T17-42-09.683Z.md
+
+## 2026-12-20T17:42:33Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: dcd3d10
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=223, text_files_scanned=219, json_files_checked=6, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-20T17-42-33.189Z.md
