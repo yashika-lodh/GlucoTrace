@@ -36,6 +36,9 @@ importers:
 
   src/api:
     dependencies:
+      '@glucotrace/core':
+        specifier: workspace:^
+        version: link:../core
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
