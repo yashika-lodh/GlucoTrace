@@ -19,7 +19,10 @@ checks: every sentence must cite the computed facts it uses, and a verifier chec
 - Whether a pattern matters for a person's health.
 
 ## Dependencies
-- Node and pnpm; SQLite (via the core package). Tests need nothing else.
+- Node 22 and pnpm 10.4.1; SQLite (via the core package). Tests need nothing else.
+- Python 3, make and a C++ compiler, because `better-sqlite3` is compiled during `pnpm install`. On Linux:
+  `apt-get install -y python3 make g++`. Without them the install fails, and no test runs.
+- Git, for `pnpm check` (it scans the files git tracks). It fails outside a git clone.
 - Claude Code, logged in with my own account, only for `pnpm explain --mode live`. No API key, ever.
 - The CGMacros dataset (PhysioNet, CC BY-NC-SA 4.0) in data/raw/, only for `pnpm ingest`.
 

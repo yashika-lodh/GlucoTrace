@@ -15,7 +15,11 @@ INFO7375 Fall 2026 capstone · Yashika Lodh · data: CGMacros (PhysioNet)
 
 ### Install
 
-Tested with Node 22 and pnpm on macOS. From a fresh clone:
+Tested with Node 22 and pnpm 10.4.1 on macOS, and in a clean Linux container (`node:22-slim`). The
+`better-sqlite3` package is compiled during install, so it needs Python 3, make and a C++ compiler. macOS has
+them with the Xcode command line tools; on Debian or Ubuntu run
+`sudo apt-get install -y python3 make g++` first. `pnpm check` and `pnpm verify` read `git ls-files`, so run
+them in a git clone. From a fresh clone:
 
 ```bash
 git clone https://github.com/yashika-lodh/GlucoTrace.git
