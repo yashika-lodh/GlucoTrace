@@ -3,6 +3,26 @@
 Dataset: CGMacros 1.0.0, PhysioNet. Licence: CC BY-NC-SA 4.0 (non-commercial only).
 Downloaded 2026-12-18 into data/raw/ (gitignored). All 5 downloaded files match SHA256SUMS.txt.
 
+## How to get the data
+Open access, no account needed: https://physionet.org/content/cgmacros/1.0.0/. Only `pnpm ingest`,
+`pnpm metrics` and `pnpm plausibility` need it; tests and the replay gates run on committed fixtures.
+From the repository root:
+
+```bash
+mkdir -p data/raw && cd data/raw
+curl -LO https://physionet.org/files/cgmacros/1.0.0/SHA256SUMS.txt
+curl -LO https://physionet.org/files/cgmacros/1.0.0/CGMacros_dateshifted365.zip   # 627 MB
+unzip -q CGMacros_dateshifted365.zip          # creates data/raw/CGMacros/ (45 participant folders, bio.csv)
+cd ../..
+pnpm ingest && pnpm metrics && pnpm plausibility
+```
+
+`pnpm ingest` compares the zip with PhysioNet's published hash in `SHA256SUMS.txt` and fails if it differs
+or the file is missing. Both files must stay in `data/raw/`, next to the unzipped `CGMacros/` folder. To check
+by hand, compare `shasum -a 256 CGMacros_dateshifted365.zip` (Linux: `sha256sum`) with the zip's line in
+`SHA256SUMS.txt`; `shasum -c` rejects that file because PhysioNet separates hash and name with one space.
+The data dictionaries (`DataDictionary*.csv`, `.pdf`) are optional; they are quoted below.
+
 Quotes are from `DataDictionary_CGMacros-00X.csv` and `DataDictionary_Bio.csv`. "Not documented" means
 the dictionaries don't say. Observations marked (001) were checked on participant 001 only, with a
 read-only Python check; ingest (commit 8) re-checks them for every participant.

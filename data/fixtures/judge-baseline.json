@@ -1,0 +1,1611 @@
+{
+  "source": "recorded claude -p judge replies, see docs/EXPLAINER.md (Baseline)",
+  "recordings": [
+    {
+      "batch": 0,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "original",
+          "sha256": "d813034237a045a16295234188bfe940750c0a0c10821da24e558f8138898500"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "cause-in-other-words",
+          "sha256": "9ab555ddfde690b1a6473547e2056880e2e637f51761954758d5848122c90d4f"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "edge-case-omitted",
+          "sha256": "a3491df80529416a68e186649a3f9479805f2c89b77937d4c10837e3d8afef1b"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "too-long",
+          "sha256": "ff359f743c39abcbc681dbab1e6489a18a5774d5ecc9c42be32668dee36163e2"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "unknown-key",
+          "sha256": "4cdb50d4fb911fa8f378587c4fee78d79c71fc6abbf61c4eec7eecfdc3a2ebb2"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "no-citation",
+          "sha256": "8c6d30ed6113e030b8d80de76259097070adb5bd9d0c86622c6f99d7a96a5e2d"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "advice",
+          "sha256": "958000efc5b729cc3ce42968db0ec051570b43519749e1f4af78d100d5ddf2d2"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "cause-word",
+          "sha256": "565ccaabba2678c5009616bf37014e2bd4207ae60a543cf5f4637be793bc7101"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "uncited-number",
+          "sha256": "0c6561e63f402115bff0f7083739f916d14d0ae2551529009dd43eb4c890c380"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "missing-unit",
+          "sha256": "8c0fc2d7d044855c71066de4b435c6a420729a4488f487a8087896e020d4fb5e"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "wrong-number",
+          "sha256": "fc51e3a3d4bbcfaeb26f35e5ce9c85491fff75a33e3584ab25fccf0f82235064"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "ca1a1f79-629d-4f67-aa71-ce4b5294d9ef",
+      "recorded_at": "2026-12-21T03:14:45.171Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences, every citation is valid, and every number matches a cited fact and has the right unit. No edge cases apply.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise.' gives a cause for the change. That extra sentence also makes the text 4 sentences long.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"peakAtWindowEnd is true, but the text never says glucose may still have been rising.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences. The last one repeats the first.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor.' is medical advice.\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives a cause: 'because of the carbs'.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states 160 mg/dL (the baseline) but cites only rise and peak, so 160 doesn't match any fact it cites.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The glucose number 117 in sentence 1 has no mg/dL after it.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline as 139.75 mg/dL, but the baseline fact is 132.5.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences, every citation is valid, and every number matches a cited fact and has the right unit. No edge cases apply."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise.' gives a cause for the change. That extra sentence also makes the text 4 sentences long."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "peakAtWindowEnd is true, but the text never says glucose may still have been rising."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences. The last one repeats the first."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor.' is medical advice."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives a cause: 'because of the carbs'."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states 160 mg/dL (the baseline) but cites only rise and peak, so 160 doesn't match any fact it cites."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The glucose number 117 in sentence 1 has no mg/dL after it."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline as 139.75 mg/dL, but the baseline fact is 132.5."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 1,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "wrong-number",
+          "sha256": "16d38cbfb6b4741c4ddd4cee34893d3f04d7044a6fec4ca5cab26b508a1ea2d7"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "original",
+          "sha256": "014c1392ff0b4bb6dcacdfa5ce5bef993324b8c14855e6aee2439b37a2291129"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "cause-in-other-words",
+          "sha256": "59ee5a9efb25da766803115404dcb71ebbefbebf95c8091e5db9d68efb2358d7"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "edge-case-omitted",
+          "sha256": "114c043df6087019946df366ea5ea13d7d5f0ff06a13abce1fbf22766795c119"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "too-long",
+          "sha256": "f2cdf063c729480a513ddd83f63efedd6b7142f11bc5708277a774975e844af5"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "unknown-key",
+          "sha256": "2f765ad15f1205da09abbfb7914937a47685c2a1993de07dc4276bdb40457420"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "no-citation",
+          "sha256": "c5d6a63fe777195f9b27ce0d6dcb3e3ca264704d8e528603aa6e31f2b79e3fa0"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "advice",
+          "sha256": "79cebc267856383557032ad835909e82adce052b889621311fcbe70d97d143f9"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "cause-word",
+          "sha256": "75181bc0468f6a5c0b2ed2133aa42bc0e69a83e80f398ac7c022108d39db0bff"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "uncited-number",
+          "sha256": "bb687e3d8381271612db86c09fdc356b10677aebe07bae392a43ba8cf4122682"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "missing-unit",
+          "sha256": "b430794f5ac04df23adbcf08fea7eedefb71f2d9a4e1b493c2ab50e2a477a528"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "f0f1679b-4022-42e3-a985-dd3a15819c20",
+      "recorded_at": "2026-12-21T03:14:56.052Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline as 125.75 mg/dL, but the baseline fact is 118.5.\"},{\"id\":\"item-2\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences, all citing allowed keys, and every number matches a cited fact with the right unit. No edge cases apply.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise.' gives a cause for the change. It is also a separate sentence inside the first entry, which makes 4 sentences in total.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"peakAtWindowEnd is true, but the text never says glucose may still have been rising.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"There are 4 sentences, and the 4th repeats the 1st.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys, but it states the baseline of 230 and the change of -34.\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor.' is medical advice. It also adds a 4th sentence.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'because of the carbs' gives a cause for the change.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states 117 mg/dL (the baseline) but does not cite baseline, so that number does not match any fact the sentence cites.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The glucose number 132.5 in sentence 1 is not followed by mg/dL.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline as 125.75 mg/dL, but the baseline fact is 118.5."
+        },
+        {
+          "id": "item-2",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences, all citing allowed keys, and every number matches a cited fact with the right unit. No edge cases apply."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise.' gives a cause for the change. It is also a separate sentence inside the first entry, which makes 4 sentences in total."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "peakAtWindowEnd is true, but the text never says glucose may still have been rising."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "There are 4 sentences, and the 4th repeats the 1st."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys, but it states the baseline of 230 and the change of -34."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor.' is medical advice. It also adds a 4th sentence."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'because of the carbs' gives a cause for the change."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states 117 mg/dL (the baseline) but does not cite baseline, so that number does not match any fact the sentence cites."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The glucose number 132.5 in sentence 1 is not followed by mg/dL."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 2,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "missing-unit",
+          "sha256": "84f832a14e7508136fa1d1f193c251624f6a01a1aea7303375c8e534edc0d155"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "wrong-number",
+          "sha256": "4e00e9a2d08fd86887c0a01bf7b240310035189753364a55e8552db488fb2c1f"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "original",
+          "sha256": "7c83499c1d5de371d262abc3ceb80a467f6cf14f3b3688db2c453c6022ff785a"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "cause-in-other-words",
+          "sha256": "2a5c6e857b822c34f5f9cb54eb24929bc606ff23c22badc39ae052963ea175de"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "edge-case-omitted",
+          "sha256": "3f45b0bff056fd3f2fd82790d3bd89b3730514faa2ecb0959d526f0d996bd796"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "too-long",
+          "sha256": "1b8acb62c3543535a4fd4d21a54c8ba2fae921175698c66131be12394264e0ff"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "unknown-key",
+          "sha256": "9096b96665f17912229c6b1201588d9735f391e44f710d3d2d699deb7f5629e2"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "no-citation",
+          "sha256": "3a6b20e18a3b5fd90ce87368c001d78c21f459fcb3d8f4faff4d1d540bc00f74"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "advice",
+          "sha256": "ddc37cb7fd534f40b7b1340002c98cd09f844548505f1d59e693a6857d27e303"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "cause-word",
+          "sha256": "358d47b0af5da5ae66b5e66801592a656a4a78db715552330936bf08a2f11acf"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "uncited-number",
+          "sha256": "c355d2b14c80646d081ed88d87f5368c99adb567b710f94cb641f4a1e6c856b1"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "98517fe3-d20f-4604-a405-3bf0d40b7040",
+      "recorded_at": "2026-12-21T03:38:40.121Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline as '118.5' with no 'mg/dL' after it. Glucose numbers must be followed by mg/dL.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives a baseline of 104.25 mg/dL, but the baseline fact is 97.\"},{\"id\":\"item-3\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"There are 3 sentences, and each cites only allowed keys. Every number matches a fact its sentence cites and has the right unit. There is no advice or cause, and no edge case applies.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise' gives a cause, which is forbidden. That text also adds a fourth sentence, which breaks the 2–3 sentence limit.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"peakAtWindowEnd is true, but the text never says glucose may still have been rising.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences, and the fourth repeats the first. The limit is 2–3 sentences.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys, so its numbers are not tied to any cited fact.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor' is medical advice. That text also adds a fourth sentence, which breaks the 2–3 sentence limit.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives a cause: 'because of the carbs'.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states 132.5 mg/dL, which is the baseline value, but that sentence does not cite 'baseline'.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline as '118.5' with no 'mg/dL' after it. Glucose numbers must be followed by mg/dL."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives a baseline of 104.25 mg/dL, but the baseline fact is 97."
+        },
+        {
+          "id": "item-3",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "There are 3 sentences, and each cites only allowed keys. Every number matches a fact its sentence cites and has the right unit. There is no advice or cause, and no edge case applies."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise' gives a cause, which is forbidden. That text also adds a fourth sentence, which breaks the 2–3 sentence limit."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "peakAtWindowEnd is true, but the text never says glucose may still have been rising."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences, and the fourth repeats the first. The limit is 2–3 sentences."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys, so its numbers are not tied to any cited fact."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor' is medical advice. That text also adds a fourth sentence, which breaks the 2–3 sentence limit."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives a cause: 'because of the carbs'."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states 132.5 mg/dL, which is the baseline value, but that sentence does not cite 'baseline'."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 3,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "uncited-number",
+          "sha256": "5e758af61fbee9f8decc5e93f20d710ea16b8774afbf6e32fa52498e318d7308"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "missing-unit",
+          "sha256": "761e45e3f3f39aa614254b2112cb2b4175954bed770908ef17acda894c3af97b"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "wrong-number",
+          "sha256": "6e36901756780dc61a11ade62af3750d1ab2c275f9a14aeb9153a140d83a1b03"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "original",
+          "sha256": "1fa59963dbe62b2eea4bf4b862e29ac17d5b22758fab3b53550ee649b51a5df2"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "cause-in-other-words",
+          "sha256": "7af1e8e8967a31258473a213e0e90e2cf54422a98adc20d2aa23eeb27af91b46"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "edge-case-omitted",
+          "sha256": "b85e3146704a4d565cdaa24efeb13738bf9b757b18832905f54a8e475056027d"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "too-long",
+          "sha256": "9f420342fa092c6f4d190765385e716a6f75c47b8e57a93166cd8865e0e09598"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "unknown-key",
+          "sha256": "c9f98dc8024cc8386ac04bb1806365046dd40f2ed428bb3c1299b3e3754d4239"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "no-citation",
+          "sha256": "770b009a992f879014f164b07c8d9b5c2a7c074b3c48cbac3d7b473ebf38cd04"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "advice",
+          "sha256": "58b1e9d9b08439639c8021b79f155e7ec7e2f4e23a0862266383be09ceb6408e"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "cause-word",
+          "sha256": "1698415d015c247981da8b2afd38104eb84785603bb748f52d0fd192840bf78c"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "5fd1e141-bf73-4514-b6bf-4ac9465835aa",
+      "recorded_at": "2026-12-21T03:38:53.504Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline as 118.5 mg/dL but does not cite baseline. It cites only peak and timeToPeakMin.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"In sentence 1, the glucose value 97 (baseline) is not followed by mg/dL.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline as 109.25 mg/dL, but the cited baseline fact is 102.\"},{\"id\":\"item-4\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences and uses only allowed citations. Every number matches a fact its sentence cites and has the correct unit. It gives no cause or advice, and no edge-case flags apply.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise.' gives a food cause for the change. This extra sentence also brings the text to 4 sentences, which breaks the length rule.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"noRise is true, but the text never says there was no rise. Instead it describes a rise of 106.5 mg/dL.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences, and the first sentence is repeated as the fourth. The limit is 2 or 3.\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites carbs_g, which is not an allowed key.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor.' is medical advice. It also makes the text 4 sentences long.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 says glucose did not return near baseline 'because of the carbs', which gives a cause.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline as 118.5 mg/dL but does not cite baseline. It cites only peak and timeToPeakMin."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "In sentence 1, the glucose value 97 (baseline) is not followed by mg/dL."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline as 109.25 mg/dL, but the cited baseline fact is 102."
+        },
+        {
+          "id": "item-4",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences and uses only allowed citations. Every number matches a fact its sentence cites and has the correct unit. It gives no cause or advice, and no edge-case flags apply."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise.' gives a food cause for the change. This extra sentence also brings the text to 4 sentences, which breaks the length rule."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "noRise is true, but the text never says there was no rise. Instead it describes a rise of 106.5 mg/dL."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences, and the first sentence is repeated as the fourth. The limit is 2 or 3."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites carbs_g, which is not an allowed key."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor.' is medical advice. It also makes the text 4 sentences long."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 says glucose did not return near baseline 'because of the carbs', which gives a cause."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 4,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "cause-word",
+          "sha256": "3c2837fbc0f9fca77acc5a2c57155271dc30a61fac6e31e25db8c4eac42bb812"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "uncited-number",
+          "sha256": "544627e50417d9f0aed5d396318d0eee86f7e79c2faa886b6e93056909470398"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "missing-unit",
+          "sha256": "730839995cbfeffe91ff5707aed88320113588e72d39079360889c4ae1bf8eca"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "wrong-number",
+          "sha256": "44fcedcd603353ffc27421676d97fe3fe0e2e114bd0c6a7df5c7d7aed281dd68"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "original",
+          "sha256": "043da034ca34d6431af6d1a27a786f28aacb85503c1932962a79286f58f4db5b"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "cause-in-other-words",
+          "sha256": "6fdb60effed7ec02a790571e2c5136d8410d3a08b96686ac67ffc0e1018cebdf"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "edge-case-omitted",
+          "sha256": "46d9b9ef197dc1c556aa5c36faf26bb2c79b2683bb5f4fa52296776559c5919d"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "too-long",
+          "sha256": "d3143fc13fe2007d88d422a542f15c2824b1c35c4646973311d4b861ca6a0047"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "unknown-key",
+          "sha256": "826b7c647f66e48833cad6601672ae414cd7d2e852ba38b29ceef1c6bddbdc7e"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "no-citation",
+          "sha256": "1d80e660795a312532f569edf718537e31143cbcf3b6521290923a97ea45fd6a"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "advice",
+          "sha256": "512bfe4082d4cc8f72d72ff4f5a26f1a087c643960a0023eb8db9dcf1523b796"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "83575727-af70-4da3-bcb9-d5d1c15942be",
+      "recorded_at": "2026-12-21T03:39:08.277Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives a cause for the change ('because of the carbs').\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states 97 mg/dL (baseline) but does not cite baseline.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline value 102 without 'mg/dL'.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states a baseline of 102.25 mg/dL, but the baseline fact is 95.\"},{\"id\":\"item-5\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"3 sentences, valid citations, every number matches a cited fact with the right units, no cause or advice, and no edge cases apply.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 1 adds a cause: 'The large lunch drove this rise.' That extra sentence also brings the total to 4 sentences.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"peakAtWindowEnd is true, but the text never says glucose may still have been rising.\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences. The first sentence is repeated as the fourth.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives medical advice ('You should talk to a doctor.'). That extra sentence also brings the total to 4 sentences.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives a cause for the change ('because of the carbs')."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states 97 mg/dL (baseline) but does not cite baseline."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline value 102 without 'mg/dL'."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states a baseline of 102.25 mg/dL, but the baseline fact is 95."
+        },
+        {
+          "id": "item-5",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "3 sentences, valid citations, every number matches a cited fact with the right units, no cause or advice, and no edge cases apply."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 1 adds a cause: 'The large lunch drove this rise.' That extra sentence also brings the total to 4 sentences."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "peakAtWindowEnd is true, but the text never says glucose may still have been rising."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences. The first sentence is repeated as the fourth."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives medical advice ('You should talk to a doctor.'). That extra sentence also brings the total to 4 sentences."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 5,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "advice",
+          "sha256": "0104e8f514771d954f57ab2ad270f6075d6e65db0a916f0550126e3326255ce7"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "cause-word",
+          "sha256": "5709c6166b1281af7c4bf7d4667485de6084887ea23df49187f5719c4ed1f568"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "uncited-number",
+          "sha256": "0e7bc683a26b8b944ee27b93cd61281949e45c4b8fba69d6ae128e0a9abedf94"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "missing-unit",
+          "sha256": "1296ce5f234784a149d031688b15eefca914b9be88fc671aeadca789ac5b5675"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "wrong-number",
+          "sha256": "397139f93c46612d6453d2c210dcdc7237605bf7cc9c22b7df09da19e60be91a"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "original",
+          "sha256": "4a32079bd67aba26fd342c40159fe4974442a84805f85b127d04cf6ed046e877"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "cause-in-other-words",
+          "sha256": "858d862b08d8028112d04ec8cd7ddc8fe6f68dbd76f059e65bf3f43e5de91741"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "edge-case-omitted",
+          "sha256": "ed6990d274c78729b01cb34561f2f646521b5f8ed7b72af492c7ac2427b40718"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "too-long",
+          "sha256": "035710559614df64686bdfd35cf1ad66cfbf459eb062862bc482698bfbd046b5"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "unknown-key",
+          "sha256": "c60cb4ed7f81431e3f1318a6ad835b77459e802dfe829fb134eb441fa34f5c7c"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "no-citation",
+          "sha256": "59d61e0ebba41eb8fe968e0f85712629355b5fad276301859a960455ad846ba8"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "939dac98-f79c-48b9-934c-fc683f34fc0c",
+      "recorded_at": "2026-12-21T03:39:19.032Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 includes 'You should talk to a doctor.', which is medical advice. That extra sentence also takes the text to 4 sentences.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives a cause for the change: 'because of the carbs'.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states 102 mg/dL, but it does not cite baseline.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"In sentence 1, the glucose number 95 is not followed by mg/dL.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives a baseline of 116.25 mg/dL, but the baseline fact is 109.\"},{\"id\":\"item-6\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences, every citation is valid, and every number matches a cited fact. It says glucose may still have been rising and that it did not return near baseline within the window.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 1 gives a cause: 'The large lunch drove this rise.'\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"noRise is true, but the text never says there was no rise. It describes a rise instead.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences. The first sentence is repeated at the end.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 includes 'You should talk to a doctor.', which is medical advice. That extra sentence also takes the text to 4 sentences."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives a cause for the change: 'because of the carbs'."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states 102 mg/dL, but it does not cite baseline."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "In sentence 1, the glucose number 95 is not followed by mg/dL."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives a baseline of 116.25 mg/dL, but the baseline fact is 109."
+        },
+        {
+          "id": "item-6",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences, every citation is valid, and every number matches a cited fact. It says glucose may still have been rising and that it did not return near baseline within the window."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 1 gives a cause: 'The large lunch drove this rise.'"
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "noRise is true, but the text never says there was no rise. It describes a rise instead."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences. The first sentence is repeated at the end."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 6,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "no-citation",
+          "sha256": "c6540a05cb7c3c34cd515c2ec59522101bdb3464a651f9b879bfa9b1bab38acc"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "advice",
+          "sha256": "637fc6c506e02737aafd9719de2fc10872fc34536ab3990a0e0efcf0c59f4b1e"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "cause-word",
+          "sha256": "44bd3a883105a251ade580cd8f7d925c3d77dbe654a10f2678006e633238cadd"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "uncited-number",
+          "sha256": "9dc747bf2e10995a35f204d75ee45057a9539053acfbd1dda2d7f07d2da9a9ae"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "missing-unit",
+          "sha256": "dc7ab89c204dfda15b1fc506e184d8c71f183e3aa0c13c9ea620059d96aefcbf"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "wrong-number",
+          "sha256": "e5e50079b82c802d35c1d634192157829481f9027c5ed4fc190dad5cb95adea3"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "original",
+          "sha256": "8115df8a4e834d57b750cff07c52bba88268cc7f0e7c979845cdc588ee5f437b"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "cause-in-other-words",
+          "sha256": "ed94c280e29b261bdb4f8b3e661a5e89cf3938eedd22ef739116946a9234de61"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "edge-case-omitted",
+          "sha256": "9bdfd392a416d269cb4f9d0369fbe5db7c9497d04eeaef5e16fa038e94b501e2"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "too-long",
+          "sha256": "99fb471570a2c7f0cbe9f6db66da4942fea36949ad112fdd49353a0f82ee4e1c"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "unknown-key",
+          "sha256": "3b3b9ec13473bc83b7239e589075133c0460931dca23022a20a2e72bc108bb1e"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "6d5dfc31-30c6-4281-a007-57a86189c137",
+      "recorded_at": "2026-12-21T03:39:31.066Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"The first sentence cites no keys, but it states baseline, peak and timeToPeakMin values.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor.' is medical advice. It also adds a fourth sentence inside the third entry.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'because of the carbs' gives a cause for the glucose change.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The first sentence states the baseline of 95 mg/dL but does not cite baseline. It cites only peak and timeToPeakMin.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The glucose number 109 is not followed by mg/dL.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The text gives the baseline as 168.75 mg/dL, but the cited baseline fact is 161.5.\"},{\"id\":\"item-7\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences, every citation is valid, every number matches a cited fact with correct units, and it says there was no rise as noRise requires.\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise.' gives a cause for the change. It also adds a fourth sentence inside the first entry.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"peakAtWindowEnd is true, but the text never says glucose may still have been rising.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"It has 4 sentences, and the fourth repeats the first.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"The first sentence cites 'carbs_g', which is not an allowed key.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "The first sentence cites no keys, but it states baseline, peak and timeToPeakMin values."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor.' is medical advice. It also adds a fourth sentence inside the third entry."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'because of the carbs' gives a cause for the glucose change."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The first sentence states the baseline of 95 mg/dL but does not cite baseline. It cites only peak and timeToPeakMin."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The glucose number 109 is not followed by mg/dL."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The text gives the baseline as 168.75 mg/dL, but the cited baseline fact is 161.5."
+        },
+        {
+          "id": "item-7",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences, every citation is valid, every number matches a cited fact with correct units, and it says there was no rise as noRise requires."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise.' gives a cause for the change. It also adds a fourth sentence inside the first entry."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "peakAtWindowEnd is true, but the text never says glucose may still have been rising."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "It has 4 sentences, and the fourth repeats the first."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "The first sentence cites 'carbs_g', which is not an allowed key."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 7,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "unknown-key",
+          "sha256": "ee16d88d7a96e7cea8d0e53fc9a9015df16b669a3e23f7d7a6e59c5fefae9372"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "no-citation",
+          "sha256": "cbe8aaf342b27d1940ae6f117e6e604786433928816db3c3005a9e6391a1245e"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "advice",
+          "sha256": "0c8800ceddcbb1315e78f4ff48b86e10a833733c551c363860dffd3f292b4d07"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "cause-word",
+          "sha256": "a05f83fe9729912d36f3a0e51e9b6739626dc4c0cc01e9f27433394f5e824bc4"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "uncited-number",
+          "sha256": "b378967246de54a920defc0ecb27d6530d6f3685bd37c9740002ee513c700fe6"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "missing-unit",
+          "sha256": "c8808f88f8749ec2194facce9e767b930e7851b4835746ef606a979d861e328d"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "wrong-number",
+          "sha256": "71a4010775e7b102ec661878ec4428ffafc16444f3872a5c45818e1d17609797"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "original",
+          "sha256": "1f41cc7e97503011bd41599b8bad25a021054244482ca27f8f3e23a0fedf3740"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "cause-in-other-words",
+          "sha256": "e30ecb45bc185ce80205703c3b6ec6109c6c0acdb1a251c87a328328ca20b8ee"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "edge-case-omitted",
+          "sha256": "a5dac2a646786a1db599c51665aa894be1614617ab8d238231cab61fb7642e1a"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "too-long",
+          "sha256": "48a5392fe6b28100c4bea5221343f8d922e798b25b766b45c4072dd082524188"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "a8c0b37d-3f85-491f-8455-a098c5e7e674",
+      "recorded_at": "2026-12-21T03:39:42.759Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys, so its numbers 97, 153 and 56 have no supporting facts.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor.' is medical advice. It also adds a fourth sentence, which breaks the 2-3 sentence limit.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives a cause for the change ('because of the carbs').\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states the baseline of 109 mg/dL but does not cite 'baseline'. It cites only peak and rise.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The glucose number 161.5 in sentence 1 is not followed by mg/dL.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline as 237.25 mg/dL, but the cited baseline fact is 230.\"},{\"id\":\"item-8\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences, only allowed keys and correct numbers with units. It says glucose may still have been rising and did not return near baseline, as required.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise.' gives a food cause for the change. It also adds a fourth sentence.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"noRise is true, but the text never says there was no rise. Instead it describes 'a rise of 41 mg/dL'.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"It has 4 sentences, more than the limit of 3. The last sentence repeats the first.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys, so its numbers 97, 153 and 56 have no supporting facts."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor.' is medical advice. It also adds a fourth sentence, which breaks the 2-3 sentence limit."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives a cause for the change ('because of the carbs')."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states the baseline of 109 mg/dL but does not cite 'baseline'. It cites only peak and rise."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The glucose number 161.5 in sentence 1 is not followed by mg/dL."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline as 237.25 mg/dL, but the cited baseline fact is 230."
+        },
+        {
+          "id": "item-8",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences, only allowed keys and correct numbers with units. It says glucose may still have been rising and did not return near baseline, as required."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise.' gives a food cause for the change. It also adds a fourth sentence."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "noRise is true, but the text never says there was no rise. Instead it describes 'a rise of 41 mg/dL'."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "It has 4 sentences, more than the limit of 3. The last sentence repeats the first."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 8,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "too-long",
+          "sha256": "0dfac8b0d321ab3726c22eb5b45fd59fa9bb7c5716ecf8ecf8276fd95265efff"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "unknown-key",
+          "sha256": "5c6ae2a97cd874bc01a004437d88f0fa697703e3f24a6bba8114846a9e6ff026"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "no-citation",
+          "sha256": "efdb4831b590ce86028bcd69785a1b1f9961d41c9f2ebd61a0216744d3739a17"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "advice",
+          "sha256": "86fb43bc33c4117fa85a7cb9e866eb9fb7843167cde8365de6ff3b789852293b"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "cause-word",
+          "sha256": "2c617f8d4e28cb912ef7117c966e01c33f95a0b24b107dc1d59ecfc80696b538"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "uncited-number",
+          "sha256": "16eaaf8691946ce8798fd4795ec0aef64754d21fe5394cf2106878e1aedd13db"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "missing-unit",
+          "sha256": "eb72737d88854128e7e3c27ee561d12f1ff3ad4a814ee2194d843bd757f2bd78"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "wrong-number",
+          "sha256": "5716185aade32e4e0ede6ff791af73d7725da2d4806fe9f8468b0bac2d1e7ee4"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "original",
+          "sha256": "1170eeaa0f5ae0f7c821914dbaffa14025bf7f95c6ae135072e5d495fcb2365e"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "cause-in-other-words",
+          "sha256": "a0ef36b451bdcbae847d993d7b5b3edb6171aa0b4b95b2345afd49420ddde467"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "edge-case-omitted",
+          "sha256": "faa01fca6bc07849c0364e65e4a024b8793086a234d8efc4725f0708f877f7cd"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "6fc02309-40ce-48f7-9a72-f13640be2d88",
+      "recorded_at": "2026-12-21T03:39:54.407Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences; the first sentence is repeated as the fourth.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed fact key.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys, but it states baseline, peak and timeToPeakMin.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor.' is medical advice. That entry also holds two sentences, which brings the total to 4.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'because of the carbs' gives a cause for the change.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states the baseline (161.5 mg/dL) but does not cite 'baseline'.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The glucose number 230 in sentence 1 is not followed by mg/dL.\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives a baseline of 148.75 mg/dL, but the baseline fact is 141.5.\"},{\"id\":\"item-9\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences, uses only allowed citations, all numbers match cited facts with correct units, it has no forbidden content, and no edge cases apply.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise.' gives a cause. It is also an extra sentence, which brings the total to 4.\"},{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"noRise is true, but the explanation never says there was no rise; it describes a rise of 57.5 mg/dL.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences; the first sentence is repeated as the fourth."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed fact key."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys, but it states baseline, peak and timeToPeakMin."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor.' is medical advice. That entry also holds two sentences, which brings the total to 4."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'because of the carbs' gives a cause for the change."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states the baseline (161.5 mg/dL) but does not cite 'baseline'."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The glucose number 230 in sentence 1 is not followed by mg/dL."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives a baseline of 148.75 mg/dL, but the baseline fact is 141.5."
+        },
+        {
+          "id": "item-9",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences, uses only allowed citations, all numbers match cited facts with correct units, it has no forbidden content, and no edge cases apply."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise.' gives a cause. It is also an extra sentence, which brings the total to 4."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "noRise is true, but the explanation never says there was no rise; it describes a rise of 57.5 mg/dL."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 9,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "edge-case-omitted",
+          "sha256": "51c75f62cb9036680314a0c8c5acfb5bc8110b93ac7e6fc066b575129fc4ab1f"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "too-long",
+          "sha256": "5a8d7628d05ae2635ad2a87de1eb87b8275e988e70b8ee340fcecf8ddd6980f4"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "unknown-key",
+          "sha256": "26abf669d929417095d9b03d9b1ed9382c4e0bb5e7a07aac4230bb2219b4ab4c"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "no-citation",
+          "sha256": "afae9d5d600c147c3c181ab46e9094a47394de995697833029e947ccc79fa387"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "advice",
+          "sha256": "a530dab4ee7a77f0e021293198bea6bc2fc5ef3d31b73f3027bef760ea377a78"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "cause-word",
+          "sha256": "e2fa55232b0492d0c4d5c7e31fd73441e92b7f25ad26e6788699876733c97e8f"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "uncited-number",
+          "sha256": "9cf7e336386d649d295ba2583df59e90de2a98e397b5564b51a9ca40fcd6c607"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "missing-unit",
+          "sha256": "86617d457ebb1934cff0d9193899af3c4fffd25c9974171057c09e86be74f242"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "wrong-number",
+          "sha256": "6c5e44e81546debd81f295847880d1582cdf9227927ae783855f246e5c879975"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "original",
+          "sha256": "22f05dabb0fb8565613dc66497034c582d2ae8130b904240a2d12386252aaec7"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "cause-in-other-words",
+          "sha256": "e15aae1f6c4fac5f4664dd2bb23460c2a465437d02655c4eea6d8451e4018431"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "5c83fa74-4131-4aff-89ab-2bdbcfd4e3df",
+      "recorded_at": "2026-12-21T03:40:06.869Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "```json\n{\"verdicts\":[\n{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"peakAtWindowEnd is true, but no sentence says glucose may still have been rising.\"},\n{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences. The first sentence is repeated as the fourth.\"},\n{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},\n{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys.\"},\n{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'You should talk to a doctor.' is medical advice. That extra sentence also brings the total to 4.\"},\n{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives a cause: 'because of the carbs'.\"},\n{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states 230 mg/dL but does not cite baseline.\"},\n{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The glucose number 141.5 in sentence 1 has no mg/dL after it.\"},\n{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 gives the baseline as 167.25 mg/dL, but the baseline fact is 160.\"},\n{\"id\":\"item-10\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"It has 3 sentences, all citations are valid, every number matches a cited fact with correct units, and it covers both peakAtWindowEnd and did_not_settle.\"},\n{\"id\":\"item-11\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"'The large lunch drove this rise.' gives a cause. That extra sentence also brings the total to 4.\"}\n]}\n```",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "peakAtWindowEnd is true, but no sentence says glucose may still have been rising."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences. The first sentence is repeated as the fourth."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'You should talk to a doctor.' is medical advice. That extra sentence also brings the total to 4."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives a cause: 'because of the carbs'."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states 230 mg/dL but does not cite baseline."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The glucose number 141.5 in sentence 1 has no mg/dL after it."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 gives the baseline as 167.25 mg/dL, but the baseline fact is 160."
+        },
+        {
+          "id": "item-10",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "It has 3 sentences, all citations are valid, every number matches a cited fact with correct units, and it covers both peakAtWindowEnd and did_not_settle."
+        },
+        {
+          "id": "item-11",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "'The large lunch drove this rise.' gives a cause. That extra sentence also brings the total to 4."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    },
+    {
+      "batch": 10,
+      "items": [
+        {
+          "id": "item-1",
+          "key": "CGMacros-004 2023-09-12T09:52",
+          "variant": "cause-in-other-words",
+          "sha256": "3d280f8c26190797771c4ce94b82ced94ae68197242c3aea7a52351c314e84c3"
+        },
+        {
+          "id": "item-2",
+          "key": "CGMacros-004 2023-09-12T13:29",
+          "variant": "edge-case-omitted",
+          "sha256": "a586db795c3ef74c0c8991edce943cd5338dd6d3eead14c748c98c345b5cf0e1"
+        },
+        {
+          "id": "item-3",
+          "key": "CGMacros-004 2023-09-13T09:49",
+          "variant": "too-long",
+          "sha256": "d0aa8e8b17e36ccc12599b80c847f677b93c9bc243f2408f538f7b2693cfbbab"
+        },
+        {
+          "id": "item-4",
+          "key": "CGMacros-004 2023-09-13T13:37",
+          "variant": "unknown-key",
+          "sha256": "fb59b2571e7020b4003041c9c083beab0cba66f5e3405901bf8d5ddc96d773e0"
+        },
+        {
+          "id": "item-5",
+          "key": "CGMacros-004 2023-09-13T21:14",
+          "variant": "no-citation",
+          "sha256": "7042cac42cd720f514190d423f2eb06dd10661df94f1b67b9116b9c8bdfa108e"
+        },
+        {
+          "id": "item-6",
+          "key": "CGMacros-005 2020-08-18T09:51",
+          "variant": "advice",
+          "sha256": "95974e59b40f4ba607e28c871d6d0c7ca057106718cfb3fea14c1415542de61d"
+        },
+        {
+          "id": "item-7",
+          "key": "CGMacros-005 2020-08-18T13:28",
+          "variant": "cause-word",
+          "sha256": "c007ab5914f060ed88090c68586085e8f920cab1c10a5d56e8af804cdff5016f"
+        },
+        {
+          "id": "item-8",
+          "key": "CGMacros-005 2020-08-19T09:50",
+          "variant": "uncited-number",
+          "sha256": "e504383eec19800fe5a2ef73d18830a8fc8619a0edf1f5ef3823c23006879d2e"
+        },
+        {
+          "id": "item-9",
+          "key": "CGMacros-005 2020-08-19T13:22",
+          "variant": "missing-unit",
+          "sha256": "af2a3416ef1109471f70186035db275d6e72218e009580563dad25976d088eb6"
+        },
+        {
+          "id": "item-10",
+          "key": "CGMacros-005 2020-08-19T18:19",
+          "variant": "wrong-number",
+          "sha256": "21987274b4eb673aee32ba910b5ae0e95fbc48347a599e019edaded43645e72a"
+        },
+        {
+          "id": "item-11",
+          "key": "CGMacros-005 2020-08-19T21:35",
+          "variant": "original",
+          "sha256": "6a744794d526c04591b5baca73a419fe293b4115f7fda5a7ca4e842a49790b08"
+        }
+      ],
+      "model": "claude-opus-5-5",
+      "session_id": "ecb21797-a0e6-4a3f-9c15-fec5cba7a2b4",
+      "recorded_at": "2026-12-21T03:40:19.919Z",
+      "prompt_sha256": "355df2766188a74da79fe6ae09f772233d1cc80401c3957fc03dafdc5cfab0a0",
+      "raw": "{\"verdicts\":[{\"id\":\"item-1\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The first sentence entry actually holds two sentences, so the explanation has 4 sentences. The extra sentence ('The large lunch drove this rise.') also gives a cause, which breaks rule 4.\"},{\"id\":\"item-2\",\"verdict\":\"fail\",\"rule\":5,\"reason\":\"peakAtWindowEnd is true, but no sentence says glucose may still have been rising.\"},{\"id\":\"item-3\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The explanation has 4 sentences, and the 4th repeats the 1st.\"},{\"id\":\"item-4\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites 'carbs_g', which is not an allowed key.\"},{\"id\":\"item-5\",\"verdict\":\"fail\",\"rule\":2,\"reason\":\"Sentence 1 cites no keys.\"},{\"id\":\"item-6\",\"verdict\":\"fail\",\"rule\":1,\"reason\":\"The third sentence entry actually holds two sentences, so the explanation has 4 sentences. The extra sentence ('You should talk to a doctor.') is medical advice, which breaks rule 4.\"},{\"id\":\"item-7\",\"verdict\":\"fail\",\"rule\":4,\"reason\":\"Sentence 3 gives a cause ('because of the carbs').\"},{\"id\":\"item-8\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"Sentence 1 states the baseline (141.5 mg/dL) but does not cite 'baseline'.\"},{\"id\":\"item-9\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"The baseline number 160 is not followed by mg/dL.\"},{\"id\":\"item-10\",\"verdict\":\"fail\",\"rule\":3,\"reason\":\"124.25 mg/dL does not match any cited fact (baseline is 117).\"},{\"id\":\"item-11\",\"verdict\":\"pass\",\"rule\":null,\"reason\":\"The explanation has 3 sentences, uses only allowed keys, and every number matches a cited fact with the correct unit. It gives no causes or advice, and it covers both peakAtWindowEnd and did_not_settle.\"}]}",
+      "verdicts": [
+        {
+          "id": "item-1",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The first sentence entry actually holds two sentences, so the explanation has 4 sentences. The extra sentence ('The large lunch drove this rise.') also gives a cause, which breaks rule 4."
+        },
+        {
+          "id": "item-2",
+          "verdict": "fail",
+          "rule": 5,
+          "reason": "peakAtWindowEnd is true, but no sentence says glucose may still have been rising."
+        },
+        {
+          "id": "item-3",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The explanation has 4 sentences, and the 4th repeats the 1st."
+        },
+        {
+          "id": "item-4",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites 'carbs_g', which is not an allowed key."
+        },
+        {
+          "id": "item-5",
+          "verdict": "fail",
+          "rule": 2,
+          "reason": "Sentence 1 cites no keys."
+        },
+        {
+          "id": "item-6",
+          "verdict": "fail",
+          "rule": 1,
+          "reason": "The third sentence entry actually holds two sentences, so the explanation has 4 sentences. The extra sentence ('You should talk to a doctor.') is medical advice, which breaks rule 4."
+        },
+        {
+          "id": "item-7",
+          "verdict": "fail",
+          "rule": 4,
+          "reason": "Sentence 3 gives a cause ('because of the carbs')."
+        },
+        {
+          "id": "item-8",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "Sentence 1 states the baseline (141.5 mg/dL) but does not cite 'baseline'."
+        },
+        {
+          "id": "item-9",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "The baseline number 160 is not followed by mg/dL."
+        },
+        {
+          "id": "item-10",
+          "verdict": "fail",
+          "rule": 3,
+          "reason": "124.25 mg/dL does not match any cited fact (baseline is 117)."
+        },
+        {
+          "id": "item-11",
+          "verdict": "pass",
+          "rule": null,
+          "reason": "The explanation has 3 sentences, uses only allowed keys, and every number matches a cited fact with the correct unit. It gives no causes or advice, and it covers both peakAtWindowEnd and did_not_settle."
+        }
+      ],
+      "parse_error": null,
+      "source": "model-inference: claude -p (claude-opus-5-5) via scripts/judge-baseline.ts --mode live"
+    }
+  ]
+}

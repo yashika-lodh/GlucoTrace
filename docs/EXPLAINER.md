@@ -42,3 +42,22 @@ Each recorded explanation is broken in nine known ways (wrong number, missing un
 cause word, advice, no citation, unknown key, too long, edge case omitted). The verifier must catch
 every one. A tenth plant, a cause in other words ("The large lunch drove this rise."), is expected to
 pass: it shows the word-list limit and why gate 4 is a human review.
+
+## Baseline: Claude as a judge (src/core/judge.ts, not a gate)
+I first rejected an LLM-as-judge (README, decisions). To test that choice, `pnpm judge-baseline` gives Claude
+the same 121 items as gate 3 (11 recorded explanations and their 110 planted errors), with the five rules
+above as its system prompt (`JUDGE_SYSTEM_PROMPT`). Items go 11 per call, and a call never holds two versions
+of one meal, so the judge can't find a plant by comparing it with its original. Item ids carry no meal or
+plant name. Replies are recorded with the model name and prompt hash and replayed in tests.
+
+Result (2026-12-20, claude-opus-5-5, one run, output/judge-baseline-results.json): the judge caught 110 of
+110 planted errors, including all 11 causes in other words that the verifier misses; the verifier caught 99.
+Neither rejected any of the 11 originals.
+
+Limits: the 11 cause-in-other-words plants repeat one sentence ("The large lunch drove this rise."), so this
+shows one paraphrase caught, not paraphrases in general. The judge's answers can change between runs; it
+was run once. The plants are deliberate and easy to spot; real borderline sentences were not tested.
+
+Finding: in 10 of the 11 cause-in-other-words items the judge also said the explanation had four sentences.
+The plant appends a second sentence inside the first entry, and the verifier's length rule counts entries,
+not sentences. Not fixed: changing the rule changes gate 2 and gate 3, so it is listed as future work.

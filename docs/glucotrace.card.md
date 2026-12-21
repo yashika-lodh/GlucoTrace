@@ -19,8 +19,12 @@ checks: every sentence must cite the computed facts it uses, and a verifier chec
 - Whether a pattern matters for a person's health.
 
 ## Dependencies
-- Node and pnpm; SQLite (via the core package). Tests need nothing else.
-- Claude Code, logged in with my own account, only for `pnpm explain --mode live`. No API key, ever.
+- Node 22 and pnpm 10.4.1; SQLite (via the core package). Tests need nothing else.
+- Python 3, make and a C++ compiler, because `better-sqlite3` is compiled during `pnpm install`. On Linux:
+  `apt-get install -y python3 make g++`. Without them the install fails, and no test runs.
+- Git, for `pnpm check` (it scans the files git tracks). It fails outside a git clone.
+- Claude Code, logged in with my own account, only for `pnpm explain --mode live` and
+  `pnpm judge-baseline --mode live`. No API key, ever.
 - The CGMacros dataset (PhysioNet, CC BY-NC-SA 4.0) in data/raw/, only for `pnpm ingest`.
 
 ## Commands
@@ -42,6 +46,8 @@ checks: every sentence must cite the computed facts it uses, and a verifier chec
 | `pnpm export-review` / `pnpm review` | nothing | gate 4: exports sentences, then records my verdicts one by one | eval/review/review.json |
 | `pnpm eval-review` | nothing | gate 4 summary, compared with the verifier | output/review-results.json |
 | `pnpm plausibility` | database | gate 5: plausibility audit of every computed meal | output/plausibility-results.json |
+| `pnpm judge-baseline --mode live --limit N` | Claude login, internet | baseline, not a gate: Claude judges the next N batches of gate 3 items and records the replies | data/fixtures/judge-baseline.json |
+| `pnpm judge-baseline` | nothing | replays the judge recordings and compares them with the verifier; fails if items or the judge prompt changed | output/judge-baseline-results.json |
 
 Every script logs its inputs (with hashes), counts, gates and commit to RUN_LOG.md and reports/.
 
@@ -50,7 +56,10 @@ Every script logs its inputs (with hashes), counts, gates and commit to RUN_LOG.
   metrics or prompt change. Replay and the tests fail on changed facts or prompt.
 - **Contract violation.** A number shown without its source. The honesty check fails on any output
   number without a `source`.
-- **Verifier word-list gaps.** Causes phrased in other words pass (gate 3 shows this on purpose).
+- **Verifier word-list gaps.** Causes phrased in other words pass (gate 3 shows this on purpose). The judge
+  baseline caught all 11 such plants, but they repeat one sentence and the judge ran once.
+- **Length counts entries, not sentences.** Two sentences inside one entry pass the 2-or-3 rule. Found by
+  the judge baseline; not fixed.
 - **Right number, misleading meaning.** For example, "settled" after glucose was already high and falling.
 - **Window cut-off and settle threshold.** Responses still rising at 120 minutes are understated, and
   "settled" depends on a 10 mg/dL margin I chose.

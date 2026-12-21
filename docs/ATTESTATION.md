@@ -43,6 +43,8 @@ your-input (my own decisions or judgments) · missing (not in the data).
 | Gate 4 summary: 33 accurate, 0 flagged | script-output | scripts/eval-review.ts → output/review-results.json |
 | Gate 5 bounds | your-input | src/core/plausibility.ts, my decisions |
 | Gate 5 result: 266 audited, 0 flagged; A1c band medians | script-output | scripts/plausibility.ts → output/plausibility-results.json (medians are an observation, not a finding) |
+| Judge baseline verdicts (121 items, not a gate) | model-inference | claude-opus-5-5 via `claude -p`, one run, recorded in data/fixtures/judge-baseline.json with model name and prompt hash |
+| Judge baseline counts: judge 110 of 110 plants caught, verifier 99; 0 of 11 originals rejected by either | script-output | scripts/judge-baseline.ts (src/core/judge.ts) → output/judge-baseline-results.json |
 
 ## Evidence
 | Field | Label | Comes from |

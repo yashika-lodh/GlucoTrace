@@ -379,3 +379,24 @@ Evidence: run logs from both takes in RUN_LOG.md and reports/; commit "fix: clea
   A clean reinstall then failed with "node-gyp: command not found": better-sqlite3 compiles itself and
   nothing provided node-gyp. Added node-gyp as a dev dependency. A new fresh clone installs with no
   warnings and all 222 tests pass.
+
+### Clean Linux run and judge baseline (~10:40 PM)
+
+What I tried and expected: Run the course's Frictional audit with `--run` (clean Linux container), expecting a pass because a fresh clone passed on my Mac.
+What happened: Install failed on Linux: better-sqlite3 compiles itself and the image has no Python, make or g++ (my Mac has them through Xcode); `pnpm check` also needs `.git`. The LLM-as-judge baseline caught 110 of 110 planted errors (the verifier 99) and rejected 0 of 11 originals.
+What I did next: Added the Linux prerequisites to the README and card and a `frictional-run.json`; all 11 container commands then passed. Added data download steps to docs/DATA.md and wrote the judge results, with their limits, into the docs.
+Who contributed what: Entry drafted by Claude Code at my request. Claude Code ran the tests, diagnosed the install failure and wrote the judge code and doc edits; I asked for them, approved the live judge calls and ran the commits.
+What I understand now: A fresh clone on my Mac is not a clean machine. The judge caught a cause my word list can't, but on one repeated sentence and one run, so it is a candidate second check, not a replacement.
+Evidence: RUN_LOG.md (2026-12-21 02:55–03:41 UTC); output/judge-baseline-results.json; frictional-run.json; this branch's PR.
+
+- **~9:55 PM — Clean run on my Mac.** Fresh clone from GitHub: install, 222 tests, check, verify and all five
+  gates passed; the rewritten output/*.json files were identical to the committed ones.
+- **~10:14 PM — First judge calls.** Ran 2 of 11 judge batches (22 items); every verdict was shown to
+  me before any more ran: all 22 correct, including both causes in other words.
+- **~10:15 PM — Fresh data download.** Followed the new DATA.md steps from PhysioNet (627 MB); the checksum
+  matched, and ingest, metrics and plausibility gave 45 ok, 266 computed, 0 flagged.
+- **~10:15–10:25 PM — Linux container.** Frictional `--run` failed at install (better-sqlite3 needs Python,
+  make and g++), then at `pnpm check` (no .git). A spec that installs the build tools and runs test,
+  typecheck and lint passed all 11 commands.
+- **~10:40 PM — Rest of the judge run.** Ran the other 9 batches: 110 of 110 plants caught, 0 of 11
+  originals rejected; 10 of the 11 paraphrased-cause verdicts also flagged a fourth sentence.
