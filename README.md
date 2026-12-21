@@ -26,6 +26,15 @@ pnpm check    # ethics gate: privacy, no API key, every output number has a sour
 pnpm verify   # check + tests + typecheck + lint
 ```
 
+### Tests
+
+`pnpm test` runs 222 tests in four packages (core 191, web 7, scripts 13, API 11; counts from a fresh
+clone on 2026-12-20). They cover the metrics, the verifier, the recorded-reply replay (it fails if the
+facts or the prompt changed), gate 1 (hand-checked meals) and gate 3 (planted errors), the ethics checks,
+the read-only API and the web page. They need no model, no internet and no raw data. Every script run
+appends an entry to `RUN_LOG.md` and writes `reports/<script>-<timestamp>.md`, so a clone shows
+`RUN_LOG.md` as changed after running the gates.
+
 ### Usage
 
 Replay the gates on committed data (no model, no internet, no raw data):
@@ -45,7 +54,7 @@ Claude Code's headless mode (`claude -p`) with your own Claude login. There is *
 this project.
 
 **Steps that need the raw dataset:** `pnpm ingest`, `pnpm metrics` and `pnpm plausibility`. Download
-CGMacros from PhysioNet into `data/raw/CGMacros/` (see `docs/DATA.md`). Raw data and the local
+CGMacros from PhysioNet (open access, about 627 MB) with the commands in `docs/DATA.md`, "How to get the data". Raw data and the local
 database are gitignored and never committed.
 
 ## 2. How I validated it
@@ -119,7 +128,17 @@ sample (2 fixture participants; about 10 overall).
 - `docs/HONEST_RUN.md` · `docs/ATTESTATION.md`: evidence and the verified/inferred boundary
 - `FRICTIONAL.md`: dated build log, including where Claude helped · `RUN_LOG.md`: every script run
 
-## Data and licences
+## AI use
+
+- **In the product:** Claude writes the explanation text through `claude -p` with my own login. It sees only
+  one meal's computed facts, and every sentence is checked by `src/core/verify.ts` before it is shown as fact.
+  Each reply is recorded in `data/fixtures/explanations.json` with the model name, session id and prompt hash.
+- **In building it:** I made the product and metric decisions, wrote the monorepo scaffold, computed the
+  gate 1 meals and reviewed all 33 sentences for gate 4 myself. Most of the code and docs were written from
+  Claude's step-by-step instructions, and I ran and checked every step. `FRICTIONAL.md` records who did what,
+  entry by entry.
+
+## Data and license
 
 - **Data:** CGMacros (PhysioNet), licensed **CC BY-NC-SA 4.0**. The committed fixture is a small subset,
   with attribution, changes and licence in `data/fixtures/README.md`. Non-commercial use only.
