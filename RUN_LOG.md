@@ -1024,3 +1024,106 @@ Entries are appended automatically by scripts/lib/runlog.ts.
 - Gates: PASS privacy; PASS no-key; PASS honesty
 - Outputs: none
 - Report: reports/check-2026-12-20T19-52-10.573Z.md
+## 2026-12-21T03:14:23Z — judge-baseline (failed)
+- Command: `tsx scripts/judge-baseline.ts`
+- Commit: 86dd2b5
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); data/fixtures/judge-baseline.json (sha256 missing)
+- Counts: items_total=121, items_judged=0, plants_judged=0, verifier_caught=0, judge_caught=0, originals_judged=0, judge_rejected_originals=0, disagreements=0
+- Gates: FAIL has-recordings — 0 of 11 batches recorded; PASS recordings-unchanged — none; PASS all-parsed — 0 unparsed
+- Outputs: output/judge-baseline-results.json
+- Report: reports/judge-baseline-2026-12-21T03-14-23.512Z.md
+- Note: 121 of 121 items not judged yet
+
+## 2026-12-21T03:14:56Z — judge-baseline (ok)
+- Command: `tsx scripts/judge-baseline.ts --mode live --limit 2`
+- Commit: 86dd2b5
+- Duration: 26.2 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); data/fixtures/judge-baseline.json (sha256 missing)
+- Counts: called=2, parse_errors=0, recorded_batches=2, total_batches=11
+- Gates: PASS every-reply-parsed — 0 of 2 failed to parse
+- Outputs: data/fixtures/judge-baseline.json
+- Report: reports/judge-baseline-2026-12-21T03-14-56.053Z.md
+
+## 2026-12-21T03:14:56Z — judge-baseline (ok)
+- Command: `tsx scripts/judge-baseline.ts`
+- Commit: 86dd2b5
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); data/fixtures/judge-baseline.json (sha256 3e7928db479319fe23d3d9096e2358bdd167562f1c9598f9e6b3895e83136c9c)
+- Counts: items_total=121, items_judged=22, plants_judged=20, verifier_caught=18, judge_caught=20, originals_judged=2, judge_rejected_originals=0, disagreements=2
+- Gates: PASS has-recordings — 2 of 11 batches recorded; PASS recordings-unchanged — none; PASS all-parsed — 0 unparsed
+- Outputs: output/judge-baseline-results.json
+- Report: reports/judge-baseline-2026-12-21T03-14-56.628Z.md
+- Note: 99 of 121 items not judged yet
+
+## 2026-12-21T03:15:19Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 86dd2b5
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=237, text_files_scanned=233, json_files_checked=7, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-21T03-15-19.167Z.md
+
+## 2026-12-21T03:40:19Z — judge-baseline (ok)
+- Command: `tsx scripts/judge-baseline.ts --mode live --limit 9`
+- Commit: 3091efc
+- Duration: 114.1 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); data/fixtures/judge-baseline.json (sha256 3e7928db479319fe23d3d9096e2358bdd167562f1c9598f9e6b3895e83136c9c)
+- Counts: called=9, parse_errors=0, recorded_batches=11, total_batches=11
+- Gates: PASS every-reply-parsed — 0 of 9 failed to parse
+- Outputs: data/fixtures/judge-baseline.json
+- Report: reports/judge-baseline-2026-12-21T03-40-19.923Z.md
+
+## 2026-12-21T03:40:20Z — judge-baseline (ok)
+- Command: `tsx scripts/judge-baseline.ts`
+- Commit: 3091efc
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); data/fixtures/judge-baseline.json (sha256 1b50af5726c18cb609a3b302a718308243ebc39c3e79627182b71487cf09232c)
+- Counts: items_total=121, items_judged=121, plants_judged=110, verifier_caught=99, judge_caught=110, originals_judged=11, judge_rejected_originals=0, disagreements=11
+- Gates: PASS has-recordings — 11 of 11 batches recorded; PASS recordings-unchanged — none; PASS all-parsed — 0 unparsed
+- Outputs: output/judge-baseline-results.json
+- Report: reports/judge-baseline-2026-12-21T03-40-20.430Z.md
+- Note: all items judged
+
+## 2026-12-21T03:41:18Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 3091efc
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=239, text_files_scanned=235, json_files_checked=7, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-21T03-41-18.879Z.md
+
+## 2026-12-21T03:41:24Z — judge-baseline (ok)
+- Command: `tsx scripts/judge-baseline.ts`
+- Commit: 3091efc
+- Duration: 0.0 s
+- Inputs: data/fixtures/explanations.json (sha256 b067b2957c6a31a6893c2731eb703f4992f4cfb209fc056f6de1c43947a91103); data/fixtures/judge-baseline.json (sha256 1b50af5726c18cb609a3b302a718308243ebc39c3e79627182b71487cf09232c)
+- Counts: items_total=121, items_judged=121, plants_judged=110, verifier_caught=99, judge_caught=110, originals_judged=11, judge_rejected_originals=0, disagreements=11
+- Gates: PASS has-recordings — 11 of 11 batches recorded; PASS recordings-unchanged — none; PASS all-parsed — 0 unparsed
+- Outputs: output/judge-baseline-results.json
+- Report: reports/judge-baseline-2026-12-21T03-41-24.347Z.md
+- Note: all items judged
+
+## 2026-12-21T03:48:05Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: 3091efc
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=239, text_files_scanned=235, json_files_checked=7, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-21T03-48-05.627Z.md
+
+## 2026-12-21T03:48:31Z — check (ok)
+- Command: `tsx scripts/check.ts`
+- Commit: e6d234f
+- Duration: 0.1 s
+- Inputs: none
+- Counts: tracked_files=239, text_files_scanned=235, json_files_checked=7, findings=0
+- Gates: PASS privacy; PASS no-key; PASS honesty
+- Outputs: none
+- Report: reports/check-2026-12-21T03-48-31.915Z.md
