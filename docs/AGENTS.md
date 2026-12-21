@@ -28,6 +28,7 @@ Never modify anything under `fall-2026/`.
 | G5 Plausibility | `pnpm plausibility` | 0 computed meals flagged | stop; fix ingest/metrics; log in FRICTIONAL |
 
 Status (2026-12-19): all gates pass. G1 10/10; G3 99/99 with 11 known misses; G4 0 of 33 flagged; G5 266 meals audited, 0 flagged.
+Baseline (2026-12-20, not a gate): Claude as a judge on the 121 gate 3 items caught 110 of 110 plants (the verifier 99) and rejected 0 of 11 originals; one run.
 
 ## 4. Primary stored tools
 - `scripts/ingest.ts` — CGMacros subset → `data/work/glucotrace.sqlite` (provenance, rejects, EMPTY vs ERROR)
@@ -40,6 +41,9 @@ Status (2026-12-19): all gates pass. G1 10/10; G3 99/99 with 11 known misses; G4
   `scripts/plausibility.ts` — gates (each has a `pnpm` script of the same name)
 - `scripts/export-handcheck.ts` — exports meals for the blind hand-check
 - `scripts/review.ts` (`pnpm review`) — the human's gate 4 verdict helper; only the human runs it
+- `scripts/judge-baseline.ts --mode live|replay --limit N` (`pnpm judge-baseline`) — baseline, not a gate: Claude judges
+  the gate 3 items (`src/core/judge.ts`); `live` records to `data/fixtures/judge-baseline.json` (needs `--limit`,
+  one `claude -p` call per batch); `replay` makes no model call and writes `output/judge-baseline-results.json`
 - `scripts/lib/claude.ts` — the only place a model is called: temp folder, minimal env, `--system-prompt`, `--tools ""`, prompt after `--`
 - `src/api/app.ts` (`pnpm dev`) — read-only API over the committed fixture; `src/web` — timeline UI
 - `scripts/first-run.ts` — not built (future work)
@@ -67,6 +71,9 @@ If a tool listed here does not exist yet: "no stored script exists" — say so; 
 - Every live model call's raw response is saved in `data/fixtures/explanations.json` with the model name, session id, the facts
   sent and a hash of the system prompt. The full prompt is `EXPLAINER_SYSTEM_PROMPT` plus `buildPrompt(facts)` in
   `src/core/explain.ts`. Replay fails if the facts or the prompt change.
+- Judge-baseline calls are saved the same way in `data/fixtures/judge-baseline.json` (batch, item ids and hashes, raw
+  reply, model, session id, prompt hash). The prompt is `JUDGE_SYSTEM_PROMPT` plus `buildJudgePrompt(batch)` in
+  `src/core/judge.ts`. Replay fails if an item or the judge prompt changes. Judge verdicts are `model-inference`.
 - Metrics change only together with `docs/METRICS.md`.
 
 ## 8. Logging rules

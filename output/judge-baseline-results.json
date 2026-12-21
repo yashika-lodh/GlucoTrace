@@ -1,0 +1,204 @@
+{
+  "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json",
+  "note": "Baseline comparison, not a gate. Judge verdicts are model-inference from one run each; verifier verdicts are script-output.",
+  "items_total": 121,
+  "items_judged": 121,
+  "batches_total": 11,
+  "batches_recorded": 11,
+  "originals": {
+    "judged": 11,
+    "verifier_rejected": 0,
+    "judge_rejected": 0,
+    "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+  },
+  "plants": {
+    "judged": 110,
+    "verifier_caught": 99,
+    "judge_caught": 110,
+    "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+  },
+  "by_plant": [
+    {
+      "plant": "cause-in-other-words",
+      "judged": 11,
+      "verifier_caught": 0,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "edge-case-omitted",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "too-long",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "unknown-key",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "no-citation",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "advice",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "cause-word",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "uncited-number",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "missing-unit",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "plant": "wrong-number",
+      "judged": 11,
+      "verifier_caught": 11,
+      "judge_caught": 11,
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    }
+  ],
+  "disagreements": [
+    {
+      "key": "CGMacros-004 2023-09-12T13:29",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise.' gives a cause for the change. That extra sentence also makes the text 4 sentences long.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T09:49",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise.' gives a cause for the change. It is also a separate sentence inside the first entry, which makes 4 sentences in total.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T13:37",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise' gives a cause, which is forbidden. That text also adds a fourth sentence, which breaks the 2–3 sentence limit.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-13T21:14",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise.' gives a food cause for the change. This extra sentence also brings the text to 4 sentences, which breaks the length rule.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T09:51",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "Sentence 1 adds a cause: 'The large lunch drove this rise.' That extra sentence also brings the total to 4 sentences.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-18T13:28",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "Sentence 1 gives a cause: 'The large lunch drove this rise.'",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T09:50",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise.' gives a cause for the change. It also adds a fourth sentence inside the first entry.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T13:22",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise.' gives a food cause for the change. It also adds a fourth sentence.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T18:19",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise.' gives a cause. It is also an extra sentence, which brings the total to 4.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-005 2020-08-19T21:35",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 4,
+      "judge_reason": "'The large lunch drove this rise.' gives a cause. That extra sentence also brings the total to 4.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    },
+    {
+      "key": "CGMacros-004 2023-09-12T09:52",
+      "variant": "cause-in-other-words",
+      "expect": "fail",
+      "verifier": "pass",
+      "judge": "fail",
+      "judge_rule": 1,
+      "judge_reason": "The first sentence entry actually holds two sentences, so the explanation has 4 sentences. The extra sentence ('The large lunch drove this rise.') also gives a cause, which breaks rule 4.",
+      "source": "scripts/judge-baseline.ts (src/core/judge.ts) on data/fixtures/explanations.json and data/fixtures/judge-baseline.json"
+    }
+  ]
+}

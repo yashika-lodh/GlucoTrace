@@ -26,7 +26,8 @@
     "export-review": "pnpm --filter @glucotrace/scripts exec tsx export-review.ts",
     "review": "pnpm --filter @glucotrace/scripts exec tsx review.ts",
     "eval-review": "pnpm --filter @glucotrace/scripts exec tsx eval-review.ts",
-    "plausibility": "pnpm --filter @glucotrace/scripts exec tsx plausibility.ts"
+    "plausibility": "pnpm --filter @glucotrace/scripts exec tsx plausibility.ts",
+    "judge-baseline": "pnpm --filter @glucotrace/scripts exec tsx judge-baseline.ts"
   },
   "devDependencies": {
     "node-gyp": "^13.2.0",
